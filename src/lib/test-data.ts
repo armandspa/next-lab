@@ -1,15 +1,33 @@
 import { prisma } from "./prisma";
 
 async function main() {
+ 
+  const userExist = await prisma.user.findFirst({
+  where: {
+    name: 'ika',
+  }
+})
+
+const existingUser = await prisma.user.findUnique({
+  where: {
+    email: "ika@gmail.com"
+  }
+})
+
+  if (userExist || existingUser) {
+    console.log("User already exists.");
+    return;
+  } 
+
   const user = await prisma.user.create({
     data: {
-      name: "Alice",
-      email: "alice@prisma.io",
+      name: "ika",
+      email: "ika@prisma.io",
       posts: {
         create: {
           title: "Hello World",
           content: "This is my first post!",
-          published: true,
+          published: false,
         },
       },
     },

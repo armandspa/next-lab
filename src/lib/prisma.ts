@@ -25,12 +25,12 @@ const adapter = new PrismaMariaDb({
   database: process.env.DATABASE_NAME,
   connectionLimit: 5,
   allowPublicKeyRetrieval: true,
-  logger: {
-    network: (info) => console.log('[MariaDB network]', info),
-    query: (info) => console.log('[MariaDB query]', info),
-    error: (error) => console.error('[MariaDB error]', error),
-    warning: (info) => console.warn('[MariaDB warning]', info),
-  },
+  // logger: {
+  //   network: (info) => console.log('[MariaDB network]', info),
+  //   query: (info) => console.log('[MariaDB query]', info),
+  //   error: (error) => console.error('[MariaDB error]', error),
+  //   warning: (info) => console.warn('[MariaDB warning]', info),
+  // },
 });
 
 const prisma = new PrismaClient({ adapter });
