@@ -35,3 +35,11 @@ const adapter = new PrismaMariaDb({
 
 const prisma = new PrismaClient({ adapter });
 export { prisma };
+
+declare global {
+  var myMessage: string;
+}
+
+globalThis.myMessage = "Hello, World!";
+
+console.log("hello berapa kali ini dijalankan?");
