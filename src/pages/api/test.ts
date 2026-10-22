@@ -12,7 +12,7 @@ export default async function handler(
     const count = await prisma.user.count();
     console.log("Jumlah user:", count);
 
-    console.log(globalThis);
+    // console.log(globalThis);
     // Tidak perlu $disconnect() di server long-running
     
     res.status(200).json({ name: "John Doe" });

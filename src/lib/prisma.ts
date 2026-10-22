@@ -14,7 +14,7 @@ const globalForPrisma = globalThis as unknown as {
  * Buat adapter. Logger hanya aktif di development agar log
  * di production tetap bersih.
  */
-const adapter = new PrismaMariaDb({
+const adapter  = new PrismaMariaDb({
   host: process.env.DATABASE_HOST,
   user: process.env.DATABASE_USER,
   password: process.env.DATABASE_PASSWORD,
