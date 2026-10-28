@@ -1,15 +1,26 @@
 import { prisma } from "@/lib/prisma";
 
-export async function getUser() {
-  try {
-    const count = await prisma.user.count();
-    console.log("Jumlah user:", count);
-    // return {
-    //   props: { userCount: count, nama: "John Doe" }, // akan diteruskan ke komponen sebagai props
-    // }; // Ganti dengan count jika
-    return count; // Ganti dengan count jika Anda ingin mengembalikan jumlah user langsung
-  } catch (e) {
-    console.log(e);
-    throw new Error("Failed to fetch user count");
-  }
+export async function register({
+  name,
+  email,
+  password,
+}: {
+  name: string;
+  email: string;
+  password: string;
+}) {
+  const result = await prisma.user.create({
+    data: {
+      name: name,
+      email: email,
+      password: password, // Replace with actual hashed password logic
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+    },
+  });
+
+  return result;
 }
