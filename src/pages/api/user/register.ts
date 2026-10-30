@@ -18,6 +18,8 @@ export default async function POST(
 		}
 
 		const { name, email, password } = req.body;
+		console.log("Received data:", { name, email, password });
+		// return res.status(200).json({ message: "Data received successfully" });
 
 		const { error, value } = await validateUserData({
 			name,
