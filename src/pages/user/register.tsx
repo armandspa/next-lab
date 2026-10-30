@@ -42,6 +42,7 @@ export default function Register() {
 
 			form.reset();
 		} catch (error) {
+			console.error(error);
 			setStatus("error");
 			setInformasi("Pendaftaran gagal!");
 		} finally {
