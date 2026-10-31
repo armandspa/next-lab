@@ -38,13 +38,13 @@ export default function Register() {
 			}
 
 			setStatus("success");
-			setInformasi("Pendaftaran berhasil!");
+			setInformasi("registration success");
 
 			form.reset();
 		} catch (error) {
 			console.error(error);
 			setStatus("error");
-			setInformasi("Pendaftaran gagal!");
+			setInformasi("registration failed");
 		} finally {
 			setTimeout(() => {
 				// setInformasi(null);
@@ -78,16 +78,13 @@ export default function Register() {
 				</button>
 			</form>
 
-			<div className="informan">
+			<div className="announcement">
 				{loading && (
-					<p className="loading-text">
-						Sedang memproses pendaftaran...
+					<p className="loading-animation">
+						waiting for the registration process....
 					</p>
 				)}
-
-				{/* {dataLoading && (
-					<p className="loading-text">Memuat data...</p>
-				)} */}
+				
 
 				{!loading && informasi && (
 					<p className={`notification ${status}`}>{informasi}</p>

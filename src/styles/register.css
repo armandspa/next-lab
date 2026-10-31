@@ -13,6 +13,7 @@ body {
     margin-top: 100px;
     background-color: white;
     border-radius: 5px;
+    position: relative;
 }
 
 .wrapper-register form {
@@ -37,7 +38,7 @@ body {
     text-transform: uppercase;
 }
 
-.wrapper-register .informan {
+.wrapper-register .announcement {
     /* border: 1px solid yellow; */
     padding: 20px;
     font-size: 14px;
@@ -45,6 +46,22 @@ body {
     color: #333;
     font-style: italic;
     letter-spacing: 1px;
+    position: relative;
+}
+
+.wrapper-register .announcement .loading-animation {
+    border: 1px solid #ccc;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    letter-spacing: 1px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
 }
 
 .error {
@@ -53,4 +70,20 @@ body {
 
 .success {
     color: green;
+}
+
+.wrapper-register .announcement .notification {
+    /* border: 1px solid #ccc; */
+    border-top: 1px solid gainsboro;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    letter-spacing: 1px;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
 }
