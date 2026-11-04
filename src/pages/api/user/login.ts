@@ -37,6 +37,7 @@ export default async function POST(
             password: value.password,
         });
 
+        // console.log("Login result:", user);
         if (!user.success) {
             return res.status(401).json({ error: user.error });
         }
