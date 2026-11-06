@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import bycrypt from "bcrypt";
+import { v4 as uuidv4 } from 'uuid';
 
 type LoginResult =
-	| { success: true; data: { id: number; name: string; username: string; email: string } }
+	| { success: true; data: { id: number; name: string; username: string; email: string, token: string } }
 	| { success: false; error: string };
 
 export async function login({
@@ -12,7 +13,7 @@ export async function login({
 	email: string;
 	password: string;
 }): Promise<LoginResult> {
-	
+
 	// check if user already exists
 	const user = await prisma.user.findUnique({
 		where: {
@@ -36,6 +37,17 @@ export async function login({
 		};
 	}
 
+	const token = uuidv4().toLocaleLowerCase();
+
+	await prisma.user.update({
+		where: {
+			id: user.id,
+		},
+		data: {
+			token: token,
+		},
+	});
+
 	return {
 		success: true,
 		data: {
@@ -43,6 +55,7 @@ export async function login({
 			name: user.name,
 			username: user.username,
 			email: user.email,
+			token: token,
 		},
 	};
 }

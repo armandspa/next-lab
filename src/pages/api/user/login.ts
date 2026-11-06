@@ -23,7 +23,7 @@ export default async function POST(
 		const { error, value } = await loginValidation({
 			email,
 			password,
-		});
+    });                                                 
 
 		if (error) {
 			return res.status(400).json({ error: error.details[0].message });
