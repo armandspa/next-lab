@@ -1,30 +1,30 @@
 import Joi from "joi";
 
-type data = {
+type registerData = {
 	name: string;
+	username: string;
 	email: string;
 	password: string;
 };
 
-export const validateUserData = async (data: data) => {
-	// return
+const registerValidation = async (data: registerData) => {
 	const schema = Joi.object({
-		name: Joi.string().min(3).max(30).required(),
+		name: Joi.string().min(15).max(20).required(),
+		username: Joi.string().min(6).max(25).required(),
 		email: Joi.string()
 			.email({ minDomainSegments: 2, tlds: { allow: ["com", "net"] } })
 			.required(),
-		password: Joi.string().min(6).required(),
+		password: Joi.string().min(6).max(20).required(),
 	});
 	return schema.validate(data);
 };
-
 
 type LoginData = {
-    email: string;
-    password: string;
+	email: string;
+	password: string;
 };
 
-export const validateLoginData = async (data: LoginData) => {
+const loginValidation = async (data: LoginData) => {
 	const schema = Joi.object({
 		email: Joi.string()
 			.email({ minDomainSegments: 2, tlds: { allow: ["com", "net"] } })
@@ -33,3 +33,5 @@ export const validateLoginData = async (data: LoginData) => {
 	});
 	return schema.validate(data);
 };
+
+export { registerValidation, loginValidation };

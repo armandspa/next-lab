@@ -2,22 +2,34 @@ import { prisma } from "@/lib/prisma";
 import bycrypt from "bcrypt";
 
 type RegisterResult =
-	| { success: true; data: { id: number; name: string; email: string } }
+	| {
+			success: true;
+			data: {
+				id: number;
+				name: string;
+				username: string;
+				email: string;
+				date: Date;
+			};
+	  }
 	| { success: false; error: string };
 
 export async function register({
 	name,
+	username,
 	email,
 	password,
 }: {
 	name: string;
+	username: string;
 	email: string;
 	password: string;
 }): Promise<RegisterResult> {
-	// check if user already exists
-	const userExist = await prisma.user.findFirst({
+
+	// check if user and email already exists
+	const userExist = await prisma.user.findUnique({
 		where: {
-			name: name,
+			username: username,
 		},
 	});
 
@@ -44,13 +56,28 @@ export async function register({
 	const user = await prisma.user.create({
 		data: {
 			name,
+			username,
 			email,
 			password: hashedPassword,
 		},
+		select: {
+			id: true,
+			username: true,
+			name: true,
+			email: true,
+			date: true,
+		},
 	});
 
+	// return user data
 	return {
 		success: true,
-		data: { id: user.id, name: user.name, email: user.email },
+		data: {
+			id: user.id,
+			name: user.name,
+			username: user.username,
+			email: user.email,
+			date: user.date,
+		},
 	};
 }

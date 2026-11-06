@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import bycrypt from "bcrypt";
 
 type LoginResult =
-	| { success: true; data: { id: number; name: string; email: string } }
+	| { success: true; data: { id: number; name: string; username: string; email: string } }
 	| { success: false; error: string };
 
 export async function login({
@@ -12,19 +12,20 @@ export async function login({
 	email: string;
 	password: string;
 }): Promise<LoginResult> {
+	
 	// check if user already exists
 	const user = await prisma.user.findUnique({
-        where: {
-            email,
-        },
-    });
+		where: {
+			email,
+		},
+	});
 
-    if (!user) {
-        return {
-            success: false,
-            error: "User not found",
-        };
-    }
+	if (!user) {
+		return {
+			success: false,
+			error: "User not found",
+		};
+	}
 
 	// check if password is correct
 	const isPasswordCorrect = await bycrypt.compare(password, user.password);
@@ -34,9 +35,14 @@ export async function login({
 			error: "Invalid password",
 		};
 	}
-    
+
 	return {
 		success: true,
-		data: { id: user.id, name: user.name, email: user.email },
+		data: {
+			id: user.id,
+			name: user.name,
+			username: user.username,
+			email: user.email,
+		},
 	};
 }

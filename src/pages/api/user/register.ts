@@ -1,9 +1,10 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { validateUserData } from "@/validation/validation";
+import { registerValidation } from "@/validation/user-validation";
 import { register } from "@/service/register";
 
 type Data = {
 	name: string;
+	username: string;
 	email: string;
 	password: string;
 };
@@ -14,28 +15,27 @@ export default async function POST(
 ) {
 	try {
 		
-		// 
+		// check if the request method is POST
 		if (req.method !== "POST") {
 			return res.status(405).json({ error: "Method not allowed" });
 		}
 
-		const { name, email, password } = req.body;
-		console.log("Received data:", { name, email, password });
-		// return res.status(200).json({ message: "Data received successfully" });
+		const { name, username, email, password } = req.body;
 
-		const { error, value } = await validateUserData({
+		const { error, value } = await registerValidation({
 			name,
+			username,
 			email,
 			password,
 		});
 		
 		if (error) {
-			// console.log("Validation error:", error.details[0].message);
 			return res.status(400).json({ error: error.details[0].message });
 		}
 
 		const user = await register({
 			name: value.name,
+			username: value.username,
 			email: value.email,
 			password: value.password, // Replace with actual hashed password logic
 		});
@@ -44,7 +44,7 @@ export default async function POST(
 			return res.status(400).json({ error: user.error });
 		}
 
-		return res.status(200).json({ data: user.data });
+		return res.status(201).json({ data: user.data });
 	} catch (err) {
 		console.error("database error:", err);
 		res.status(500).json({ error: "Database error" });

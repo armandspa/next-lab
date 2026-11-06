@@ -12,19 +12,26 @@ datasource db {
   provider = "mysql"
 }
 
-model User { 
-  id    Int     @id @default(autoincrement()) 
-  email String  @unique
-  name  String
-  password String
-  posts Post[]
-} 
-model Post { 
-  id        Int     @id @default(autoincrement()) 
+model User {
+  id       Int      @id @default(autoincrement())
+  name     String   @db.VarChar(20)
+  username String   @unique @db.VarChar(25)
+  email    String   @unique @db.VarChar(20)
+  password String   @db.VarChar(100)
+  date     DateTime @default(now()) @db.Timestamp(6)
+  posts    Post[]
+
+  @@map("users")
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
   title     String
-  content   String? @db.Text
-  published Boolean @default(false) 
-  
-  author    User   @relation(fields: [authorId], references: [id]) 
-  authorId  Int
-} 
+  content   String   @db.LongText
+  published Boolean  @default(false)
+  date      DateTime @default(now()) @db.Timestamp(6)
+  username  String   @db.VarChar(25)
+  author    User     @relation(fields: [username], references: [username])
+
+  @@map("posts")
+}
