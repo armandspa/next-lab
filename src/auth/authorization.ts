@@ -8,7 +8,7 @@ type AuthorizeResult =
 				name: string;
 				username: string;
 				email: string;
-                token: string;
+				token: string;
 			};
 	  }
 	| { success: false; error: string };
@@ -22,12 +22,19 @@ export async function authorize({
 		where: {
 			token: token,
 		},
+		select: {
+			id: true,
+			name: true,
+			username: true,
+			email: true,
+			token: true,
+		},
 	});
 
-    if (!user) {
-        console.log("User not found for token:", token);
-        return { success: false, error: "User not found" };
-    }
+	if (!user) {
+		console.log("User not found for token:", token);
+		return { success: false, error: "User not found" };
+	}
 
 	console.log("User found:", user);
 	return user

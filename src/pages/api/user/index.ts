@@ -1,0 +1,31 @@
+import type { NextApiRequest, NextApiResponse } from "next";
+import { authorize } from "../../../auth/authorization";
+
+export default async function handler(
+	req: NextApiRequest,
+	res: NextApiResponse,
+) {
+	try {
+		const token = req.headers.authorization;
+		const authResult = await authorize({ token: token as string });
+		if (req.method === "PUT" || req.method === "PATCH") {
+			if (!authResult.success) {
+				return res.status(401).json({ error: authResult.error });
+			}
+
+			return res
+				.status(200)
+				.json({ message: "Authorized", user: authResult.data });
+		}
+		if (req.method === "GET") {
+			// logika ambil data
+		}
+		if (req.method === "DELETE") {
+			// logika hapus
+		}
+		return res.status(405).json({ error: "Method not allowed" });
+	} catch (err) {
+		console.error("Internal server error:", err);
+		return res.status(500).json({ error: "Internal server error" });
+	}
+}
