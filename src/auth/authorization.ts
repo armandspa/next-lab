@@ -18,6 +18,10 @@ export async function authorize({
 }: {
 	token: string;
 }): Promise<AuthorizeResult> {
+	if (!token || typeof token !== "string" || token.trim() === "") {
+		return { success: false, error: "Token is required" };
+	}
+
 	const user = await prisma.user.findFirst({
 		where: {
 			token: token,

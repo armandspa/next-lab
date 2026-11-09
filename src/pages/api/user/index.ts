@@ -7,6 +7,7 @@ export default async function handler(
 ) {
 	try {
 		const token = req.headers.authorization;
+        console.log("Authorization token:", token);
 		const authResult = await authorize({ token: token as string });
 		if (req.method === "PUT" || req.method === "PATCH") {
 			if (!authResult.success) {
@@ -17,8 +18,11 @@ export default async function handler(
 				.status(200)
 				.json({ message: "Authorized", user: authResult.data });
 		}
+        // http://localhost:3000/api/user?key=value
 		if (req.method === "GET") {
-			// logika ambil data
+			console.log("GET request received");
+             console.log(req.query.key)
+            return res.status(200).json({ message: "GET request received" });
 		}
 		if (req.method === "DELETE") {
 			// logika hapus
