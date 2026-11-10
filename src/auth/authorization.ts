@@ -40,7 +40,7 @@ export async function authorize({
 		return { success: false, error: "User not found" };
 	}
 
-	console.log("User found:", user);
+	// console.log("User found:", user);
 	return user
 		? { success: true, data: user }
 		: { success: false, error: "User not found" };
