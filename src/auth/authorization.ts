@@ -9,6 +9,7 @@ type AuthorizeResult =
 				username: string;
 				email: string;
 				token: string;
+				role: string;
 			};
 	  }
 	| { success: false; error: string };
@@ -32,6 +33,7 @@ export async function authorize({
 			username: true,
 			email: true,
 			token: true,
+			role: true,
 		},
 	});
 

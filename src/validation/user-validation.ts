@@ -9,8 +9,8 @@ type registerData = {
 
 const registerValidation = async (data: registerData) => {
 	const schema = Joi.object({
-		name: Joi.string().min(15).max(20).required(),
-		username: Joi.string().min(6).max(25).required(),
+		name: Joi.string().min(10).max(20).required(),
+		username: Joi.string().min(5).max(25).required(),
 		email: Joi.string()
 			.email({ minDomainSegments: 2, tlds: { allow: ["com", "net"] } })
 			.required(),

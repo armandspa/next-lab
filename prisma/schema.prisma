@@ -19,6 +19,7 @@ model User {
   email    String   @unique @db.VarChar(20)
   password String   @db.VarChar(100)
   date     DateTime @default(now()) @db.Timestamp(6)
+  role     String   @db.VarChar(5) @default("user")
   token    String   @db.VarChar(255)
   posts    Post[]
 
