@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { authorize } from "../../../auth/authorization";
 import { update } from "@/service/users/update";
+import { deleteUser } from "@/service/users/delete";
 
 export default async function handler(
 	req: NextApiRequest,
@@ -44,9 +45,13 @@ export default async function handler(
 			// logika hapus
 			
 			const { id } = req.query;
-			console.log("DELETE request received for user ID:", id);
+			 // Implement your delete logic here, e.g., call a service to delete the user by ID
+			const deleteResult = await deleteUser(id as string);
+			if (deleteResult?.success === false) {
+				return res.status(400).json({ error: deleteResult.error });
+			}
 			
-			return res.status(200).json({ message: "DELETE request received" });
+			return res.status(200).json({ message: deleteResult});
 		}
 		return res.status(405).json({ error: "Method not allowed" });
 	} catch (err) {
