@@ -13,7 +13,7 @@ type ListResult =
     | { success: false; error: string };
 
 const list = async ({ role }: { role: string }): Promise<ListResult> => {
-    if (role !== "admin") {
+    if (role !== process.env.ROLE_ADMIN) {
         return { success: false, error: "Forbidden: Admins only" };
     }
 
