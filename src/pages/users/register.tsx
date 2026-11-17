@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+
 export default function Register() {
 	const [informasi, setInformasi] = useState<string | null>(null);
 	const [loading, setLoading] = useState(false);
@@ -59,6 +60,9 @@ export default function Register() {
 
 	return (
 		<div className="wrapper-register">
+			  <h1 className="text-3xl font-bold underline">
+      Hello world!
+    </h1>
 			<form onSubmit={onSubmit}>
 				<input type="text" name="nama" required placeholder="Nama" />
 				<input type="email" name="email" required placeholder="Email" />
