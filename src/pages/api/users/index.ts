@@ -34,13 +34,21 @@ export default async function handler(
 		}
 
 		// http://localhost:3000/api/user?id=value
+		// http://localhost:3000/api/users?limit=2&&offset=1
 		if (req.method === "GET") {
 			
 			const role = authResult.data.role;
 			// console.log("GET request received");
 			// console.log(req.query.id);
-			const listResult = await list({ role });
-			return res.status(200).json(listResult);
+			// pagination
+			const limit = req.query.limit as string | undefined
+			const offset = req.query.offset as string | undefined
+
+			// console.log(limit)
+
+			const id = req.query.id as string | undefined;
+			const listResult = await list({ role, id, limit, offset });
+			return res.status(listResult.status).json(listResult);
 			// return res.status(200).json({ message: "GET request received" });
 		}
 
@@ -51,18 +59,15 @@ export default async function handler(
 			if (!authResult.data.role || authResult.data.role !== "admin") {
 				return res
 					.status(403)
-					.json({ error: "Forbidden: Admins only" });
+					.json({ error: "Forbidden: Admins only", status: 403 });
 			}
 			// logika hapus
 
 			const { id } = req.query;
 			// Implement your delete logic here, e.g., call a service to delete the user by ID
 			const deleteResult = await deleteUser(id as string);
-			if (deleteResult?.success === false) {
-				return res.status(400).json({ error: deleteResult.error });
-			}
 
-			return res.status(200).json({ message: deleteResult });
+			return res.status(deleteResult.status).json({ message: deleteResult });
 		}
 		return res.status(405).json({ error: "Method not allowed" });
 	} catch (err) {

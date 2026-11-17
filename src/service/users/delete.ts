@@ -9,12 +9,21 @@ type DeleteResult =
 				username: string;
 				email: string;
 			};
+			status : number;
 	  }
-	| { success: false; error: string };
+	| { success: false; error: string; status: number };
 
 const deleteUser = async (id: string): Promise<DeleteResult> => {
 	// Implement your delete logic here, e.g., call a database service to delete the user by ID
 	// console.log(`Deleting user with ID: ${id}`);
+	if (id !== undefined && (!/^\d+$/.test(id) || Number(id) <= 0)) {
+		// console.error("Invalid ID format:", id);
+		return {
+			success: false,
+			error: "Invalid ID format",
+			status: 400,
+		};
+	}
 	const numberId = Number(id);
 	// Example: await database.deleteUserById(id);
 	const role = await prisma.user.findFirst({
@@ -26,6 +35,7 @@ const deleteUser = async (id: string): Promise<DeleteResult> => {
 		return {
 			success: false,
 			error: "User not found",
+			status: 404,
 		};
 	}
 
@@ -33,6 +43,7 @@ const deleteUser = async (id: string): Promise<DeleteResult> => {
 		return {
 			success: false,
 			error: "Cannot delete an admin user",
+			status: 403,
 		};
 	}
 
@@ -41,7 +52,7 @@ const deleteUser = async (id: string): Promise<DeleteResult> => {
 		select: { id: true, name: true, username: true, email: true },
 	});
 
-	console.log(deletedUser);
+	// console.log(deletedUser);
 
 	return {
 		success: true,
@@ -51,6 +62,7 @@ const deleteUser = async (id: string): Promise<DeleteResult> => {
 			username: deletedUser.username,
 			email: deletedUser.email,
 		},
+		status: 200,
 	};
 
 	// Example: await database.deleteUserById(id);
