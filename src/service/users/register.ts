@@ -11,10 +11,10 @@ type RegisterResult =
 				username: string;
 				email: string;
 				date: Date;
-				token: string;
 			};
+			status : number;
 	  }
-	| { success: false; error: string };
+	| { success: false; error: string, status: number };
 
 export async function register({
 	name,
@@ -42,12 +42,12 @@ export async function register({
 
 	if (userExist) {
 		console.log("User already exists.");
-		return { success: false, error: "User already exists" };
+		return { success: false, error: "User already exists", status : 409 };
 	}
 
 	if (emailExist) {
 		console.log("Email already exists.");
-		return { success: false, error: "Email already exists" };
+		return { success: false, error: "Email already exists", status : 409 };
 	}
 
 	// hash password
@@ -68,7 +68,6 @@ export async function register({
 			name: true,
 			email: true,
 			date: true,
-			token: true,
 		},
 	});
 
@@ -81,7 +80,7 @@ export async function register({
 			username: user.username,
 			email: user.email,
 			date: user.date,
-			token: user.token,
 		},
+		status : 201
 	};
 }

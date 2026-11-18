@@ -7,7 +7,7 @@ type registerData = {
 	password: string;
 };
 
-const registerValidation = async (data: registerData) => {
+const validateRegister = async (data: registerData) => {
 	const schema = Joi.object({
 		name: Joi.string().min(10).max(20).required(),
 		username: Joi.string().min(5).max(25).required(),
@@ -24,7 +24,7 @@ type LoginData = {
 	password: string;
 };
 
-const loginValidation = async (data: LoginData) => {
+const validateLogin = async (data: LoginData) => {
 	const schema = Joi.object({
 		email: Joi.string()
 			.email({ minDomainSegments: 2, tlds: { allow: ["com", "net"] } })
@@ -34,4 +34,4 @@ const loginValidation = async (data: LoginData) => {
 	return schema.validate(data);
 };
 
-export { registerValidation, loginValidation };
+export { validateLogin, validateRegister };

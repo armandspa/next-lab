@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import bycrypt from "bcrypt";
 import { v4 as uuidv4 } from 'uuid';
+import { validateLogin } from "../../validations/user-validation";
 
 type LoginResult =
 	| { success: true; data: { id: number; name: string; username: string; email: string, token: string } }
@@ -14,10 +15,26 @@ export async function login({
 	password: string;
 }): Promise<LoginResult> {
 
+	
+
+		const { error, value } = await validateLogin({
+			email,
+			password,
+		});
+
+		if (error) {
+			return {
+				success : false,
+				error : error.details[0].message 
+			}
+		}
+
+		console.log('penanda')
+
 	// check if user already exists
 	const user = await prisma.user.findUnique({
 		where: {
-			email,
+			email : value.email,
 		},
 	});
 

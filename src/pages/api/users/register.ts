@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { registerValidation } from "@/validation/user-validation";
+import { validateRegister } from "@/validations/user-validation";
 import { register } from "@/service/users/register";
 
 type Data = {
@@ -22,7 +22,7 @@ export default async function POST(
 
 		const { name, username, email, password } = req.body;
 
-		const { error, value } = await registerValidation({
+		const { error, value } = await validateRegister({
 			name,
 			username,
 			email,
@@ -41,7 +41,7 @@ export default async function POST(
 		});
 
 		if (!user.success) {
-			return res.status(400).json({ error: user.error });
+			return res.status(user.status).json({ error: user.error });
 		}
 
 		return res.status(201).json({ data: user.data });

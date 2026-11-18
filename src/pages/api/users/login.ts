@@ -1,5 +1,4 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { loginValidation } from "@/validation/user-validation";
 import { login } from "@/service/users/login";
 
 type Data = {
@@ -20,20 +19,12 @@ export default async function POST(
 		const { email, password } = req.body;
 		console.log("Received data:", { email, password });
 
-		const { error, value } = await loginValidation({
-			email,
-			password,
-    });                                                 
+		
 
-		if (error) {
-			return res.status(400).json({ error: error.details[0].message });
-		}
-
-		console.log("Validated data:", value);
 		// return
 		const user = await login({
-			email: value.email,
-			password: value.password,
+			email: email,
+			password: password,
 		});
 
 		if (!user.success) {
