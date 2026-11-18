@@ -30,7 +30,7 @@ export default async function handler(
 			const data = req.body as RegisterBody;
 			const updateResult = await update(authResult, data);
 
-			return res.status(201).json(updateResult);
+			return res.status(updateResult.status).json(updateResult);
 		}
 
 		// http://localhost:3000/api/user?id=value

@@ -1,13 +1,13 @@
 import Joi from "joi";
 
-type registerData = {
+type Register = {
 	name: string;
 	username: string;
 	email: string;
 	password: string;
 };
 
-const validateRegister = async (data: registerData) => {
+const validateRegister = async (data: Register) => {
 	const schema = Joi.object({
 		name: Joi.string().min(10).max(20).required(),
 		username: Joi.string().min(5).max(25).required(),
@@ -19,12 +19,12 @@ const validateRegister = async (data: registerData) => {
 	return schema.validate(data);
 };
 
-type LoginData = {
+type Login = {
 	email: string;
 	password: string;
 };
 
-const validateLogin = async (data: LoginData) => {
+const validateLogin = async (data: Login) => {
 	const schema = Joi.object({
 		email: Joi.string()
 			.email({ minDomainSegments: 2, tlds: { allow: ["com", "net"] } })
@@ -34,4 +34,15 @@ const validateLogin = async (data: LoginData) => {
 	return schema.validate(data);
 };
 
-export { validateLogin, validateRegister };
+type Update = {
+	name: string;
+};
+
+const validateUpdate = async (data: Update) => {
+	const schema = Joi.object({
+		name: Joi.string().min(10).max(20).required(),
+	});
+	return schema.validate(data);
+};
+
+export { validateLogin, validateRegister, validateUpdate };
