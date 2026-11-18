@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import jwt from "jsonwebtoken";
 
 type AuthorizeResult =
 	| {
@@ -6,9 +7,9 @@ type AuthorizeResult =
 			data: {
 				id: number;
 				name: string;
-				username: string;
-				email: string;
-				token: string;
+				username?: string;
+				email?: string;
+				token?: string;
 				role: string;
 			};
 	  }
@@ -23,27 +24,51 @@ export async function authorize({
 		return { success: false, error: "Token is required" };
 	}
 
-	const user = await prisma.user.findFirst({
-		where: {
-			token: token,
-		},
-		select: {
-			id: true,
-			name: true,
-			username: true,
-			email: true,
-			token: true,
-			role: true,
-		},
-	});
-
-	if (!user) {
-		console.log("User not found for token:", token);
-		return { success: false, error: "User not found" };
+	try {
+		interface JwtPayload {
+			id: number;
+			role: string;
+			name: string;
+		}
+		const user = jwt.verify(token, "rahasia") as JwtPayload;
+		// console.log('mulai')
+		// console.log(user,'ini jwt result')
+		return {
+			success: true,
+			data: {
+				id: user.id,
+				name: user.name,
+				role: user.role,
+			},
+		};
+	} catch (err) {
+		console.log(err);
+		return {
+			success: false,
+			error: "token expired",
+		};
 	}
 
-	// console.log("User found:", user);
-	return user
-		? { success: true, data: user }
-		: { success: false, error: "User not found" };
+	// const user = await prisma.user.findFirst({
+	// 	where: {
+	// 		token: token,
+	// 	},
+	// 	select: {
+	// 		id: true,
+	// 		name: true,
+	// 		username: true,
+	// 		email: true,
+	// 		token: true,
+	// 		role: true,
+	// 	},
+	// });
+
+	// if (!user) {
+	// 	console.log("User not found for token:", token);
+	// 	return { success: false, error: "User not found" };
+	// }
+
+	// return user
+	// 	? { success: true, data: user }
+	// 	: { success: false, error: "User not found" };
 }

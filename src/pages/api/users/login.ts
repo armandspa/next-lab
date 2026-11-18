@@ -17,9 +17,7 @@ export default async function POST(
 		}
 
 		const { email, password } = req.body;
-		console.log("Received data:", { email, password });
-
-		
+		// console.log("Received data:", { email, password });
 
 		// return
 		const user = await login({

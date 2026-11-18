@@ -13,15 +13,13 @@ export default async function handler(
 		const token = req.headers.authorization;
 		console.log("Authorization token:", token);
 		const authResult = await authorize({ token: token as string });
-
+		
 		if (!authResult.success) {
 			return res.status(401).json({ error: authResult.error });
 		}
 
 		if (req.method === "PUT" || req.method === "PATCH") {
-			// if (!authResult.success) {
-			// 	return res.status(401).json({ error: authResult.error });
-			// }
+		
 
 			interface RegisterBody {
 				name: string;
