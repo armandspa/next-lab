@@ -42,7 +42,7 @@ export async function authorize({
 			},
 		};
 	} catch (err) {
-		console.log(err);
+		// console.log(err);
 		return {
 			success: false,
 			error: "token expired",
