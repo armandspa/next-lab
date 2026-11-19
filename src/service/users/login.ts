@@ -1,12 +1,12 @@
-import { prisma } from "@/lib/prisma";
 import bycrypt from "bcrypt";
-import { v4 as uuidv4 } from "uuid";
 import jwt from "jsonwebtoken";
-import { validateLogin } from "../../validations/user-validation";
 
-type LoginResult =
-	| { success: true; data: { token: string } }
-	| { success: false; error: string };
+import { prisma } from "@/lib/prisma";
+import { validateLogin } from "@/validations/user-validation";
+
+type Login =
+	| { success: true; status: number; data: { accessToken: string } }
+	| { success: false; status: number; error: string };
 
 export async function login({
 	email,
@@ -14,7 +14,7 @@ export async function login({
 }: {
 	email: string;
 	password: string;
-}): Promise<LoginResult> {
+}): Promise<Login> {
 	const { error, value } = await validateLogin({
 		email,
 		password,
@@ -23,11 +23,10 @@ export async function login({
 	if (error) {
 		return {
 			success: false,
+			status: 422, // 422 Unprocessable Conten
 			error: error.details[0].message,
 		};
 	}
-
-	console.log("penanda");
 
 	// check if user already exists
 	const user = await prisma.user.findUnique({
@@ -39,6 +38,7 @@ export async function login({
 	if (!user) {
 		return {
 			success: false,
+			status: 404,
 			error: "User not found",
 		};
 	}
@@ -48,29 +48,30 @@ export async function login({
 	if (!isPasswordCorrect) {
 		return {
 			success: false,
+			status: 401,
 			error: "Invalid password",
 		};
 	}
 
-	// const token = uuidv4().toLocaleLowerCase();
-
-	const id = user.id;
-	const role = user.role;
-	const name = user.name;
-	const token = jwt.sign({ id, role, name }, "rahasia", { expiresIn: "10m" });
+	const { id, name, role } = user;
+	const accessKey = process.env.ACCESS_TOKEN_SECRET;
+	const accessToken = jwt.sign({ id, role, name }, accessKey, {
+		expiresIn: "10m",
+	});
 	await prisma.user.update({
 		where: {
 			id: user.id,
 		},
 		data: {
-			token: token,
+			token: accessToken,
 		},
 	});
 
 	return {
 		success: true,
+		status: 200,
 		data: {
-			token,
+			accessToken,
 		},
 	};
 }

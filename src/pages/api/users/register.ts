@@ -44,7 +44,7 @@ export default async function POST(
 			return res.status(user.status).json({ error: user.error });
 		}
 
-		return res.status(201).json({ data: user.data });
+		return res.status(user.status).json({ data: user.data });
 	} catch (err) {
 		console.error("database error:", err);
 		res.status(500).json({ error: "Database error" });
