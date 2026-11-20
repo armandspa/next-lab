@@ -53,10 +53,10 @@ export async function login({
 		};
 	}
 
-	const { id, name, role } = user;
+	const { id, name, role, username } = user;
 	const accessKey = process.env.ACCESS_TOKEN_SECRET;
-	const accessToken = jwt.sign({ id, role, name }, accessKey, {
-		expiresIn: "10m",
+	const accessToken = jwt.sign({ id, role, name, username }, accessKey, {
+		expiresIn: process.env.ACCESS_TIMEOUT,
 	});
 	await prisma.user.update({
 		where: {

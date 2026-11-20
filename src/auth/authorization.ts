@@ -7,7 +7,7 @@ type AuthorizeResult =
 			data: {
 				id: number;
 				name: string;
-				username?: string;
+				username: string;
 				email?: string;
 				token?: string;
 				role: string;
@@ -29,8 +29,9 @@ export async function authorize({
 			id: number;
 			role: string;
 			name: string;
+			username: string;
 		}
-		const user = jwt.verify(token, "rahasia") as JwtPayload;
+		const user = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET) as JwtPayload;
 		// console.log('mulai')
 		// console.log(user,'ini jwt result')
 		return {
@@ -39,6 +40,7 @@ export async function authorize({
 				id: user.id,
 				name: user.name,
 				role: user.role,
+				username: user.username
 			},
 		};
 	} catch (err) {

@@ -21,12 +21,12 @@ model User {
   date     DateTime @default(now()) @db.Timestamp(6)
   role     String   @db.VarChar(5) @default("user")
   token    String?   @db.VarChar(255)
-  posts    Post[]
+  articles    Article[]
 
   @@map("users")
 }
 
-model Post {
+model Article {
   id        Int      @id @default(autoincrement())
   title     String
   content   String   @db.LongText
@@ -35,5 +35,5 @@ model Post {
   username  String   @db.VarChar(25)
   author    User     @relation(fields: [username], references: [username])
 
-  @@map("posts")
+  @@map("articles")
 }

@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { validateRegister } from "@/validations/user-validation";
-import { register } from "@/service/users/register";
+import { register } from "@/services/users/register";
 
 type Data = {
 	name: string;

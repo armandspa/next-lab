@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
-import { login } from "@/service/users/login";
+import { login } from "@/services/users/login";
 
 type Data = {
 	email: string;

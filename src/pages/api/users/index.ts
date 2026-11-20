@@ -1,9 +1,9 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
 import { authorize } from "@/auth/authorization";
-import { update } from "@/service/users/update";
-import { deleteUser } from "@/service/users/delete";
-import { list } from "@/service/users/list";
+import { update } from "@/services/users/update";
+import { deleteUser } from "@/services/users/delete";
+import { list } from "@/services/users/list";
 
 export default async function handler(
 	req: NextApiRequest,
