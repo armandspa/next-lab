@@ -14,15 +14,9 @@ type Data =
 	  }
 	| { success: false; status: number; error: string };
 
-const getArticle = async ({
-	username,
-}: {
-	username: string;
-}): Promise<Data> => {
+const list = async ({ username }: { username?: string }): Promise<Data> => {
 	const articles = await prisma.article.findMany({
-		where: {
-			username: username,
-		},
+		where: username ? { username } : {},
 		orderBy: {
 			date: "desc", // opsional: urutkan dari terbaru
 		},
@@ -34,7 +28,7 @@ const getArticle = async ({
 			published: true,
 		},
 	});
-	if (!articles) {
+	if (articles.length === 0) {
 		return {
 			success: false,
 			status: 404,
@@ -54,4 +48,4 @@ const getArticle = async ({
 	};
 };
 
-export { getArticle };
+export { list };

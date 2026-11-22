@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { authorize } from "@/auth/authorization";
 import { add } from "@/services/articles/add";
-import { getArticle} from "@/services/articles/getArticle"
+import { list} from "@/services/articles/list"
 
 export default async function handler(
 	req: NextApiRequest,
@@ -26,10 +26,10 @@ export default async function handler(
 			}
 
 			const username = authResult.data.username
-			const articles = await getArticle({username})
+			const articles = await list({username})
 			console.log(articles)
-			return res.status(200).json({
-				data: 'dfd'
+			return res.status(articles.status).json({
+				data: articles
 			})
 		}
 
