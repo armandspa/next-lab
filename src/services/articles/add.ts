@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { validateAdd } from "@/validations/article-validation"
 
 type Data =
 	| {
@@ -23,10 +24,24 @@ const add = async ({
 	title: string;
 	content: string;
 }): Promise<Data> => {
+
+	const { error, value } = await validateAdd({
+		title,
+		content,
+	});
+
+	if (error) {
+		return {
+			success: false,
+			status: 400,
+			error:  error.details[0].message,
+		}
+	}
+
 	const article = await prisma.article.create({
 		data: {
-			title: title,
-			content: content,
+			title: value.title,
+			content: value.content,
 			username: username,
 		},
 		select: {

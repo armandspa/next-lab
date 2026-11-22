@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { authorize } from "@/auth/authorization";
-import { add } from "@/services/articles/add"
+import { add } from "@/services/articles/add";
+import { getArticle} from "@/services/articles/getArticle"
 
 export default async function handler(
 	req: NextApiRequest,
@@ -15,6 +16,7 @@ export default async function handler(
 			return res.status(401).json({ error: authResult.error });
 		}
 
+		// get article
 		if (req.method === "GET") {
 			if (authResult.data.role === process.env.ROLE_ADMIN) {
 				return res.status(403).json({
@@ -22,8 +24,16 @@ export default async function handler(
 					error: "Forbidden",
 				});
 			}
-		} 
-		
+
+			const username = authResult.data.username
+			const articles = await getArticle({username})
+			console.log(articles)
+			return res.status(200).json({
+				data: 'dfd'
+			})
+		}
+
+		// add article
 		if (req.method === "POST") {
 			if (authResult.data.role === process.env.ROLE_ADMIN) {
 				return res.status(403).json({
@@ -32,17 +42,16 @@ export default async function handler(
 				});
 			}
 
-			const username = authResult.data.username		
-			const { title, content } = req.body
-			const article = await add({username, title, content});
+			const username = authResult.data.username;
+			const { title, content } = req.body;
+			const article = await add({ username, title, content });
 			if (!article.success) {
-				return res.status(article.status).json({ data: article.error})
+				return res.status(article.status).json({ data: article.error });
 			}
 			return res.status(article.status).json({
-				data:article.data
-			})
+				data: article.data,
+			});
 		}
-
 	} catch (err) {
 		console.error("Internal server error:", err);
 		return res.status(500).json({ error: "Internal server error" });
