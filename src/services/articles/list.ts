@@ -1,25 +1,49 @@
+// src/services/article.ts
 import { prisma } from "@/lib/prisma";
+import type { ArticleListResponse } from "@/types/article-response";
 
-type Data =
-	| {
-			success: true;
-			status: number;
-			data: {
-				id: number;
-				title: string;
-				contentArticle: string;
-				date: Date;
-				published: boolean;
-			}[];
-	  }
-	| { success: false; status: number; error: string };
+const NUMERIC_RE = /^\d+$/;
 
-const list = async ({ username }: { username?: string }): Promise<Data> => {
+interface ListParams {
+	username?: string;
+	limit?: string;
+	offset?: string;
+}
+
+const list = async ({
+	username,
+	limit,
+	offset,
+}: ListParams): Promise<ArticleListResponse> => {
+	// validasi limit
+	if (limit !== undefined && !NUMERIC_RE.test(limit)) {
+		return { success: false, status: 400, error: "Invalid limit format" };
+	}
+
+	// validasi offset
+	if (offset !== undefined && !NUMERIC_RE.test(offset)) {
+		return { success: false, status: 400, error: "Invalid offset format" };
+	}
+
+	// parse ke number (default: limit 10, offset 0)
+	const take = limit !== undefined ? Number(limit) : 10;
+	const skip = offset !== undefined ? Number(offset) : 0;
+
+	// batas maksimal limit untuk cegah abuse
+	const MAX_LIMIT = 100;
+	if (take > MAX_LIMIT) {
+		return {
+			success: false,
+			status: 400,
+			error: `Limit cannot exceed ${MAX_LIMIT}`,
+		};
+	}
+
 	const articles = await prisma.article.findMany({
-		where: username ? { username } : {},
-		orderBy: {
-			date: "desc", // opsional: urutkan dari terbaru
-		},
+		where: username ? { username } : undefined,
+		take,
+		skip,
+		orderBy: { date: "desc" },
 		select: {
 			id: true,
 			title: true,
@@ -28,13 +52,7 @@ const list = async ({ username }: { username?: string }): Promise<Data> => {
 			published: true,
 		},
 	});
-	if (articles.length === 0) {
-		return {
-			success: false,
-			status: 404,
-			error: "Not Found",
-		};
-	}
+
 	return {
 		success: true,
 		status: 200,

@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { authorize } from "@/auth/authorization";
 import { add } from "@/services/articles/add";
-import { list} from "@/services/articles/list"
+import { list } from "@/services/articles/list";
 
 export default async function handler(
 	req: NextApiRequest,
@@ -25,12 +25,17 @@ export default async function handler(
 				});
 			}
 
-			const username = authResult.data.username
-			const articles = await list({username})
-			console.log(articles)
+			const limit = (req.query.limit) as string || "5";
+			const offset = (req.query.offset) as string || "0";
+
+			console.log(offset, limit);
+
+			const username = authResult.data.username;
+			const articles = await list({ username, limit, offset });
+			console.log(articles);
 			return res.status(articles.status).json({
-				data: articles
-			})
+				data: articles,
+			});
 		}
 
 		// add article
