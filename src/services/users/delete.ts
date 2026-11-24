@@ -1,49 +1,50 @@
 import { prisma } from "@/lib/prisma";
+import { UserResponse } from "@/types/user-response";
 
-type Delete =
-	| {
-			success: true;
-			status: number;
-			data: {
-				id: number;
-				name: string;
-				username: string;
-				email: string;
-			};
-	  }
-	| { success: false; status: number; error: string };
-
-const deleteUser = async (id: string): Promise<Delete> => {
+const deleteUser = async (id: string): Promise<UserResponse> => {
 	// Implement your delete logic here, e.g., call a database service to delete the user by ID
 	if (id !== undefined && (!/^\d+$/.test(id) || Number(id) <= 0)) {
 		// console.error("Invalid ID format:", id);
 		return {
 			success: false,
 			status: 400,
-			error: "Invalid ID format",
+			error: "invalid ID format",
 		};
 	}
 
 	const numberId = Number(id);
-	// Example: await database.deleteUserById(id);
-	const role = await prisma.user.findFirst({
+	const userResult = await prisma.user.findFirst({
 		where: { id: numberId },
-		select: { role: true },
+		select: { role: true, username: true },
 	});
 
-	if (!role) {
+	if (!userResult) {
 		return {
 			status: 404,
 			success: false,
-			error: "User not found",
+			error: "user not found",
 		};
 	}
 
-	if (role?.role === "admin") {
+	if (userResult?.role === process.env.ROLE_ADMIN) {
 		return {
 			status: 403,
 			success: false,
-			error: "Cannot delete an admin user",
+			error: "cannot delete an admin user",
+		};
+	}
+
+	const countArticle = await prisma.article.count({
+		where: {
+			username: userResult.username,
+		},
+	});
+
+	if (countArticle > 0) {
+		return {
+			success: false,
+			status: 400,
+			error: `user still has ${countArticle} article(s) and cannot be deleted`,
 		};
 	}
 
@@ -55,12 +56,7 @@ const deleteUser = async (id: string): Promise<Delete> => {
 	return {
 		success: true,
 		status: 200,
-		data: {
-			id: user.id,
-			name: user.name,
-			username: user.username,
-			email: user.email,
-		},
+		data: user,
 	};
 };
 

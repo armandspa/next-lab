@@ -1,46 +1,31 @@
 import Joi from "joi";
+import { User } from "@/types/user-response"
 
-type Register = {
-	name: string;
-	username: string;
-	email: string;
-	password: string;
-};
-
-const validateRegister = async (data: Register) => {
+const validateRegister = async (data: User) => {
 	const schema = Joi.object({
-		name: Joi.string().min(10).max(20).required(),
+		name: Joi.string().min(5).max(25).required(),
 		username: Joi.string().min(5).max(25).required(),
 		email: Joi.string()
 			.email({ minDomainSegments: 2, tlds: { allow: ["com", "net"] } })
 			.required(),
-		password: Joi.string().min(6).max(20).required(),
+		password: Joi.string().min(5).max(30).required(),
 	});
 	return schema.validate(data);
 };
 
-type Login = {
-	email: string;
-	password: string;
-};
-
-const validateLogin = async (data: Login) => {
+const validateLogin = async (data: User) => {
 	const schema = Joi.object({
 		email: Joi.string()
 			.email({ minDomainSegments: 2, tlds: { allow: ["com", "net"] } })
 			.required(),
-		password: Joi.string().min(6).required(),
+		password: Joi.string().min(5).required(),
 	});
 	return schema.validate(data);
 };
 
-type Update = {
-	name: string;
-};
-
-const validateUpdate = async (data: Update) => {
+const validateUpdate = async (data: User) => {
 	const schema = Joi.object({
-		name: Joi.string().min(10).max(20).required(),
+		name: Joi.string().min(5).max(25).required(),
 	});
 	return schema.validate(data);
 };

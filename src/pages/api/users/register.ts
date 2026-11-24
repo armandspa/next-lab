@@ -16,7 +16,7 @@ export default async function POST(
 	try {
 		// check if the request method is POST
 		if (req.method !== "POST") {
-			return res.status(405).json({ error: "Method not allowed" });
+			return res.status(405).json({ error: "method not allowed" });
 		}
 
 		const { name, username, email, password } = req.body;
@@ -34,7 +34,7 @@ export default async function POST(
 
 		return res.status(user.status).json({ data: user.data });
 	} catch (err) {
-		console.error("database error:", err);
-		res.status(500).json({ error: "Database error" });
+		console.error("internal server error:", err);
+		res.status(500).json({ error: "internal server error" });
 	}
 }

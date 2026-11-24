@@ -1,16 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { validateUpdate } from "@/validations/user-validation";
-
-type UpdateResult =
-	| {
-			success: true;
-			status: number;
-			data: {
-				id: number;
-				name: string;
-			};
-	  }
-	| { success: false; status: number, error: string };
+import { UserResponse } from "@/types/user-response";
 
 interface AuthResult {
 	data: {
@@ -22,8 +12,17 @@ interface AuthResult {
 const update = async (
 	authResult: AuthResult,
 	data: { name: string },
-): Promise<UpdateResult> => {
+): Promise<UserResponse> => {
 	const id = authResult.data.id;
+
+	// if (authResult.data.name == data.name) {
+	// 	console.log('ok')
+	// 	return {
+	// 		success: false,
+	// 		status: 409,
+	// 		error: 'name already exists'
+	// 	}
+	// }
 
 	const { error, value } = await validateUpdate({
 		name: data.name,
@@ -47,7 +46,7 @@ const update = async (
 		},
 	});
 
-	return { success: true,status: 201, data: user }
+	return { success: true, status: 201, data: user };
 };
 
 export { update };

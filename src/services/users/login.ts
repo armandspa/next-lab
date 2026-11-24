@@ -3,10 +3,7 @@ import jwt from "jsonwebtoken";
 
 import { prisma } from "@/lib/prisma";
 import { validateLogin } from "@/validations/user-validation";
-
-type Login =
-	| { success: true; status: number; data: { accessToken: string } }
-	| { success: false; status: number; error: string };
+import { UserResponse } from "@/types/user-response";
 
 export async function login({
 	email,
@@ -14,7 +11,7 @@ export async function login({
 }: {
 	email: string;
 	password: string;
-}): Promise<Login> {
+}): Promise<UserResponse> {
 	const { error, value } = await validateLogin({
 		email,
 		password,
@@ -39,7 +36,7 @@ export async function login({
 		return {
 			success: false,
 			status: 404,
-			error: "User not found",
+			error: "user not found",
 		};
 	}
 
@@ -49,7 +46,7 @@ export async function login({
 		return {
 			success: false,
 			status: 401,
-			error: "Invalid password",
+			error: "invalid password",
 		};
 	}
 

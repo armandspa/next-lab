@@ -3,20 +3,6 @@ import bycrypt from "bcrypt";
 import { validateRegister } from "@/validations/user-validation";
 import type { UserResponse } from "@/types/user-response";
 
-// type Register =
-// 	| {
-// 			success: true;
-// 			status: number;
-// 			data: {
-// 				id: number;
-// 				name: string;
-// 				username: string;
-// 				email: string;
-// 				date: Date;
-// 			};
-// 	  }
-// 	| { success: false; status: number; error: string };
-
 export async function register({
 	name,
 	username,
@@ -28,17 +14,20 @@ export async function register({
 	email: string;
 	password: string;
 }): Promise<UserResponse> {
-
 	const { error, value } = await validateRegister({
-			name,
-			username,
-			email,
-			password,
-		});
-		
-		if (error) {
-			// return res.status(400).json({ error: error.details[0].message });
+		name,
+		username,
+		email,
+		password,
+	});
+
+	if (error) {
+		return {
+			success: false,
+			status: 400,
+			error: error.details[0].message
 		}
+	}
 
 	// check if user and email already exists
 	const userExist = await prisma.user.findUnique({
@@ -54,13 +43,13 @@ export async function register({
 	});
 
 	if (userExist) {
-		console.log("User already exists.");
-		return { success: false, status: 409, error: "User already exists" };
+		console.log("user already exists.");
+		return { success: false, status: 409, error: "user already exists" };
 	}
 
 	if (emailExist) {
-		console.log("Email already exists.");
-		return { success: false, status: 409, error: "Email already exists" };
+		console.log("email already exists.");
+		return { success: false, status: 409, error: "email already exists" };
 	}
 
 	// hash password
@@ -69,11 +58,10 @@ export async function register({
 	// create user
 	const user = await prisma.user.create({
 		data: {
-			name : value.name,
+			name: value.name,
 			username: value.username,
 			email: value.email,
 			password: hashedPassword,
-			
 		},
 		select: {
 			id: true,

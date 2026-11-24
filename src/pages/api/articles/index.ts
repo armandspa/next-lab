@@ -58,7 +58,7 @@ export default async function handler(
 			});
 		}
 	} catch (err) {
-		console.error("Internal server error:", err);
-		return res.status(500).json({ error: "Internal server error" });
+		console.error("internal server error:", err);
+		return res.status(500).json({ error: "internal server error" });
 	}
 }
