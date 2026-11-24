@@ -1,10 +1,11 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   /* config options here */
 
 
   experimental: {
+    agentUpgrade: 'security',
     agentFeedback: true,
   },
   reactCompiler: true,

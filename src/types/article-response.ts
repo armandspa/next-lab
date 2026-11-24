@@ -1,7 +1,7 @@
 // src/types/api.ts
 import { ApiResponse } from "./api-response";
 
-export interface Article {
+interface Article {
 	id: number;
 	title: string;
 	contentArticle: string;

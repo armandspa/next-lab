@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { validateRegister } from "@/validations/user-validation";
+
 import { register } from "@/services/users/register";
 
 type Data = {
@@ -14,7 +14,6 @@ export default async function POST(
 	res: NextApiResponse,
 ) {
 	try {
-		
 		// check if the request method is POST
 		if (req.method !== "POST") {
 			return res.status(405).json({ error: "Method not allowed" });
@@ -22,22 +21,11 @@ export default async function POST(
 
 		const { name, username, email, password } = req.body;
 
-		const { error, value } = await validateRegister({
+		const user = await register({
 			name,
 			username,
 			email,
-			password,
-		});
-		
-		if (error) {
-			return res.status(400).json({ error: error.details[0].message });
-		}
-
-		const user = await register({
-			name: value.name,
-			username: value.username,
-			email: value.email,
-			password: value.password, // Replace with actual hashed password logic
+			password, // Replace with actual hashed password logic
 		});
 
 		if (!user.success) {
