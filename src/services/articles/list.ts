@@ -1,4 +1,3 @@
-// src/services/article.ts
 import { prisma } from "@/lib/prisma";
 import type { ArticleListResponse } from "@/types/article-response";
 
@@ -22,7 +21,7 @@ const list = async ({
 
 	// validasi offset
 	if (offset !== undefined && !NUMERIC_RE.test(offset)) {
-		return { success: false, status: 400, error: "Invalid offset format" };
+		return { success: false, status: 400, error: "invalid offset format" };
 	}
 
 	// parse ke number (default: limit 10, offset 0)
@@ -56,14 +55,8 @@ const list = async ({
 	return {
 		success: true,
 		status: 200,
-		data: articles.map((a) => ({
-			id: a.id,
-			title: a.title,
-			contentArticle: a.content,
-			date: a.date,
-			published: a.published,
-		})),
-	};
+		data: articles,
+	} as ArticleListResponse;
 };
 
 export { list };

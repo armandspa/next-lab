@@ -98,7 +98,7 @@ Request Header:
 
 ```json
 {
-    "Authorization" : "" // access token
+    "Authorization" : "" // refrash token
 }
 ```
 
@@ -106,7 +106,7 @@ Request Header:
 
 #### Admin
 
-- [x] `GET /api/users` - Get All [GO](#)
+- [x] `GET /api/users` - Get All [GO](docs/users.md)
 - [x] `GET /api/users?id=id` - Get By ID
 - [x] `DELETE /api/users?id=id` - Delete By ID
 

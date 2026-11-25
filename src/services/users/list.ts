@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { UserResponse } from "@/types/user-response"
 
 type ListResult =
 	| {
@@ -23,15 +24,15 @@ const list = async ({
 	id?: string;
 	limit?: string;
 	offset?: string;
-}): Promise<ListResult> => {
+}): Promise<UserResponse> => {
 	if (role !== process.env.ROLE_ADMIN) {
-		return { success: false, error: "Forbidden: Admins only", status: 403 };
+		return { success: false, error: "forbidden: admins only", status: 403 };
 	}
 
 	if (id !== undefined && (!/^\d+$/.test(id) || Number(id) <= 0)) {
 		return {
 			success: false,
-			error: "Invalid ID format",
+			error: "invalid ID format",
 			status: 400,
 		};
 	}
@@ -39,7 +40,7 @@ const list = async ({
 	if (limit !== undefined && (!/^\d+$/.test(limit))) {
 		return {
 			success: false,
-			error: "Invalid ID format",
+			error: "invalid ID format",
 			status: 400,
 		};
 	}
@@ -47,7 +48,7 @@ const list = async ({
 	if (offset !== undefined && (!/^\d+$/.test(offset))) {
 		return {
 			success: false,
-			error: "Invalid ID format",
+			error: "invalid ID format",
 			status: 400,
 		};
 	}
@@ -63,7 +64,7 @@ const list = async ({
 		},
 	});
 
-	return { success: true, data: users, status: 200 } as ListResult;
+	return { success: true, data: users, status: 200 } as UserResponse;
 };
 
 export { list };

@@ -28,28 +28,30 @@ export default async function handler(
 			const updateResult = await update(authResult, data);
 			if (!updateResult.success) {
 				return res.status(updateResult.status).json({
-					error: updateResult.error
-					
-				})
+					error: updateResult.error,
+				});
 			}
 			return res.status(updateResult.status).json(updateResult.data);
 		}
 
 		if (req.method === "GET") {
 			const role = authResult.data.role;
-			
+
 			// pagination
 			const limit = req.query.limit as string | undefined;
 			const offset = req.query.offset as string | undefined;
 
 			const id = req.query.id as string | undefined;
 			const listResult = await list({ role, id, limit, offset });
-			return res.status(listResult.status).json(listResult);
-			
+			if (!listResult.success) {
+				return res.status(listResult.status).json({
+					error: listResult.error,
+				});
+			}
+			return res.status(listResult.status).json(listResult.data);
 		}
 
 		if (req.method === "DELETE") {
-			
 			if (
 				!authResult.data.role ||
 				authResult.data.role !== process.env.ROLE_ADMIN
@@ -64,7 +66,9 @@ export default async function handler(
 			// Implement your delete logic here, e.g., call a service to delete the user by ID
 			const deleteResult = await deleteUser(id as string);
 			if (!deleteResult.success) {
-				res.status(deleteResult.status).json({error: deleteResult.error})
+				res.status(deleteResult.status).json({
+					error: deleteResult.error,
+				});
 			}
 
 			return res

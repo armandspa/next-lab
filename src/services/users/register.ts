@@ -76,12 +76,6 @@ export async function register({
 	return {
 		success: true,
 		status: 201,
-		data: {
-			id: user.id,
-			name: user.name,
-			username: user.username,
-			email: user.email,
-			date: user.date,
-		},
-	};
+		data: [user],
+	} as UserResponse;
 }
