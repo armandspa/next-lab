@@ -38,6 +38,31 @@ npm run start
 
 ## Api documentation
 
+- Endpoint: `POST /api/users/register`
+
+    Request Body:
+
+    ```json
+    {
+        "name": "",
+        "username": "",
+        "email": "",
+        "password": ""
+    }
+    ```
+
+    Response Success:
+
+    ```json
+    {
+        "id": "",
+        "name": "",
+        "username": "",
+        "email": "",
+        "date": ""
+    }
+    ```
+
 ### Link List
 
 > **_USER_**
