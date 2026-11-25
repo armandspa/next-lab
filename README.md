@@ -7,14 +7,14 @@
 npm ci
 ```
 
-- .env
+.env
 
 ```.env
 # mysql
-DATABASE_URL="mysql://root:root@localhost:3306/db_test"
-DATABASE_USER="root"
-DATABASE_PASSWORD="root"
-DATABASE_NAME="db_test"
+DATABASE_URL="mysql://<user>:<password>@localhost:3306/<database>"
+DATABASE_USER="<user>"
+DATABASE_PASSWORD="<password>"
+DATABASE_NAME="<database>"
 DATABASE_HOST="localhost"
 DATABASE_PORT=3306
 # role
@@ -96,7 +96,6 @@ npm run start
 
 #### Admin
 
-- [x] `GET /api/users` - Register [GO](#)
 - [x] `GET /api/users` - Get All [GO](#)
 - [x] `GET /api/users?id=id` - Get By ID
 - [x] `DELETE /api/users?id=id` - Delete By ID
@@ -104,3 +103,5 @@ npm run start
 #### User
 
 - [x] `PATCH /api/users` - Update
+- [x] `POST /api/articles` - Post
+  
