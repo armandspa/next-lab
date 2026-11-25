@@ -92,6 +92,16 @@ npm run start
     }
     ```
 
+### Implementation Authentication
+
+Request Header:
+
+```json
+{
+    "Authorization" : "" // access token
+}
+```
+
 ### Link List
 
 #### Admin
