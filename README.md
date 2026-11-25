@@ -2,8 +2,12 @@
 
 ## Overview
 
-- npm ci
-- create a file with name .env
+```bash
+# install dependencies
+npm ci
+```
+
+- .env
 
 ```.env
 # mysql
@@ -20,11 +24,11 @@ ACCESS_TOKEN_SECRET="rahasia"
 ACCESS_TIMEOUT="20m"
 ```
 
-- npx prisma migrate dev
-- npx prisma generate
-- run the server
-
 ```bash
+# migrate database & generate
+npx prisma migrate dev
+npx prisma generate
+
 # run the development server
 npm run dev
 # build server
@@ -37,6 +41,8 @@ npm run start
 - Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 ## Api documentation
+
+### Register
 
 - Endpoint: `POST /api/users/register`
 
@@ -63,8 +69,38 @@ npm run start
     }
     ```
 
+### Login
+
+- Endpoint: `POST /api/users/login`
+
+    Request Body:
+
+    ```json
+    {
+        "email": "",
+        "password": ""
+    }
+    ```
+
+    Response Success:
+
+    ```json
+    {
+        "data": {
+        "accessToken": ""
+        }
+    }
+    ```
+
 ### Link List
 
-> **_USER_**
+#### Admin
 
-- [x] `POST /api/users/register` - register [GO](#)
+- [x] `GET /api/users` - Register [GO](#)
+- [x] `GET /api/users` - Get All [GO](#)
+- [x] `GET /api/users?id=id` - Get By ID
+- [x] `DELETE /api/users?id=id` - Delete By ID
+
+#### User
+
+- [x] `PATCH /api/users` - Update
