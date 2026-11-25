@@ -2,8 +2,8 @@
 
 ## Overview
 
-> npm ci
-> create a file with name .env
+- npm ci
+- create a file with name .env
 
 ```.env
 # mysql
@@ -20,9 +20,9 @@ ACCESS_TOKEN_SECRET="rahasia"
 ACCESS_TIMEOUT="20m"
 ```
 
-> npx prisma migrate dev
-> npx prisma generate
-> run the server
+- npx prisma migrate dev
+- npx prisma generate
+- run the server
 
 ```bash
 # run the development server
@@ -34,12 +34,12 @@ npm run start
 
 ```
 
-> Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 ## Api documentation
 
 ### Link List
 
-> ***USER***
+> **_USER_**
 
-- [x] `POST /api/users/register` - register  [GO](#)
+- [x] `POST /api/users/register` - register [GO](#)
