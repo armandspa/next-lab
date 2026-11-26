@@ -2,11 +2,11 @@
 import { ApiResponse } from "./api-response";
 
 export interface User {
-	id?: number;
-	name?: string;
-	username?: string;
+	id: number;
+	name: string;
+	username: string;
 	email?: string;
-	date?: Date;
+	date: Date;
 	token?: string;
 	password?: string;
 	accessToken?: string;

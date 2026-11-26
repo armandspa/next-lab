@@ -1,5 +1,5 @@
+// npm package
 import type { NextApiRequest, NextApiResponse } from "next";
-
 import { register } from "@/services/users/register";
 
 type Data = {
