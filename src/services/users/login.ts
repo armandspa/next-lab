@@ -1,9 +1,10 @@
+// npm packages
 import bycrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 import { prisma } from "@/lib/prisma";
 import { validateLogin } from "@/validations/user-validation";
-import { UserResponse } from "@/types/user-response";
+import { LoginResponse } from "@/types/user-response";
 
 export async function login({
 	email,
@@ -11,7 +12,7 @@ export async function login({
 }: {
 	email: string;
 	password: string;
-}): Promise<UserResponse> {
+}): Promise<LoginResponse> {
 	const { error, value } = await validateLogin({
 		email,
 		password,
@@ -67,8 +68,6 @@ export async function login({
 	return {
 		success: true,
 		status: 200,
-		data: {
-			accessToken,
-		},
+		data: { accessToken },
 	};
 }

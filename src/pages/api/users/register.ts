@@ -21,18 +21,18 @@ export default async function POST(
 
 		const { name, username, email, password } = req.body;
 
-		const user = await register({
+		const response = await register({
 			name,
 			username,
 			email,
 			password, // Replace with actual hashed password logic
 		});
 
-		if (!user.success) {
-			return res.status(user.status).json({ error: user.error });
+		if (!response.success) {
+			return res.status(response.status).json({ error: response.error });
 		}
 
-		return res.status(user.status).json({ data: user.data });
+		return res.status(response.status).json({ data: response.data });
 	} catch (err) {
 		console.error("internal server error:", err);
 		res.status(500).json({ error: "internal server error" });

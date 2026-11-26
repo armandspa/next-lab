@@ -9,13 +9,13 @@ export default async function POST(req: NextApiRequest, res: NextApiResponse) {
 		}
 
 		const { email, password } = req.body;
-		const user = await login({ email, password });
+		const response = await login({ email, password });
 
-		if (!user.success) {
-			return res.status(user.status).json({ error: user.error });
+		if (!response.success) {
+			return res.status(response.status).json({ error: response.error });
 		}
 
-		return res.status(user.status).json({ data: user.data });
+		return res.status(response.status).json({ data: response.data });
 	} catch (err) {
 		console.error("internal server error:", err);
 		res.status(500).json({ error: "internal server error" });

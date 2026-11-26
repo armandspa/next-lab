@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import bycrypt from "bcrypt";
 import { validateRegister } from "@/validations/user-validation";
-import type { UserResponse } from "@/types/user-response";
+import type { RegisterResponse } from "@/types/user-response";
 
 export async function register({
 	name,
@@ -13,7 +13,7 @@ export async function register({
 	username: string;
 	email: string;
 	password: string;
-}): Promise<UserResponse> {
+}): Promise<RegisterResponse> {
 	const { error, value } = await validateRegister({
 		name,
 		username,
@@ -25,8 +25,8 @@ export async function register({
 		return {
 			success: false,
 			status: 400,
-			error: error.details[0].message
-		}
+			error: error.details[0].message,
+		};
 	}
 
 	// check if user and email already exists
@@ -77,5 +77,5 @@ export async function register({
 		success: true,
 		status: 201,
 		data: user,
-	} as UserResponse;
+	};
 }

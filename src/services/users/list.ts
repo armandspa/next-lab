@@ -48,10 +48,12 @@ const list = async ({
 			name: true,
 			username: true,
 			email: true,
+			date: true
 		},
 	});
+	console.log(users)
 
-	return { success: true, data: users, status: 200 } as UserResponse;
+	return { success: true, data: users, status: 200 };
 };
 
 export { list };

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { validateUpdate } from "@/validations/user-validation";
-import { UserResponse } from "@/types/user-response";
+import { UpdateResponse } from "@/types/user-response";
 
 interface AuthResult {
 	data: {
@@ -12,7 +12,7 @@ interface AuthResult {
 const update = async (
 	authResult: AuthResult,
 	data: { name: string },
-): Promise<UserResponse> => {
+): Promise<UpdateResponse> => {
 	const id = authResult.data.id;
 
 	// if (authResult.data.name == data.name) {
