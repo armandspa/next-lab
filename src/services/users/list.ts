@@ -1,19 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { UserResponse } from "@/types/user-response"
 
-type ListResult =
-	| {
-			success: true;
-			data: {
-				id: number;
-				name: string;
-				username: string;
-				email: string;
-			}[];
-			status: number;
-	  }
-	| { success: false; error: string; status: number };
-
 const list = async ({
 	role,
 	id,

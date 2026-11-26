@@ -76,6 +76,6 @@ export async function register({
 	return {
 		success: true,
 		status: 201,
-		data: [user],
+		data: user,
 	} as UserResponse;
 }
