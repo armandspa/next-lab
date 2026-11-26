@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { DeleteResponse } from "@/types/user-response";
 
-const deleteUser = async (id: string): Promise<DeleteResponse> => {
+export const remove = async (id: string): Promise<DeleteResponse> => {
 	// Implement your delete logic here, e.g., call a database service to delete the user by ID
 	if (id !== undefined && (!/^\d+$/.test(id) || Number(id) <= 0)) {
 		// console.error("Invalid ID format:", id);
@@ -60,4 +60,4 @@ const deleteUser = async (id: string): Promise<DeleteResponse> => {
 	};
 };
 
-export { deleteUser };
+

@@ -68,6 +68,6 @@ export async function login({
 	return {
 		success: true,
 		status: 200,
-		data: { accessToken },
+		data: { access_token : accessToken },
 	};
 }

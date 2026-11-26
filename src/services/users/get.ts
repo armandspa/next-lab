@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
-import { UserResponse } from "@/types/user-response"
+import { GetResponse } from "@/types/user-response"
 
-const list = async ({
+const get = async ({
 	role,
 	id,
 	limit,
@@ -11,7 +11,7 @@ const list = async ({
 	id?: string;
 	limit?: string;
 	offset?: string;
-}): Promise<UserResponse> => {
+}): Promise<GetResponse> => {
 	if (role !== process.env.ROLE_ADMIN) {
 		return { success: false, error: "forbidden: admins only", status: 403 };
 	}
@@ -53,7 +53,7 @@ const list = async ({
 	});
 	console.log(users)
 
-	return { success: true, data: users, status: 200 };
+	return { success: true,status: 200, data: users};
 };
 
-export { list };
+export { get };

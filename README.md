@@ -46,51 +46,53 @@ npm run start
 
 - Endpoint: `POST /api/users/register`
 
-    Request Body:
+Request Body:
 
-    ```json
-    {
-        "name": "",
+```json
+{
+    "name": "",
+    "username": "",
+    "email": "",
+    "password": ""
+}
+```
+
+Response Success:
+
+```json
+{
+    "data": {
+        "id": ,
         "username": "",
-        "email": "",
-        "password": ""
-    }
-    ```
-
-    Response Success:
-
-    ```json
-    {
-        "id": "",
         "name": "",
-        "username": "",
         "email": "",
         "date": ""
     }
-    ```
+}
+```
 
 ### Login
 
 - Endpoint: `POST /api/users/login`
 
-    Request Body:
+Request Body:
 
-    ```json
-    {
-        "email": "",
-        "password": ""
+```json
+{
+    "email": "",
+    "password": ""
+}
+```
+
+Response Success:
+
+```json
+{
+    "data": {
+        "access_token": ""
     }
-    ```
-
-    Response Success:
-
-    ```json
-    {
-        "data": {
-        "accessToken": ""
-        }
-    }
-    ```
+}
+```
 
 ### Implementation Authentication
 
@@ -98,7 +100,7 @@ Request Header:
 
 ```json
 {
-    "Authorization" : "" // refrash token
+    "Authorization": "" // refrash token
 }
 ```
 
@@ -106,12 +108,11 @@ Request Header:
 
 #### Admin
 
-- [x] `GET /api/users` - Get All [GO](docs/users.md)
-- [x] `GET /api/users?id=id` - Get By ID
-- [x] `DELETE /api/users?id=id` - Delete By ID
+- [x] `GET /api/users?limit=value&offset=value` - Get All [GO](docs/users.md###get-all-user)
+- [ ] `GET /api/users?id=id` - Get By ID
+- [ ] `DELETE /api/users?id=id` - Delete By ID
 
 #### User
 
-- [x] `PATCH /api/users` - Update
-- [x] `POST /api/articles` - Post
-  
+- [ ] `PATCH /api/users` - Update
+- [ ] `POST /api/articles` - Post
