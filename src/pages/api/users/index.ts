@@ -59,20 +59,19 @@ export default async function handler(
 			) {
 				return res
 					.status(403)
-					.json({ error: "forbidden: admins only", status: 403 });
+					.json({ error: "forbidden: admins only" });
 			}
-			
+
 			// logika hapus
 			const { id } = req.query;
 			// Implement your delete logic here, e.g., call a service to delete the user by ID
 			const response = await remove(id as string);
 			if (!response.success) {
-				res.status(response.status).json({
+				return res.status(response.status).json({
 					error: response.error,
 				});
 			}
-
-			return res.status(response.status).json({ message: response });
+			return res.status(response.status).json({ data: response.data });
 		}
 		return res.status(405).json({ error: "method not allowed" });
 	} catch (err) {

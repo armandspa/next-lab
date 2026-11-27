@@ -109,7 +109,7 @@ Request Header:
 #### Admin
 
 - [x] `GET /api/users?limit=value&offset=value` - Get All [GO](docs/users.md###get-all-user)
-- [ ] `GET /api/users?id=id` - Get By ID
+- [x] `GET /api/users?id=id` - Get By ID [GO](docs/users.md###get-by-id)
 - [ ] `DELETE /api/users?id=id` - Delete By ID
 
 #### User
