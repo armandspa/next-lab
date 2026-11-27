@@ -100,7 +100,7 @@ Request Header:
 
 ```json
 {
-    "Authorization": "" // refrash token
+    "Authorization": ""
 }
 ```
 
@@ -114,5 +114,5 @@ Request Header:
 
 #### User
 
-- [ ] `PATCH /api/users` - Update
-- [ ] `POST /api/articles` - Post
+- [x] `PATCH /api/user` - Update [GO](docs/user.md#update-user)
+- [x] `POST /api/articles` - Add Article [GO](docs/article.md#add-article)

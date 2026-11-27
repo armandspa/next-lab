@@ -15,15 +15,6 @@ const update = async (
 ): Promise<UpdateResponse> => {
 	const id = authResult.data.id;
 
-	// if (authResult.data.name == data.name) {
-	// 	console.log('ok')
-	// 	return {
-	// 		success: false,
-	// 		status: 409,
-	// 		error: 'name already exists'
-	// 	}
-	// }
-
 	const { error, value } = await validateUpdate({
 		name: data.name,
 	});

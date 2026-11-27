@@ -1,19 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import { validateAdd } from "@/validations/article-validation"
-
-type Data =
-	| {
-			success: true;
-			status: number;
-			data: {
-				id: number;
-				title: string;
-				contentArticle: string;
-				username: string;
-				
-			};
-	  }
-	| { success: false; status: number; error: string };
+import { validateAdd } from "@/validations/article-validation";
+import { ArticleListResponse } from "@/types/article-response";
 
 const add = async ({
 	username,
@@ -23,8 +10,7 @@ const add = async ({
 	username: string;
 	title: string;
 	content: string;
-}): Promise<Data> => {
-
+}): Promise<ArticleListResponse> => {
 	const { error, value } = await validateAdd({
 		title,
 		content,
@@ -34,8 +20,8 @@ const add = async ({
 		return {
 			success: false,
 			status: 400,
-			error:  error.details[0].message,
-		}
+			error: error.details[0].message,
+		};
 	}
 
 	const article = await prisma.article.create({
@@ -45,24 +31,19 @@ const add = async ({
 			username: username,
 		},
 		select: {
-			id : true,
+			id: true,
 			title: true,
 			content: true,
 			username: true,
 			date: true,
-			published: true
-		}
+			published: true,
+		},
 	});
 
 	return {
 		success: true,
 		status: 201,
-		data: {
-			id: article.id,
-			title: article.title,
-			contentArticle: article.content,
-			username: article.username,
-		},
+		data: article,
 	};
 };
 

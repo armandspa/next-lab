@@ -56,3 +56,26 @@ Response Success:
     }
 }
 ```
+
+## Update User
+
+- Endpoint: `PATCH /api/users`
+
+Request Body:
+
+```json
+{
+    "name": ""
+}
+```
+
+Response Seccess:
+
+```json
+{
+    "data": {
+        "id": ,
+        "name": ""
+    }
+}
+```

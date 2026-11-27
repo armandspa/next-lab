@@ -21,12 +21,12 @@ export default async function handler(
 			if (authResult.data.role === process.env.ROLE_ADMIN) {
 				return res.status(403).json({
 					success: false,
-					error: "Forbidden",
+					error: "forbidden",
 				});
 			}
 
-			const limit = (req.query.limit) as string || "5";
-			const offset = (req.query.offset) as string || "0";
+			const limit = (req.query.limit as string) || "5";
+			const offset = (req.query.offset as string) || "0";
 
 			console.log(offset, limit);
 
@@ -43,18 +43,20 @@ export default async function handler(
 			if (authResult.data.role === process.env.ROLE_ADMIN) {
 				return res.status(403).json({
 					success: false,
-					error: "Forbidden",
+					error: "forbidden",
 				});
 			}
 
 			const username = authResult.data.username;
 			const { title, content } = req.body;
-			const article = await add({ username, title, content });
-			if (!article.success) {
-				return res.status(article.status).json({ data: article.error });
+			const response = await add({ username, title, content });
+			if (!response.success) {
+				return res
+					.status(response.status)
+					.json({ data: response.error });
 			}
-			return res.status(article.status).json({
-				data: article.data,
+			return res.status(response.status).json({
+				data: response.data,
 			});
 		}
 	} catch (err) {
