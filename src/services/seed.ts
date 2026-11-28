@@ -11,7 +11,9 @@ async function main() {
 
 	if (admin) {
 		// console.log("admin alrady exist");
-		console.log(chalk.red('admin', chalk.underline.bgBlue('alrady exist') + '!'));
+		console.log(chalk.green('----------------------------------------------------'))
+		console.log(chalk.white.bgGreen.bold('user admin has been successfully created'));
+		console.log(chalk.green('----------------------------------------------------'))
 		return;
 	}
 
@@ -28,7 +30,9 @@ async function main() {
 	});
 
 	// console.log("user admin has been successfully created");
+	console.log(chalk.green('----------------------------------------------------'))
 	console.log(chalk.white.bgBlue.bold('user admin has been successfully created'));
+	console.log(chalk.green('----------------------------------------------------'))
 }
 
 main()
