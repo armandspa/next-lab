@@ -70,7 +70,7 @@ export default async function handler(
 		if (req.method === "PATCH") {
 			const id = req.query.id;
 			if (typeof id !== "string") {
-				return res.status(400).json({ error: "Invalid id" });
+				return res.status(400).json({ error: "invalid id" });
 			}
 			const username = authResult.data.username;
 
