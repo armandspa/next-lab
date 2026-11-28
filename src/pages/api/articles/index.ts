@@ -16,7 +16,7 @@ export default async function handler(
 			return res.status(401).json({ error: authResult.error });
 		}
 
-		// get article
+		// Get user's articles
 		if (req.method === "GET") {
 			if (authResult.data.role === process.env.ROLE_ADMIN) {
 				return res.status(403).json({
@@ -31,10 +31,15 @@ export default async function handler(
 			console.log(offset, limit);
 
 			const username = authResult.data.username;
-			const articles = await list({ username, limit, offset });
-			console.log(articles);
-			return res.status(articles.status).json({
-				data: articles,
+			const response = await list({ username, limit, offset });
+			if (!response.success) {
+				return res.status(response.status).json({
+					error: response.error,
+				});
+			}
+
+			return res.status(response.status).json({
+				data: response.data,
 			});
 		}
 

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { validateAdd } from "@/validations/article-validation";
-import { ArticleListResponse } from "@/types/article-response";
+import { ArticleAddResponse } from "@/types/article-response";
 
 const add = async ({
 	username,
@@ -10,7 +10,7 @@ const add = async ({
 	username: string;
 	title: string;
 	content: string;
-}): Promise<ArticleListResponse> => {
+}): Promise<ArticleAddResponse> => {
 	const { error, value } = await validateAdd({
 		title,
 		content,
@@ -21,6 +21,20 @@ const add = async ({
 			success: false,
 			status: 400,
 			error: error.details[0].message,
+		};
+	}
+
+	const existingArticle = await prisma.article.findFirst({
+		where: {
+			title: title,
+		},
+	});
+
+	if (existingArticle) {
+		return {
+			success: false,
+			status: 309,
+			error: "article exist",
 		};
 	}
 

@@ -28,3 +28,31 @@ Response Success:
 }
 
 ```
+
+## Get Articles
+
+- Endpoint: `GET /api/articles`
+
+Response Success:
+
+```json
+{
+    "data": [
+        {
+            "id": ,
+            "title": "",
+            "date": "",
+            "published": ,
+            "username": ""
+        },
+        {
+            "id": 2,
+            "title": "",
+            "date": "",
+            "published": ,
+            "username": ""
+        },
+        
+    ]
+}
+```

@@ -10,4 +10,12 @@ interface Add {
 	username: string;
 }
 
-export type ArticleListResponse = ApiResponse<Add>;
+ interface Get {
+	id: number;
+	title: string;
+	date: Date;
+	published: boolean;
+	username: string;
+ }
+export type ArticleAddResponse = ApiResponse<Add>;
+export type ArticleListResponse = ApiResponse<Get[]>

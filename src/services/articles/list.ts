@@ -46,9 +46,9 @@ const list = async ({
 		select: {
 			id: true,
 			title: true,
-			content: true,
 			date: true,
 			published: true,
+			username: true
 		},
 	});
 
@@ -56,7 +56,7 @@ const list = async ({
 		success: true,
 		status: 200,
 		data: articles,
-	} as ArticleListResponse;
+	}
 };
 
 export { list };
