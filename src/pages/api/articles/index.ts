@@ -1,7 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { authorize } from "@/auth/authorization";
 import { add } from "@/services/articles/add";
-import { list } from "@/services/articles/list";
+import { get } from "@/services/articles/get";
+import { update } from "@/services/articles/update";
 
 export default async function handler(
 	req: NextApiRequest,
@@ -31,7 +32,7 @@ export default async function handler(
 			console.log(offset, limit);
 
 			const username = authResult.data.username;
-			const response = await list({ username, limit, offset });
+			const response = await get({ username, limit, offset });
 			if (!response.success) {
 				return res.status(response.status).json({
 					error: response.error,
@@ -43,7 +44,7 @@ export default async function handler(
 			});
 		}
 
-		// add article
+		// post user's article
 		if (req.method === "POST") {
 			if (authResult.data.role === process.env.ROLE_ADMIN) {
 				return res.status(403).json({
@@ -63,6 +64,19 @@ export default async function handler(
 			return res.status(response.status).json({
 				data: response.data,
 			});
+		}
+
+		// update user's aritcle
+		if (req.method === "PATCH") {
+			const id = req.query.id;
+			if (typeof id !== "string") {
+				return res.status(400).json({ error: "Invalid id" });
+			}
+			const username = authResult.data.username;
+
+			const response = await update({ id, username });
+
+			console.log(id);
 		}
 	} catch (err) {
 		console.error("internal server error:", err);

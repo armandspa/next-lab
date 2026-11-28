@@ -29,7 +29,7 @@ Response Success:
 
 ```
 
-## Get Articles
+## Get User's Articles
 
 - Endpoint: `GET /api/articles`
 

@@ -9,7 +9,7 @@ interface ListParams {
 	offset?: string;
 }
 
-const list = async ({
+export const get = async ({
 	username,
 	limit,
 	offset,
@@ -59,4 +59,3 @@ const list = async ({
 	}
 };
 
-export { list };

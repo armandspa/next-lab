@@ -116,3 +116,6 @@ Request Header:
 
 - [x] `PATCH /api/user` - Update [GO](docs/user.md#update-user)
 - [x] `POST /api/articles` - Add Article [GO](docs/article.md#add-article)
+- [x] `GET /api/articles` - Get user's articles [GO](docs/article.md#get-user's-articles)
+
+#### Public
