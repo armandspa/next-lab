@@ -18,9 +18,9 @@ DATABASE_NAME="<database>"
 DATABASE_HOST="localhost"
 DATABASE_PORT=3306
 # role
-ROLE_ADMIN="admin"
+ROLE_ADMIN="ADMIN"
 # jwt
-ACCESS_TOKEN_SECRET="rahasia"
+ACCESS_TOKEN_SECRET="secret"
 ACCESS_TIMEOUT="20m"
 ```
 
@@ -31,8 +31,12 @@ npx prisma generate
 
 # run the development server
 npm run dev
+# create user admin
+npx prisma db seed # default email: admin@example.com password: admin
 # build server
 npm run build
+# uninstall devDependencies
+npm prune --omit=dev
 # run the production server
 npm run start
 
