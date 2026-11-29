@@ -122,6 +122,6 @@ Request Header:
 - [x] `POST /api/articles` - add user's article [GO](docs/article.md#add-article)
 - [x] `GET /api/articles` - get user's articles [GO](docs/article.md#get-user's-articles)
 - [x] `PATCH /api/articles?id=di` - update user's article [GO](docs/article.md#update-user's-articles)
-- [x] `DELETE /api/article?id=id` - delete user's article [GO] (docs/article.md#delete-user's-articles)
+- [x] `DELETE /api/article?id=id` - delete user's article [GO](docs/article.md#delete-user's-articles)
 
 #### Public
