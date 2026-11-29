@@ -23,7 +23,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts",
+    "**/*.mts", "src/services/seed.ts",
     //  "env.d.ts"
   ],
   "exclude": ["node_modules"]

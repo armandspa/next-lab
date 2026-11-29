@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcrypt";
-import chalk from 'chalk';
+import chalk from "chalk";
 
 async function main() {
 	const admin = await prisma.user.findFirst({
@@ -11,14 +11,23 @@ async function main() {
 
 	if (admin) {
 		// console.log("admin alrady exist");
-		console.log(chalk.green('----------------------------------------------------'))
-		console.log(chalk.white.bgGreen.bold('user admin has been successfully created'));
-		console.log(chalk.green('----------------------------------------------------'))
+		console.log(
+			chalk.green("----------------------------------------------------"),
+		);
+		console.log(
+			chalk.white.bgGreen.bold(
+				"user admin has been successfully created",
+			),
+		);
+		console.log(
+			chalk.green("----------------------------------------------------"),
+		);
 		return;
 	}
 
-	const password = await bcrypt.hash("admin", 10);
+	const password = await bcrypt.hash('admin', 10);
 
+	// return
 	await prisma.user.create({
 		data: {
 			name: "Administrator",
@@ -30,9 +39,15 @@ async function main() {
 	});
 
 	// console.log("user admin has been successfully created");
-	console.log(chalk.green('----------------------------------------------------'))
-	console.log(chalk.white.bgBlue.bold('user admin has been successfully created'));
-	console.log(chalk.green('----------------------------------------------------'))
+	console.log(
+		chalk.green("----------------------------------------------------"),
+	);
+	console.log(
+		chalk.white.bgBlue.bold("user admin has been successfully created"),
+	);
+	console.log(
+		chalk.green("----------------------------------------------------"),
+	);
 }
 
 main()
