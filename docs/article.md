@@ -56,3 +56,31 @@ Response Success:
     ]
 }
 ```
+
+## Update User's Articles
+
+- Endpoint: `PATCH /api/articles?id=id`
+
+Request Body:
+
+```json
+{
+    "title": "",
+    "content": ""
+}
+```
+
+Response Success:
+
+```json
+{
+    "data": {
+        "id": ,
+        "title": "",
+        "content": "",
+        "published": false,
+        "date": "",
+        "username": ""
+    }
+}
+```

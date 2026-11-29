@@ -28,11 +28,11 @@ ACCESS_TIMEOUT="20m"
 # migrate database & generate
 npx prisma migrate dev
 npx prisma generate
+# create user admin
+npx prisma db seed # default email: admin@example.com password: admin
 
 # run the development server
 npm run dev
-# create user admin
-npx prisma db seed # default email: admin@example.com password: admin
 # build server
 npm run build
 # uninstall devDependencies
@@ -118,8 +118,9 @@ Request Header:
 
 #### User
 
-- [x] `PATCH /api/user` - Update [GO](docs/user.md#update-user)
-- [x] `POST /api/articles` - Add Article [GO](docs/article.md#add-article)
+- [x] `PATCH /api/user` - Update user [GO](docs/user.md#update-user)
+- [x] `POST /api/articles` - Add user's article [GO](docs/article.md#add-article)
 - [x] `GET /api/articles` - Get user's articles [GO](docs/article.md#get-user's-articles)
+- [x] `PATCH /api/articles` - Update user's article [GO](docs/article.md#update-user's-articles)
 
 #### Public

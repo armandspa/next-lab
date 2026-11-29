@@ -73,10 +73,17 @@ export default async function handler(
 				return res.status(400).json({ error: "invalid id" });
 			}
 			const username = authResult.data.username;
+			
+			const { title, content } = req.body;
+			const response = await update({ id, username, title, content });
 
-			const response = await update({ id, username });
+			if (!response.success) {
+				return res.status(response.status).json({
+					error: response.error
+				})
+			}
 
-			console.log(id);
+			return res.status(response.status).json({data: response.data})
 		}
 	} catch (err) {
 		console.error("internal server error:", err);
