@@ -3,6 +3,8 @@ import { authorize } from "@/auth/authorization";
 import { add } from "@/services/articles/add";
 import { get } from "@/services/articles/get";
 import { update } from "@/services/articles/update";
+import { remove } from "@/services/articles/remove";
+import { nudgeUpgrade } from "next/dist/lib/upgrade/nudge";
 
 export default async function handler(
 	req: NextApiRequest,
@@ -73,17 +75,34 @@ export default async function handler(
 				return res.status(400).json({ error: "invalid id" });
 			}
 			const username = authResult.data.username;
-			
+
 			const { title, content } = req.body;
 			const response = await update({ id, username, title, content });
 
 			if (!response.success) {
 				return res.status(response.status).json({
-					error: response.error
-				})
+					error: response.error,
+				});
 			}
 
-			return res.status(response.status).json({data: response.data})
+			return res.status(response.status).json({ data: response.data });
+		}
+
+		// delete user's article
+		if (req.method === "DELETE") {
+			const id = req.query.id;
+			if (typeof id !== "string") {
+				return res.status(400).json({ error: "invalid id" });
+			}
+			const username = authResult.data.username;
+			const response = await remove({ id, username });
+			if (!response.success) {
+				return res
+					.status(response.status)
+					.json({ error: response.error });
+			}
+
+			return res.status(response.status).json({ data: response.data });
 		}
 	} catch (err) {
 		console.error("internal server error:", err);

@@ -84,3 +84,19 @@ Response Success:
     }
 }
 ```
+
+## Delete user's Article
+
+- Endpoint: `DELETE /api/articles?id=id`
+
+Response Success:
+
+```json
+{
+    "data": {
+        "id": ,
+        "username": "",
+        "title": ""
+    }
+}
+```

@@ -26,6 +26,14 @@ interface Add {
 	published: boolean;
 	username: string;
 }
+
+ interface Delete {
+	id: number;
+	title: string;
+	username: string;
+}
+
+export type ArticleDeleteResponse = ApiResponse<Delete>
 export type ArticleAddResponse = ApiResponse<Add>;
 export type ArticleListResponse = ApiResponse<Get[]>
 export type ArticleUpdateResponse = ApiResponse<Update>

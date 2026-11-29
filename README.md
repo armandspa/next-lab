@@ -112,15 +112,16 @@ Request Header:
 
 #### Admin
 
-- [x] `GET /api/users?limit=value&offset=value` - Get All [GO](docs/user.md#get-all-user)
-- [x] `GET /api/users?id=id` - Get By ID [GO](docs/user.md#get-by-id)
-- [x] `DELETE /api/users?id=id` - Delete By ID  [GO](docs/user.md#delete-by-id)
+- [x] `GET /api/users?limit=value&offset=value` - get All [GO](docs/user.md#get-all-user)
+- [x] `GET /api/users?id=id` - get by ID [GO](docs/user.md#get-by-id)
+- [x] `DELETE /api/users?id=id` - delete by ID  [GO](docs/user.md#delete-by-id)
 
 #### User
 
-- [x] `PATCH /api/user` - Update user [GO](docs/user.md#update-user)
-- [x] `POST /api/articles` - Add user's article [GO](docs/article.md#add-article)
-- [x] `GET /api/articles` - Get user's articles [GO](docs/article.md#get-user's-articles)
-- [x] `PATCH /api/articles` - Update user's article [GO](docs/article.md#update-user's-articles)
+- [x] `PATCH /api/user` - update user [GO](docs/user.md#update-user)
+- [x] `POST /api/articles` - add user's article [GO](docs/article.md#add-article)
+- [x] `GET /api/articles` - get user's articles [GO](docs/article.md#get-user's-articles)
+- [x] `PATCH /api/articles?id=di` - update user's article [GO](docs/article.md#update-user's-articles)
+- [x] `DELETE /api/article?id=id` - delete user's article [GO] (docs/article.md#delete-user's-articles)
 
 #### Public
