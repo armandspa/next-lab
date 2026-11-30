@@ -4,19 +4,21 @@ import type { ArticleListResponse } from "@/types/article-response";
 const NUMERIC_RE = /^\d+$/;
 
 interface ListParams {
+	id?: number;
 	username?: string;
 	limit?: string;
 	offset?: string;
 }
 
 export const get = async ({
+	id,
 	username,
 	limit,
 	offset,
 }: ListParams): Promise<ArticleListResponse> => {
 	// validasi limit
 	if (limit !== undefined && !NUMERIC_RE.test(limit)) {
-		return { success: false, status: 400, error: "Invalid limit format" };
+		return { success: false, status: 400, error: "invalid limit format" };
 	}
 
 	// validasi offset
@@ -38,8 +40,33 @@ export const get = async ({
 		};
 	}
 
+	if (id) {
+		const article = await prisma.article.findMany({
+			where: { id },
+			// where: {username},
+			take,
+			skip,
+			orderBy: { date: "desc" },
+			select: {
+				id: true,
+				title: true,
+				content: true,
+				date: true,
+				published: true,
+				username: true,
+			},
+		});
+
+		return {
+			success: true,
+			status: 200,
+			data: article,
+		};
+	}
+
 	const articles = await prisma.article.findMany({
-		where: username ? { username } : undefined,
+		where: username ? { username } : {},
+		// where: {username},
 		take,
 		skip,
 		orderBy: { date: "desc" },
@@ -48,7 +75,7 @@ export const get = async ({
 			title: true,
 			date: true,
 			published: true,
-			username: true
+			username: true,
 		},
 	});
 
@@ -56,6 +83,5 @@ export const get = async ({
 		success: true,
 		status: 200,
 		data: articles,
-	}
+	};
 };
-

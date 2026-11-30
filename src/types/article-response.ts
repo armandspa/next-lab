@@ -16,6 +16,7 @@ interface Add {
 	date: Date;
 	published: boolean;
 	username: string;
+	content?: string;
  }
 
  interface Update {

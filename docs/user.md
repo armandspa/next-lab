@@ -2,7 +2,7 @@
 
 ## Get All User
 
-- Endpoint: `GET /api/users?limit=value&offser=value`
+- Endpoint: `GET /api/users?limit=value&offset=value`
 
 Response Success:
 
@@ -11,7 +11,7 @@ Response Success:
     "data": [
         {
             "id": ,
-            "nama": "",
+            "name": "",
             "username": "",
             "email": "",
             "date": ""
@@ -57,9 +57,9 @@ Response Success:
 }
 ```
 
-## Update User
+## Update User By ID
 
-- Endpoint: `PATCH /api/users`
+- Endpoint: `PATCH /api/users?id=id`
 
 Request Body:
 

@@ -4,7 +4,6 @@ import { add } from "@/services/articles/add";
 import { get } from "@/services/articles/get";
 import { update } from "@/services/articles/update";
 import { remove } from "@/services/articles/remove";
-import { nudgeUpgrade } from "next/dist/lib/upgrade/nudge";
 
 export default async function handler(
 	req: NextApiRequest,
@@ -33,7 +32,7 @@ export default async function handler(
 
 			console.log(offset, limit);
 
-			const username = authResult.data.username;
+			const username = authResult.data.username ;
 			const response = await get({ username, limit, offset });
 			if (!response.success) {
 				return res.status(response.status).json({
