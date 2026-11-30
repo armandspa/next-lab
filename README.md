@@ -125,5 +125,5 @@ Request Header:
 - [x] `DELETE /api/article?id=id` - delete user's article [GO](docs/article.md#delete-user's-articles)
 
 #### Public
-- [x] `GET /api/articles/list` - get All articles [GO](docs/articles.md#get-all-article)
+- [x] `GET /api/articles/list` - get All articles [GO](docs/article.md#get-all-articles)
 - [x] `GET /api/articles?id=id` - get by id  [GO](docs/article.md#get-by-id)
