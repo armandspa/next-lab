@@ -34,6 +34,11 @@ interface Add {
 	username: string;
 }
 
+interface Keywords {
+	title: string;
+}
+
+export type ArticleKeywordsResponse = ApiResponse<Keywords[]>
 export type ArticleDeleteResponse = ApiResponse<Delete>
 export type ArticleAddResponse = ApiResponse<Add>;
 export type ArticleListResponse = ApiResponse<Get[]>

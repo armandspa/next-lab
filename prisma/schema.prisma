@@ -36,4 +36,5 @@ model Article {
   author    User     @relation(fields: [username], references: [username])
 
   @@map("articles")
+  @@fulltext([title])
 }
