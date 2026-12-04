@@ -8,7 +8,7 @@ export default function Login() {
 		};
 
 		try {
-			const response = await fetch("/api/user/login", {
+			const response = await fetch("/api/users/login", {
 				method: "POST",
 				body: JSON.stringify({
 					email: email.value,
