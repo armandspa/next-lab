@@ -14,26 +14,20 @@ export default async function handler(
 		console.log("Authorization token:", token);
 		const authResult = await authorize({ token: token as string });
 
-		if (!authResult.success) {
-			return res.status(401).json({ error: authResult.error });
-		}
-
-		// Get user's articles
+		// Get articles
 		if (req.method === "GET") {
-			if (authResult.data.role === process.env.ROLE_ADMIN) {
-				return res.status(403).json({
-					success: false,
-					error: "forbidden",
-				});
+			let username = undefined;
+			if (authResult.success) {
+				username = authResult.data.username;
 			}
 
-			const limit = (req.query.limit as string) || "5";
+			const search = req.query.search as string | undefined;
+			const id = Number(req.query.id as string) || undefined;
+			const limit = (req.query.limit as string) || "10";
 			const offset = (req.query.offset as string) || "0";
 
-			console.log(offset, limit);
+			const response = await get({ search, id, username, limit, offset });
 
-			const username = authResult.data.username ;
-			const response = await get({ username, limit, offset });
 			if (!response.success) {
 				return res.status(response.status).json({
 					error: response.error,
@@ -43,6 +37,10 @@ export default async function handler(
 			return res.status(response.status).json({
 				data: response.data,
 			});
+		}
+
+		if (!authResult.success) {
+			return res.status(401).json({ error: authResult.error });
 		}
 
 		// post user's article

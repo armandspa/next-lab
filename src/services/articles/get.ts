@@ -6,6 +6,7 @@ const NUMERIC_RE = /^\d+$/;
 interface ListParams {
 	id?: number;
 	username?: string;
+	search?: string;
 	limit?: string;
 	offset?: string;
 }
@@ -13,6 +14,7 @@ interface ListParams {
 export const get = async ({
 	id,
 	username,
+	search,
 	limit,
 	offset,
 }: ListParams): Promise<ArticleListResponse> => {
@@ -40,32 +42,13 @@ export const get = async ({
 		};
 	}
 
-	if (id) {
-		const article = await prisma.article.findMany({
-			where: { id },
-			// where: {username},
-			take,
-			skip,
-			orderBy: { date: "desc" },
-			select: {
-				id: true,
-				title: true,
-				content: true,
-				date: true,
-				published: true,
-				username: true,
-			},
-		});
-
-		return {
-			success: true,
-			status: 200,
-			data: article,
-		};
-	}
-
 	const articles = await prisma.article.findMany({
-		where: username ? { username } : {},
+		where: {
+			username: username,
+			...(id && { id }),
+			...(search && { title: { contains: search } }),
+		},
+
 		// where: {username},
 		take,
 		skip,
