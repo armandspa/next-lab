@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Button from "@/components/ui/button";
+import Input from "@/components/ui/input";
 
 export default function Register() {
 	const [informasi, setInformasi] = useState<string | null>(null);
@@ -17,6 +18,8 @@ export default function Register() {
 				password: HTMLInputElement;
 				username: HTMLInputElement;
 			};
+
+			// console.log(nama.value, email.value, password.value, username.value);
 
 		setLoading(true);
 		setInformasi(null);
@@ -37,17 +40,17 @@ export default function Register() {
 			});
 
 			if (!response.ok) {
-				throw new Error("Pendaftaran gagal!");
+				throw new Error("warning: failed to register user");
 			}
 
 			setStatus("success");
-			setInformasi("registration success");
+			setInformasi("Your registration was successful");
 
 			form.reset();
 		} catch (error) {
 			console.error(error);
 			setStatus("error");
-			setInformasi("registration failed");
+			setInformasi("Your registration could not be completed. Please try again !");
 		} finally {
 			setTimeout(() => {
 				// setInformasi(null);
@@ -121,7 +124,7 @@ export default function Register() {
 							/>
 						</svg>
 					</div>
-					<h1 className="text-3xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+					<h1 className="text-3xl font-extrabold text-indigo-500 bg-clip-text ">
 						Create Account
 					</h1>
 					<p className="text-gray-500 text-sm mt-2">
@@ -131,91 +134,33 @@ export default function Register() {
 
 				{/* Form */}
 				<form onSubmit={onSubmit} className="space-y-4">
-					{/* Nama */}
-					<div className="relative">
-						<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></div>
-						<input
-							type="text"
-							name="nama"
-							required
-							placeholder="Nama Lengkap"
-							className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all duration-200 text-gray-700 placeholder-gray-400"
-						/>
-					</div>
+					{/* name */}
+					<Input type="text" name="nama" required placeholder=" Full Name" />
 
 					{/* Username */}
-					<div className="relative">
-						<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></div>
-						<input
-							type="text"
-							name="username"
-							required
-							placeholder="Username"
-							className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all duration-200 text-gray-700 placeholder-gray-400"
-						/>
-					</div>
+					<Input type="text" name="username" required placeholder=" Username" />
 
 					{/* Email */}
-					<div className="relative">
-						<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></div>
-						<input
-							type="email"
-							name="email"
-							required
-							placeholder="Email Address"
-							className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all duration-200 text-gray-700 placeholder-gray-400"
-						/>
-					</div>
+					<Input type="email" name="email" required placeholder=" Email" />
 
 					{/* Password */}
-					<div className="relative">
-						<div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"></div>
-						<input
-							type="password"
-							name="password"
-							required
-							placeholder="Password"
-							className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all duration-200 text-gray-700 placeholder-gray-400"
-						/>
-					</div>
+					<Input type="password" name="password" required placeholder=" Password" />
+				
 
-					{/* Submit Button */}
-					{/* <button
-						type="submit"
-						disabled={loading}
-						className="w-full py-3 px-4 mt-6 from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
-					>
-						{loading ? (
-							<>
-								<span className="loading-spinner w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-								<span>Registering...</span>
-							</>
-						) : (
-							"Register"
-						)}
-					</button> */}
-					<Button
-						loading={loading}
-						text="Register"
-						type="submit"
-					/>
+					{/* button */}
+					<Button loading={loading} text="Register" type="submit" />
 				</form>
 
 				{/* Announcement */}
-				<div className="announcement mt-4">
-					{loading && (
-						<p className="loading-animation text-center text-sm text-indigo-600 flex items-center justify-center gap-2">
-							<span className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse"></span>
-							Waiting for the registration process...
-						</p>
-					)}
+				<div className="announcement mt-4 mb-3.5">
+					
 
 					{!loading && informasi && (
 						<p
-							className={`notification text-center text-sm font-medium p-3 rounded-xl ${
+							className={`notification ${
 								status === "success"
-									? "bg-green-50 text-green-700 border border-green-200"
-									: "bg-red-50 text-red-700 border border-red-200"
+									? "success"
+									: "error"
 							}`}
 						>
 							{informasi}
