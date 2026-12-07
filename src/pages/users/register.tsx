@@ -56,7 +56,7 @@ export default function Register() {
 				// setInformasi(null);
 				// setStatus(null);
 				setLoading(false);
-			}, 5000);
+			}, 1000);
 			// setLoading(false);
 		}
 	}
@@ -64,46 +64,6 @@ export default function Register() {
 	// const dataLoading = true;
 
 	return (
-		// <div className="wrapper-register">
-		// 	<h1 className="text-3xl font-bold underline text-center">Hello world!</h1>
-		// 	<p className="text-center">So I started to walk into the water...</p>
-		// 	<form onSubmit={onSubmit}>
-		// 		<input type="text" name="nama" required placeholder="Nama" />
-		// 		<input
-		// 			type="text"
-		// 			name="username"
-		// 			required
-		// 			placeholder="Username"
-		// 		/>
-		// 		<input type="email" name="email" required placeholder="Email" />
-		// 		<input
-		// 			type="password"
-		// 			name="password"
-		// 			required
-		// 			placeholder="Password"
-		// 		/>
-
-		// 		<button type="submit" disabled={loading}>
-		// 			{loading ? (
-		// 				<span className="loading-spinner"></span>
-		// 			) : (
-		// 				"Register"
-		// 			)}
-		// 		</button>
-		// 	</form>
-
-		// 	<div className="announcement">
-		// 		{loading && (
-		// 			<p className="loading-animation">
-		// 				waiting for the registration process....
-		// 			</p>
-		// 		)}
-
-		// 		{!loading && informasi && (
-		// 			<p className={`notification ${status}`}>{informasi}</p>
-		// 		)}
-		// 	</div>
-		// </div>
 		<div className="min-h-screen flex items-center justify-center from-indigo-500 via-purple-500 to-pink-500 p-4">
 			<div className="wrapper-register w-full max-w-md bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-white/20">
 				{/* Header */}

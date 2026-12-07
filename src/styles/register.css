@@ -10,7 +10,7 @@ body {
     /* border: 1px solid blue; */
     width: 640px;
     margin: auto;
-    margin-top: 100px;
+    margin-top: 20px;
     background-color: white;
     border-radius: 5px;
     position: relative;
@@ -49,20 +49,6 @@ body {
     position: relative;
 }
 
-/* .wrapper-register .announcement .loading-animation {
-    border: 1px solid #ccc;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    letter-spacing: 1px;
-    height: 100%;
-    background-color: rgba(255, 255, 255, 0.8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 12px;
-} */
 
 .error {
     /* color: red; */
