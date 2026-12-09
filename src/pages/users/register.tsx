@@ -1,37 +1,65 @@
 import { useState } from "react";
 import StepAccount from "@/components/features/StepAccount";
+import StepProfil from "@/components/features/StepProfil";
 
 export default function Register() {
 	const [informasi, setInformasi] = useState<string | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [status, setStatus] = useState<"success" | "error" | null>(null);
+	const [formData, setFormData] = useState({
+		nama: "",
+		email: "",
+		username: "",
+	});
+	const [step, setStep] = useState(1);
+
+	async function handleStepSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+		e.preventDefault();
+
+		try {
+			const form = e.currentTarget;
+			const { nama, email, username } =
+				form.elements as typeof form.elements & {
+					nama: HTMLInputElement;
+					email: HTMLInputElement;
+					username: HTMLInputElement;
+				};
+
+			setFormData({
+				nama: nama.value,
+				email: email.value,
+				username: username.value,
+			});
+		} catch (error) {
+			console.error("Error handling step submit:", error);
+		} finally {
+			setStep(2);
+		}
+	}
 
 	async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
 		e.preventDefault();
-
-		const form = e.currentTarget;
-		const { nama, email, password, username } =
-			form.elements as typeof form.elements & {
-				nama: HTMLInputElement;
-				email: HTMLInputElement;
-				password: HTMLInputElement;
-				username: HTMLInputElement;
-			};
-
-			// console.log(nama.value, email.value, password.value, username.value);
 
 		setLoading(true);
 		setInformasi(null);
 		setStatus(null);
 
 		try {
+			const form = e.currentTarget;
+			const { password } = form.elements as typeof form.elements & {
+				password: HTMLInputElement;
+			};
+
+			console.log(password.value);
+			console.log(formData.nama);
+
 			const response = await fetch("/api/users/register", {
 				method: "POST",
 				body: JSON.stringify({
-					name: nama.value,
-					email: email.value,
+					name: formData.nama,
+					email: formData.email,
 					password: password.value,
-					username: username.value,
+					username: formData.username,
 				}),
 				headers: {
 					"Content-Type": "application/json",
@@ -40,13 +68,11 @@ export default function Register() {
 
 			if (!response.ok) {
 				const errorData = await response.json();
-				const message = errorData.error ;
-				// console.error("Error registering user:", errorData.error);
-				// throw new Error("warning: failed to register user");
-				return setInformasi("Your registration could not be completed. Please try again! " + message);
+				const message = errorData.error;
+				return setInformasi(
+					`Your registration could not be completed. Please try again! ${message}`
+				);
 			}
-
-			
 
 			setStatus("success");
 			setInformasi("Your registration was successful");
@@ -55,11 +81,14 @@ export default function Register() {
 		} catch (error) {
 			// console.error("Error registering user:", error);
 			setStatus("error");
-			setInformasi("Your registration could not be completed. Please try again !");
+			setInformasi(
+				"Your registration could not be completed. Please try again !",
+			);
 		} finally {
 			setTimeout(() => {
 				// setInformasi(null);
 				// setStatus(null);
+				setStep(1);
 				setLoading(false);
 			}, 1000);
 			// setLoading(false);
@@ -97,19 +126,24 @@ export default function Register() {
 					</p>
 				</div>
 
+				{step === 1 && (
+					<StepAccount
+						onSubmit={handleStepSubmit}
+						loading={loading}
+					/>
+				)}
+
 				{/* step account*/}
-				<StepAccount onSubmit={handleSubmit} loading={loading} />
+				{step === 2 && (
+					<StepProfil onSubmit={handleSubmit} loading={loading} />
+				)}
 
 				{/* Announcement */}
 				<div className="announcement mt-4 mb-3.5">
-					
-
 					{!loading && informasi && (
 						<p
 							className={`notification ${
-								status === "success"
-									? "success"
-									: "error"
+								status === "success" ? "success" : "error"
 							}`}
 						>
 							{informasi}

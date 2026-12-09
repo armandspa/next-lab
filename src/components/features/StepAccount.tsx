@@ -35,16 +35,8 @@ export default function StepAccount({
 					placeholder=" Email"
 				/>
 
-				{/* Password */}
-				<Input
-					type="password"
-					name="password"
-					required
-					placeholder=" Password"
-				/>
-
 				{/* button */}
-				<Button loading={loading} text="Register" type="submit" />
+				<Button loading={loading} text="Next" type="submit" />
 			</form>
 		</>
 	);
