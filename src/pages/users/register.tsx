@@ -1,13 +1,12 @@
 import { useState } from "react";
-import Button from "@/components/ui/button";
-import Input from "@/components/ui/input";
+import StepAccount from "@/components/features/StepAccount";
 
 export default function Register() {
 	const [informasi, setInformasi] = useState<string | null>(null);
 	const [loading, setLoading] = useState(false);
 	const [status, setStatus] = useState<"success" | "error" | null>(null);
 
-	async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+	async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
 		e.preventDefault();
 
 		const form = e.currentTarget;
@@ -40,15 +39,21 @@ export default function Register() {
 			});
 
 			if (!response.ok) {
-				throw new Error("warning: failed to register user");
+				const errorData = await response.json();
+				const message = errorData.error ;
+				// console.error("Error registering user:", errorData.error);
+				// throw new Error("warning: failed to register user");
+				return setInformasi("Your registration could not be completed. Please try again! " + message);
 			}
+
+			
 
 			setStatus("success");
 			setInformasi("Your registration was successful");
 
 			form.reset();
 		} catch (error) {
-			console.error(error);
+			// console.error("Error registering user:", error);
 			setStatus("error");
 			setInformasi("Your registration could not be completed. Please try again !");
 		} finally {
@@ -92,24 +97,8 @@ export default function Register() {
 					</p>
 				</div>
 
-				{/* Form */}
-				<form onSubmit={onSubmit} className="space-y-4">
-					{/* name */}
-					<Input type="text" name="nama" required placeholder=" Full Name" />
-
-					{/* Username */}
-					<Input type="text" name="username" required placeholder=" Username" />
-
-					{/* Email */}
-					<Input type="email" name="email" required placeholder=" Email" />
-
-					{/* Password */}
-					<Input type="password" name="password" required placeholder=" Password" />
-				
-
-					{/* button */}
-					<Button loading={loading} text="Register" type="submit" />
-				</form>
+				{/* step account*/}
+				<StepAccount onSubmit={handleSubmit} loading={loading} />
 
 				{/* Announcement */}
 				<div className="announcement mt-4 mb-3.5">
