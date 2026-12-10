@@ -8,6 +8,9 @@ export default function Login() {
 
 	async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
 		e.preventDefault();
+
+		setLoading(true);
+
 		const form = e.currentTarget;
 		const { email, password } = form.elements as typeof form.elements & {
 			email: HTMLInputElement;
@@ -44,7 +47,10 @@ export default function Login() {
 		} catch (error) {
 			console.error("Error logging in:", error);
 		} finally {
-			setLoading(false);
+
+			setTimeout(() => {
+				setLoading(false);
+			}, 1000); // Set loading to false after 1 second
 		}
 	}
 
@@ -58,7 +64,7 @@ export default function Login() {
 				<StepLogin onSubmit={onSubmit} loading={loading} />
 
 				{/* Informasi jika login gagal */}
-				{informasi && (
+				{!loading && informasi && (
 					<div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
 						<div className="flex items-start gap-3">
 							<span className="text-red-500">ⓘ</span>

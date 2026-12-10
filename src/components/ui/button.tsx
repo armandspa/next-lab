@@ -13,19 +13,18 @@ export default function Button({
 	text = "Submit",
 	type = "submit",
 	disabled = false,
-	className = "",
 	...props
 }: SubmitButtonProps) {
 	return (
 		<button
 			type={type}
 			disabled={loading || disabled}
-			className={`w-full py-3 px-4 mt-6 from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 ${className}`}
+			className={`w-full py-3 px-4 mt-6 from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2`}
 			{...props}
 		>
 			{loading ? (
 				<>
-					<span className="loading-spinner w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+					<span className="absolute w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
 					<span>{loadingText}</span>
 				</>
 			) : (
