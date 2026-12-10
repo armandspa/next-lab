@@ -40,7 +40,7 @@ export default function StepLogin({
 			<button
 				type="submit"
 				disabled={loading || disabled}
-				className="w-full py-3 px-4 mt-6 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform cursor-pointer transition-all duration-200 disabled:opacity-60 disabled:transform-none flex items-center justify-center gap-2"
+				className="w-full py-3 px-4 mt-6 bg-linear-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform cursor-pointer transition-all duration-200 disabled:opacity-60 disabled:transform-none flex items-center justify-center gap-2"
 			>
 				{loading ? (
 					<>
