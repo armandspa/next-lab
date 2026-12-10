@@ -1,4 +1,11 @@
+import { useState } from "react";
+
+import StepLogin from "@/components/features/StepLogin";
+
 export default function Login() {
+	const [loading, setLoading] = useState(false);
+	const [informasi, setInformasi] = useState<string | null>(null);
+
 	async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
 		e.preventDefault();
 		const form = e.currentTarget;
@@ -19,41 +26,54 @@ export default function Login() {
 				},
 			});
 
-           
-           console.log("Response status:", response.status);
-           if(response.ok) {
-            // console.log("Login successful");
-            const data = await response.json();
-            console.log("Login successful:", data.data.id);
-            localStorage.setItem("userId", data.data.id);
-           }
+			console.log("Response status:", response.status);
+			if (response.status === 404) {
+				setInformasi("Email atau password salah.");
+				console.log("Login failed: Email or password is incorrect.");
+			} else {
+				setInformasi("login gagal"); // Clear the error message if login is successful
+			}
+			if (response.ok) {
+				// console.log("Login successful");
+				const data = await response.json();
+				console.log("Response data:", data);
+				console.log("Login successful:", data.id);
+				localStorage.setItem("userId", data.data.access_token);
+				setInformasi(null); // Clear the error message if login is successful
+			}
 		} catch (error) {
 			console.error("Error logging in:", error);
+		} finally {
+			setLoading(false);
 		}
 	}
 
 	return (
-		<div className="flex flex-col items-center justify-center min-h-screen py-2">
-			<h1 className="text-3xl font-bold mb-4">Login</h1>
-			<form onSubmit={onSubmit}>
-				<div>
-					<input
-						type="email"
-						name="email"
-						placeholder="Email"
-						required
-					/>
-				</div>
-				<div>
-					<input
-						type="password"
-						name="password"
-						placeholder="Password"
-						required
-					/>
-				</div>
-				<button type="submit">Login</button>
-			</form>
+		<div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10">
+			<div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-lg">
+				<h1 className="mb-8 text-center text-3xl font-bold tracking-tight text-gray-900">
+					Login
+				</h1>
+
+				<StepLogin onSubmit={onSubmit} loading={loading} />
+
+				{/* Informasi jika login gagal */}
+				{informasi && (
+					<div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
+						<div className="flex items-start gap-3">
+							<span className="text-red-500">ⓘ</span>
+							<div>
+								<p className="text-sm font-semibold text-red-700">
+									Login gagal
+								</p>
+								<p className="mt-1 text-sm text-red-600">
+									{informasi}
+								</p>
+							</div>
+						</div>
+					</div>
+				)}
+			</div>
 		</div>
 	);
 }
