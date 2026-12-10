@@ -53,7 +53,7 @@ export default function Dashboard() {
 					</div>
 
 					{/* Empty Dashboard */}
-					<div className="flex min-h-[400px] flex-col border border-dashed border-gray-300 bg-white p-8 text-center">
+					<div className="flex flex-col border border-dashed border-gray-300 min-h-400 bg-white p-8 text-center">
 						{active === "Articles" && <Articles />}
 					</div>
 				</section>

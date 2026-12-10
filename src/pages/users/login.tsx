@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import StepLogin from "@/components/features/StepLogin";
+import StepLogin from "@/components/auth/StepLogin";
 
 export default function Login() {
 	const [loading, setLoading] = useState(false);
@@ -41,7 +41,7 @@ export default function Login() {
 				const data = await response.json();
 				console.log("Response data:", data);
 				console.log("Login successful:", data.id);
-				localStorage.setItem("userId", data.data.access_token);
+				localStorage.setItem("token", data.data.access_token);
 				setInformasi(null); // Clear the error message if login is successful
 			}
 		} catch (error) {

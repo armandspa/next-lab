@@ -1,35 +1,51 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import ArticleTable from "./ArticlesTable";
 
-const articles = [
-	{
-		id: 1,
-		title: "Cara Memulai Belajar Next.js",
-		category: "Programming",
-		status: "Published",
-		date: "10 Des 2026",
-	},
-	{
-		id: 2,
-		title: "Panduan Membuat REST API",
-		category: "Tutorial",
-		status: "Draft",
-		date: "09 Des 2026",
-	},
-	{
-		id: 3,
-		title: "Mengenal Database Prisma",
-		category: "Programming",
-		status: "Published",
-		date: "08 Des 2026",
-	},
-];
+type Article = {
+	id: number;
+	title: string;
+	category: string;
+	status: string;
+	date: string;
+	username: string;
+};
 
-export default function ArtikelPage() {
+export default function Artikel() {
 	const [search, setSearch] = useState("");
+	const [article, setArtcle] = useState<Article[]>([]);
 
-	const filteredArticles = articles.filter((article) =>
-		article.title.toLowerCase().includes(search.toLowerCase()),
-	);
+	useEffect(() => {
+		async function GetArticle() {
+			try {
+				// const response = await fetch("/api/articles");
+				const token = localStorage.getItem("token");
+				if (!token) {
+					console.log("ok");
+				}
+
+				const response = await fetch("/api/articles", {
+					method: "GET",
+					headers: {
+						Authorization: `${token}`,
+						"Content-Type": "application/json",
+					},
+				});
+
+				if (!response.ok) {
+					throw new Error("Gagal mengambil artikel");
+				}
+
+				const data = await response.json();
+
+				setArtcle(data.data);
+			} catch (error) {
+				console.error(error);
+			}
+		}
+
+		GetArticle();
+	}, []);
+	// console.log(article);
 
 	return (
 		<div className="space-y-6">
@@ -67,76 +83,7 @@ export default function ArtikelPage() {
 			</div>
 
 			{/* Table */}
-			<div className="overflow-hidden border border-gray-200 bg-white shadow-sm">
-				<div className="overflow-x-auto">
-					<table className="w-full text-left text-sm">
-						<thead className="bg-gray-50 text-xs uppercase text-gray-500">
-							<tr>
-								<th className="px-6 py-4">Artikel</th>
-								<th className="px-6 py-4">Kategori</th>
-								<th className="px-6 py-4">Status</th>
-								<th className="px-6 py-4">Tanggal</th>
-								<th className="px-6 py-4 text-right">Aksi</th>
-							</tr>
-						</thead>
-
-						<tbody className="divide-y divide-gray-100">
-							{filteredArticles.map((article) => (
-								<tr
-									key={article.id}
-									className="hover:bg-gray-50"
-								>
-									<td className="whitespace-nowrap px-6 py-4 font-medium text-gray-900">
-										{article.title}
-									</td>
-
-									<td className="whitespace-nowrap px-6 py-4 text-gray-600">
-										{article.category}
-									</td>
-
-									<td className="px-6 py-4">
-										<span
-											className={`rounded-full px-3 py-1 text-xs font-medium ${
-												article.status === "Published"
-													? "bg-green-50 text-green-700"
-													: "bg-yellow-50 text-yellow-700"
-											}`}
-										>
-											{article.status}
-										</span>
-									</td>
-
-									<td className="whitespace-nowrap px-6 py-4 text-gray-500">
-										{article.date}
-									</td>
-
-									<td className="whitespace-nowrap px-6 py-4 text-right">
-										<div className="flex justify-end gap-3">
-											<button className="font-medium text-indigo-600 hover:text-indigo-800">
-												Edit
-											</button>
-											<button className="font-medium text-red-500 hover:text-red-700">
-												Hapus
-											</button>
-										</div>
-									</td>
-								</tr>
-							))}
-
-							{filteredArticles.length === 0 && (
-								<tr>
-									<td
-										colSpan={5}
-										className="px-6 py-10 text-center text-gray-500"
-									>
-										Artikel tidak ditemukan.
-									</td>
-								</tr>
-							)}
-						</tbody>
-					</table>
-				</div>
-			</div>
+			<ArticleTable article={article} />
 		</div>
 	);
 }
