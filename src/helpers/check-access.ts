@@ -1,9 +1,11 @@
-export const CheckWebtoken = async ({
+import { fchmod } from "fs";
+
+export const checkAccess = async ({
 	token,
 	setStatus,
 }: {
 	token: string;
-	 setStatus: (status: "allowed" | "denied") => void;
+	 setStatus: (status: boolean) => void;
 }) => {
 	try {
 		const response = await fetch("/api/users/access", {
@@ -15,9 +17,9 @@ export const CheckWebtoken = async ({
 		});
 
 		const data = await response.json();
-		if (data.condition === true) return setStatus("denied")
+		if (data.condition === true) return setStatus(true)
 		return data;
 	} catch (err) {
-		return setStatus("allowed")
+		return setStatus(false)
 	}
 };

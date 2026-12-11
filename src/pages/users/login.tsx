@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useRouter } from "next/router";
 
 import StepLogin from "@/components/auth/StepLogin";
-import Protected from "@/components/auth/Protected";
+import LoginProtected from "@/components/auth/LoginProtected";
 
 export default function Login() {
 	const [loading, setLoading] = useState(false);
@@ -59,7 +59,7 @@ export default function Login() {
 	}
 
 	return (
-		<Protected>
+		<LoginProtected>
 			<div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10">
 				<div className="w-full max-w-md border border-gray-200 bg-white p-8 shadow-lg">
 					<h1 className="mb-8 text-center text-3xl font-bold tracking-tight text-gray-900">
@@ -86,6 +86,6 @@ export default function Login() {
 					)}
 				</div>
 			</div>
-		</Protected>
+		</LoginProtected>
 	);
 }
