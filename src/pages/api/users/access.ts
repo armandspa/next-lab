@@ -1,16 +1,46 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
-export default function GET (req: NextApiRequest, res: NextApiResponse) {
+import jwt, { JsonWebTokenError, TokenExpiredError } from "jsonwebtoken";
 
-    try {
-        // check if the request method is POST
+export default async function GET(req: NextApiRequest, res: NextApiResponse) {
+	try {
+		// check if the request method is GET
 		if (req.method !== "GET") {
 			return res.status(405).json({ error: "method not allowed" });
 		}
 
-        return res.status(200).json({data: "data"})
+		const token = req.headers.authorization;
 
-    } catch (err) {
-        return res.status(400).json({error: 'server error'})
-    }
+		// Check token
+		if (!token || typeof token !== "string") {
+			return res.status(401).json({ error: "Unauthorized" });
+		}
+
+		// Check secret
+		const secret = process.env.ACCESS_TOKEN_SECRET;
+
+		if (!secret) {
+			throw new Error("ACCESS_TOKEN_SECRET is not defined");
+		}
+
+		const user = jwt.verify(token, secret);
+
+		return res.status(200).json({ condition: true });
+	} catch (err) {
+		if (err instanceof TokenExpiredError) {
+			return res
+				.status(401)
+				.json({ error: "Token expired", condition: false });
+		}
+
+		if (err instanceof JsonWebTokenError) {
+			return res
+				.status(401)
+				.json({ error: "Invalid token", condition: false });
+		}
+
+		return res
+			.status(500)
+			.json({ error: "Internal server error", condition: false });
+	}
 }

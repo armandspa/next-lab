@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 
-import {CheckWebtoken} from "./../../helpers/CheckWebtoken"
+import { CheckWebtoken } from "./../../helpers/CheckWebtoken";
 
 export default function Protected({ children }: { children: React.ReactNode }) {
 	const router = useRouter();
-	const [status, setStatus] = useState<"loading" | "allowed">("loading");
+	const [status, setStatus] = useState<"allowed" | "denied">("allowed");
 
 	useEffect(() => {
 		if (!router.isReady) return;
 
 		const token = localStorage.getItem("token");
-		console.log("ok");
+
 		if (token) {
-			console.log("ok");
-			// CheckWebtoken({token})
+			setTimeout(() => {
+				CheckWebtoken({ token, setStatus })	
+			}, 0);
 			
-			// router.replace("/users/dashboard");
 		} else {
 			setTimeout(() => {
 				setStatus("allowed");
@@ -24,9 +24,10 @@ export default function Protected({ children }: { children: React.ReactNode }) {
 		}
 	}, [router]);
 
-	// if (status === "loading") {
-	// 	return <div>Loading...</div>;
-	// }
+	if (status === "denied") {
+		router.replace("/users/dashboard");
+	}
 
+	console.log(status);
 	return <>{children}</>;
 }
