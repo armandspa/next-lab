@@ -17,7 +17,9 @@ export const checkAccess = async ({
 		});
 
 		const data = await response.json();
+		console.log(data)
 		if (data.condition === true) return setStatus(true)
+		if (data.condition ===false) return setStatus(false)
 		return data;
 	} catch (err) {
 		return setStatus(false)

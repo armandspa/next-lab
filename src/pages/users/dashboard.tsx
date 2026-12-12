@@ -1,8 +1,10 @@
 import { useState } from "react";
 
+// routes
 import Articles from "@/components/dashboard/Articles";
 import SidebarMax from "@/components/dashboard/SidebarMax";
 import SidebarMin from "@/components/dashboard/SidebarMin";
+import Users from "@/components/dashboard/Users"
 
 import DashboardProtected from "@/components/auth/DashboardProtected";
 
@@ -64,6 +66,7 @@ export default function Dashboard() {
 						{/* Empty Dashboard */}
 						<div className="flex flex-col border border-dashed border-gray-300 min-h-400 bg-white p-8 text-center">
 							{active === "Articles" && <Articles />}
+							{active === "Users" && <Users />}
 						</div>
 					</section>
 				</main>
