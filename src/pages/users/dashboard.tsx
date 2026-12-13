@@ -1,20 +1,16 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 
-// routes
 import Articles from "@/components/dashboard/Articles";
 import SidebarMax from "@/components/dashboard/SidebarMax";
 import SidebarMin from "@/components/dashboard/SidebarMin";
 import Users from "@/components/dashboard/Users";
+import Logout from "@/components/ui/Logout";
+import FlashMessage from "@/components/ui/FlashMessage";
 
 import DashboardProtected from "@/components/auth/DashboardProtected";
 
-const menus = [
-	{ name: "Dashboard", icon: "◫", href: "/dashboard" },
-	{ name: "Users", icon: "♙", href: "/dashboard/users" },
-	{ name: "Articles", icon: "▤", href: "/dashboard/articles" },
-	{ name: "Settings", icon: "⚙", href: "/dashboard/settings" },
-];
+import {menus}  from "@/components/ui/Menu"
 
 export default function Dashboard() {
 	const [active, setActive] = useState("Dashboard");
@@ -28,8 +24,15 @@ export default function Dashboard() {
 			: "";
 
 	async function handleCloseFlash() {
-		console.log('ok')
-		setFlash(null)
+		console.log("ok");
+		setFlash(null);
+	}
+
+	// logout
+	async function handleLogout() {
+		console.log("ok");
+		localStorage.clear();
+		return router.replace("/users/login");
 	}
 
 	useEffect(() => {
@@ -45,7 +48,7 @@ export default function Dashboard() {
 			});
 		}
 	}, [router, message]);
-	console.log("nini flash", flash);
+
 	return (
 		<DashboardProtected>
 			<div className="min-h-screen bg-slate-50 md:flex">
@@ -66,58 +69,10 @@ export default function Dashboard() {
 				{/* Main Content */}
 				<main className="min-w-0 flex-1">
 					{/* flash message */}
-					{flash && (
-							<div className="relative">
-						<div
-							role="alert"
-							className="absolute right-4 top-4 z-50 flex w-full max-w-sm items-start gap-3 rounded-lg border border-green-200 bg-green-50 p-4 text-green-800 shadow-lg"
-						>
-							<svg
-								className="h-5 w-5 flex-shrink-0 text-green-600"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke="currentColor"
-								stroke-width="2"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M5 13l4 4L19 7"
-								/>
-							</svg>
-
-							<div className="flex-1">
-								<p className="font-medium">{flash}</p>
-								<p className="text-sm text-green-700">
-									Selamat datang kembali! Anda akan diarahkan
-									ke dashboard.
-								</p>
-							</div>
-
-							<button
-								type="button"
-								onClick={handleCloseFlash}
-								aria-label="Tutup notifikasi"
-								className="rounded p-1 text-green-600 transition hover:bg-green-100 hover:text-green-800 focus:outline-none focus:ring-2 focus:ring-green-400"
-							>
-								<svg
-									className="h-4 w-4"
-									fill="none"
-									viewBox="0 0 24 24"
-									stroke="currentColor"
-									stroke-width="2"
-								>
-									<path
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										d="M6 18L18 6M6 6l12 12"
-									/>
-								</svg>
-							</button>
-						</div>
-					</div>
-					)}
-				
+					<FlashMessage
+						flash={flash}
+						handleCloseFlash={handleCloseFlash}
+					/>
 
 					{/* Navbar */}
 					<header className="flex h-16 items-center justify-between border-b bg-white px-6">
@@ -150,6 +105,9 @@ export default function Dashboard() {
 							{active === "Users" && <Users />}
 						</div>
 					</section>
+
+					{/* logout */}
+					<Logout handleLogout={handleLogout} />
 				</main>
 			</div>
 		</DashboardProtected>
