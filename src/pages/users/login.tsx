@@ -6,7 +6,7 @@ import LoginProtected from "@/components/auth/LoginProtected";
 
 export default function Login() {
 	const [loading, setLoading] = useState(false);
-	const [informasi, setInformasi] = useState<string | null>(null);
+	const [message, setMessage] = useState<string | null>(null);
 
 	const router = useRouter();
 
@@ -33,22 +33,23 @@ export default function Login() {
 				},
 			});
 
-			console.log("Response status:", response.status);
 			if (response.status === 404) {
-				setInformasi("Email atau password salah.");
-				console.log("Login failed: Email or password is incorrect.");
+				setMessage("Login Failed: Email or password is incorrect");
 			} else {
-				setInformasi("login gagal"); // Clear the error message if login is successful
+				setMessage("Login Failed!");
 			}
-			if (response.ok) {
-				// console.log("Login successful");
+			if (response.status === 200) {
 				const data = await response.json();
-				console.log("Response data:", data);
-				console.log("Login successful:", data.id);
 				localStorage.setItem("token", data.data.access_token);
-				setInformasi(null); // Clear the error message if login is successful
-				return router.replace("/users/dashboard")
+				setMessage(null);
+				return router.push({
+					pathname: "/users/dashboard",
+					query: {
+						message: "login success",
+					},
+				});
 			}
+			return null
 		} catch (error) {
 			console.error("Error logging in:", error);
 		} finally {
@@ -69,16 +70,16 @@ export default function Login() {
 					<StepLogin onSubmit={onSubmit} loading={loading} />
 
 					{/* Informasi jika login gagal */}
-					{!loading && informasi && (
+					{!loading && message && (
 						<div className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
 							<div className="flex items-start gap-3">
 								<span className="text-red-500">ⓘ</span>
 								<div>
-									<p className="text-sm font-semibold text-red-700">
-										Login gagal
-									</p>
+									{/* <p className="text-sm font-semibold text-red-700">
+										Warning
+									</p> */}
 									<p className="mt-1 text-sm text-red-600">
-										{informasi}
+										{message}
 									</p>
 								</div>
 							</div>
