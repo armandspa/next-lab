@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { UserOrderByRelevanceFieldEnum } from "../../../generated/prisma/internal/prismaNamespaceBrowser";
 
 type User = {
 	id: number;

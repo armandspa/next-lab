@@ -1,7 +1,7 @@
 import UsersTable from "@/components/dashboard/UsersTable";
 import { useState, useEffect } from "react";
 
-type User = {
+type Data = {
 	id: number;
 	name: string;
 	username: string;
@@ -11,32 +11,34 @@ type User = {
 };
 
 export default function Users() {
-	const [user, setUser] = useState<User[]>([]);
+	const [user, setUser] = useState<Data[]>([]);
 
 	try {
 		useEffect(() => {
 			async function Main() {
 				try {
-					// const response = await fetch("/api/articles");
 					const token = localStorage.getItem("token");
 					if (!token) {
 						console.log("ok");
 					}
 
-					const response = await fetch("/api/users?limit=10&offer=0", {
-						method: "GET",
-						headers: {
-							Authorization: `${token}`,
-							"Content-Type": "application/json",
+					const response = await fetch(
+						"/api/users?limit=10&offer=0",
+						{
+							method: "GET",
+							headers: {
+								Authorization: `${token}`,
+								"Content-Type": "application/json",
+							},
 						},
-					});
+					);
 
 					if (!response.ok) {
 						throw new Error("Gagal mengambil artikel");
 					}
-					
+
 					const data = await response.json();
-// console.log(data.data)
+					// console.log(data.data)
 					setUser(data.data);
 				} catch (error) {
 					console.error(error);
@@ -47,7 +49,9 @@ export default function Users() {
 		}, []);
 
 		// console.log(user)
-	} catch (err) {}
+	} catch (err) {
+		console.error(err);
+	}
 
 	return (
 		<div className="w-full overflow-hidden border border-gray-200 bg-white shadow-sm">

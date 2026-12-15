@@ -1,11 +1,11 @@
-import { fchmod } from "fs";
-
 export const checkAccess = async ({
 	token,
 	setStatus,
+	setUser,
 }: {
 	token: string;
-	 setStatus: (status: boolean) => void;
+	setStatus: (status: boolean) => void;
+	setUser: (user: null) => void;
 }) => {
 	try {
 		const response = await fetch("/api/users/access", {
@@ -17,11 +17,12 @@ export const checkAccess = async ({
 		});
 
 		const data = await response.json();
-		console.log(data)
-		if (data.condition === true) return setStatus(true)
-		if (data.condition ===false) return setStatus(false)
-		return data;
+		// console.log(data)
+		setUser(data.data);
+		if (data.condition === true) return setStatus(true);
+		if (data.condition === false) return setStatus(false);
+		// return data;
 	} catch (err) {
-		return setStatus(false)
+		return setStatus(false);
 	}
 };

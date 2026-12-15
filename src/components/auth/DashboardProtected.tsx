@@ -1,7 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, createContext } from "react";
 import { useRouter } from "next/router";
 
 import { checkAccess } from "../../helpers/check-access";
+
+type User = {
+	name: string;
+	role: string;
+};
+
+export const UserContext = createContext<User | null>(null);
 
 export default function DashboardProtected({
 	children,
@@ -12,6 +19,7 @@ export default function DashboardProtected({
 	// const [status, setStatus] = useState(true);
 	// null = checking, false = guest, true = authenticated
 	const [status, setStatus] = useState<boolean | null>(null);
+	const [user, setUser] = useState<User | null>(null);
 
 	useEffect(() => {
 		if (!router.isReady) return;
@@ -20,7 +28,7 @@ export default function DashboardProtected({
 
 		if (token) {
 			setTimeout(() => {
-				checkAccess({ token, setStatus });
+				checkAccess({ token, setStatus, setUser });
 			}, 0);
 		} else {
 			function main() {
@@ -41,6 +49,6 @@ export default function DashboardProtected({
 		return null;
 	}
 
-	console.log(status);
-	return <>{children}</>;
+	// console.log(user);
+	return <UserContext.Provider value={user}>{children}</UserContext.Provider>;
 }

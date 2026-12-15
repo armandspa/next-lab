@@ -81,7 +81,5 @@ export default function LoginProtected({
 		return null;
 	}
 
-	// console.log(status)
-
 	return <>{children}</>;
 }

@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
+import { useContext } from "react";
+import { UserContext } from "@/components/auth/DashboardProtected";
 
 import Articles from "@/components/dashboard/Articles";
 import SidebarMax from "@/components/dashboard/SidebarMax";
@@ -10,14 +12,16 @@ import FlashMessage from "@/components/ui/FlashMessage";
 
 import DashboardProtected from "@/components/auth/DashboardProtected";
 
-import {menus}  from "@/components/ui/Menu"
+import { menus } from "@/components/ui/Menu";
 
-export default function Dashboard() {
+function DashboardContent() {
 	const [active, setActive] = useState("Dashboard");
 	const [sidebarOpen, setSidebarOpen] = useState(false);
 	const [flash, setFlash] = useState<string | null>(null);
 	const router = useRouter();
+	const user = useContext(UserContext);
 
+	console.log(user, "ini user");
 	const message =
 		router.isReady && typeof router.query.message === "string"
 			? router.query.message
@@ -57,6 +61,7 @@ export default function Dashboard() {
 					menus={menus}
 					active={active}
 					setActive={setActive}
+					user={user}
 				/>
 
 				<SidebarMin
@@ -101,8 +106,18 @@ export default function Dashboard() {
 
 						{/* Empty Dashboard */}
 						<div className="flex flex-col border border-dashed border-gray-300 min-h-400 bg-white p-8 text-center">
-							{active === "Articles" && <Articles />}
-							{active === "Users" && <Users />}
+							{/* {active === "Articles" && <Articles />}
+							{active === "Users" && <Users />} */}
+							{user?.role === "ADMIN" && (
+								<div className="flex flex-col border border-dashed border-gray-300 min-h-400 bg-white p-8 text-center">
+									{active === "Users" && <Users />}
+								</div>
+							)}
+							{user?.role !== "ADMIN" && (
+								<div className="flex flex-col border border-dashed border-gray-300 min-h-400 bg-white p-8 text-center">
+									{active === "Articles" && <Articles />}
+								</div>
+							)}
 						</div>
 					</section>
 
@@ -110,6 +125,15 @@ export default function Dashboard() {
 					<Logout handleLogout={handleLogout} />
 				</main>
 			</div>
+		</DashboardProtected>
+	);
+}
+
+// Parent Dashboard
+export default function Dashboard() {
+	return (
+		<DashboardProtected>
+			<DashboardContent />
 		</DashboardProtected>
 	);
 }

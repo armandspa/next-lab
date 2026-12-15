@@ -23,9 +23,22 @@ export default async function GET(req: NextApiRequest, res: NextApiResponse) {
 			throw new Error("ACCESS_TOKEN_SECRET is not defined");
 		}
 
-		const user = jwt.verify(token, secret);
+		interface UserPayload extends jwt.JwtPayload {
+			id: number;
+			name: string;
+			role: string;
+		}
 
-		return res.status(200).json({ condition: true });
+		const user = jwt.verify(token, secret) as UserPayload;
+		
+		return res.status(200).json({
+			condition: true,
+			data: {
+				// id: user.id,
+				name: user.name,
+				role: user.role
+			},
+		});
 	} catch (err) {
 		if (err instanceof TokenExpiredError) {
 			return res

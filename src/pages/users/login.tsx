@@ -7,7 +7,6 @@ import LoginProtected from "@/components/auth/LoginProtected";
 export default function Login() {
 	const [loading, setLoading] = useState(false);
 	const [message, setMessage] = useState<string | null>(null);
-
 	const router = useRouter();
 
 	async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
@@ -36,7 +35,7 @@ export default function Login() {
 			if (response.status === 404) {
 				setMessage("Login Failed: Email or password is incorrect");
 			} else {
-				setMessage("Login Failed!");
+				setMessage("Login Failed: Account not found");
 			}
 			if (response.status === 200) {
 				const data = await response.json();
@@ -49,7 +48,7 @@ export default function Login() {
 					},
 				});
 			}
-			return null
+			return null;
 		} catch (error) {
 			console.error("Error logging in:", error);
 		} finally {
