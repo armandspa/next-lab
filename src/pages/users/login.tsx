@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "next/router";
 
-import StepLogin from "@/components/auth/StepLogin";
+import StepLogin from "@/components/dashboard/StepLogin";
 import LoginProtected from "@/components/auth/LoginProtected";
 
 export default function Login() {

@@ -1,48 +1,7 @@
-// import { useEffect, useState } from "react";
-// import { useRouter } from "next/router";
-
-// import { checkAccess } from "../../helpers/check-access";
-
-// export default function LoginProtected({
-// 	children,
-// }: {
-// 	children: React.ReactNode;
-// }) {
-// 	const router = useRouter();
-// 	const [status, setStatus] = useState(false);
-
-// 	useEffect(() => {
-// 		if (!router.isReady) return;
-
-// 		const token = localStorage.getItem("token");
-
-// 		if (token) {
-// 			setTimeout(() => {
-// 				checkAccess({ token, setStatus });
-// 			}, 0);
-// 		} else {
-// 			setTimeout(() => {
-// 				setStatus(false);
-// 			}, 0);
-// 		}
-// 	}, [router]);
-
-// 	if (status === true) {
-// 		router.replace("/users/dashboard");
-// 	}
-
-// 	if (status === false) {
-// 		// router.replace("/users/dashboard");
-// 		return <>{children}</>;
-// 	}
-
-// 	console.log(status);
-// }
-
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 
-import { checkAccess } from "../../helpers/check-access";
+import { Authorization } from "@/components/auth/Authorization";
 
 export default function LoginProtected({
 	children,
@@ -68,7 +27,7 @@ export default function LoginProtected({
 			
 		}
 
-		checkAccess({ token, setStatus, setUser });
+		Authorization({ token, setStatus, setUser });
 	}, [router.isReady]);
 
 	// Redirect jika token valid

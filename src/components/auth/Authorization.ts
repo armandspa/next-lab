@@ -1,4 +1,4 @@
-export const checkAccess = async ({
+export const Authorization = async ({
 	token,
 	setStatus,
 	setUser,

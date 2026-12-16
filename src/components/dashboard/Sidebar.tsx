@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 const menus = [
@@ -12,7 +11,6 @@ export default function Sidebar() {
 	const router = useRouter();
 
 	return (
-	
 		<aside className="hidden w-64 shrink-0 flex-col bg-gray-900 p-5 text-white md:flex">
 			<h1 className="mb-8 text-xl font-bold">Admin Panel</h1>
 

@@ -1,7 +1,7 @@
 import { useEffect, useState, createContext } from "react";
 import { useRouter } from "next/router";
 
-import { checkAccess } from "../../helpers/check-access";
+import { Authorization } from "@/components/auth/Authorization";
 
 import Sidebar from "@/components/dashboard/Sidebar";
 import Navbar from "@/components/dashboard/Navbar";
@@ -17,7 +17,6 @@ type User = {
 
 export default function DashboardLayout({ children }: Props) {
 	const router = useRouter();
-
 	const [status, setStatus] = useState<boolean | null>(null);
 	const [user, setUser] = useState<User | null>(null);
 	console.log(user);
@@ -28,7 +27,7 @@ export default function DashboardLayout({ children }: Props) {
 
 		if (token) {
 			setTimeout(() => {
-				checkAccess({ token, setStatus, setUser });
+				Authorization({ token, setStatus, setUser });
 			}, 0);
 		} else {
 			function main() {
