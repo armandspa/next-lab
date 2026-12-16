@@ -42,7 +42,7 @@ export default function Login() {
 				localStorage.setItem("token", data.data.access_token);
 				setMessage(null);
 				return router.push({
-					pathname: "/users/dashboard",
+					pathname: "/dashboard",
 					query: {
 						message: "login success",
 					},

@@ -53,6 +53,7 @@ export default function LoginProtected({
 
 	// null = checking, false = guest, true = authenticated
 	const [status, setStatus] = useState<boolean | null>(null);
+	const [user, setUser] = useState<[] | null>(null);
 
 	useEffect(() => {
 		if (!router.isReady) return;
@@ -67,13 +68,13 @@ export default function LoginProtected({
 			
 		}
 
-		checkAccess({ token, setStatus });
+		checkAccess({ token, setStatus, setUser });
 	}, [router.isReady]);
 
 	// Redirect jika token valid
 	useEffect(() => {
 		if (status === true) {
-			router.replace("/users/dashboard");
+			router.replace("/dashboard");
 		}
 	}, [status, router]);
 
