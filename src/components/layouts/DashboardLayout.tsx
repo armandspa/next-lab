@@ -22,19 +22,7 @@ export default function DashboardLayout({ children }: Props) {
 	console.log(user);
 	useEffect(() => {
 		if (!router.isReady) return;
-
-		const token = localStorage.getItem("token");
-
-		if (token) {
-			setTimeout(() => {
-				Authorization({ token, setStatus, setUser });
-			}, 0);
-		} else {
-			function main() {
-				setStatus(false);
-			}
-			main();
-		}
+			Authorization({ setStatus, setUser});
 	}, [router.isReady]);
 
 	// Redirect jika token valid
@@ -50,7 +38,7 @@ export default function DashboardLayout({ children }: Props) {
 
 	return (
 		<div className="flex min-h-screen bg-gray-100">
-			<Sidebar />
+			<Sidebar user={user} />
 
 			<div className="flex flex-1 flex-col">
 				<Navbar />

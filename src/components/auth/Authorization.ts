@@ -1,13 +1,12 @@
 export const Authorization = async ({
-	token,
 	setStatus,
 	setUser,
 }: {
-	token: string;
 	setStatus: (status: boolean) => void;
-	setUser: (user: null) => void;
+	setUser?: (user: null) => void;
 }) => {
 	try {
+		const token = localStorage.getItem("token");
 		const response = await fetch("/api/users/access", {
 			method: "GET",
 			headers: {
@@ -18,11 +17,14 @@ export const Authorization = async ({
 
 		const data = await response.json();
 		// console.log(data)
-		setUser(data.data);
+		if (setUser) {
+			setUser(data.data);
+		}
 		if (data.condition === true) return setStatus(true);
 		if (data.condition === false) return setStatus(false);
 		// return data;
 	} catch (err) {
+		console.error(err);
 		return setStatus(false);
 	}
 };
