@@ -1,11 +1,15 @@
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 
 export default function Custom404() {
 	const router = useRouter();
+	useEffect(() => {
+		if (!router.isReady) return;
 
-	setTimeout(() => {
-		return router.replace("/dashboard");
-	}, 3000);
+		setTimeout(() => {
+			router.replace("/dashboard");
+		},3000)
+	}, [router.isReady, router]);
 
 	return (
 		<div className="flex min-h-screen items-center justify-center bg-gray-950">

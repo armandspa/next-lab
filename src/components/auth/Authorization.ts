@@ -21,7 +21,6 @@ export const Authorization = async ({
 			setUser(data.data);
 		}
 		if (setStatus) {
-
 			if (data.condition === true) return setStatus(true);
 			if (data.condition === false) return setStatus(false);
 		}
