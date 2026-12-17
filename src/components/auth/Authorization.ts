@@ -2,7 +2,7 @@ export const Authorization = async ({
 	setStatus,
 	setUser,
 }: {
-	setStatus: (status: boolean) => void;
+	setStatus?: (status: boolean) => void;
 	setUser?: (user: null) => void;
 }) => {
 	try {
@@ -20,11 +20,14 @@ export const Authorization = async ({
 		if (setUser) {
 			setUser(data.data);
 		}
-		if (data.condition === true) return setStatus(true);
-		if (data.condition === false) return setStatus(false);
+		if (setStatus) {
+
+			if (data.condition === true) return setStatus(true);
+			if (data.condition === false) return setStatus(false);
+		}
 		// return data;
 	} catch (err) {
 		console.error(err);
-		return setStatus(false);
+		// return setStatus(false);
 	}
 };

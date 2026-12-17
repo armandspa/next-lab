@@ -25,7 +25,7 @@ export default function Sidebar({ user }: { user: User | null }) {
 						if (role === "ADMIN") {
 							return menu.name !== "Articles";
 						}
-						if (role === "USER") {
+						if (role !== "ADMIN") {
 							return menu.name !== "Users";
 						}
 					})

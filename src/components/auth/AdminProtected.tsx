@@ -1,26 +1,42 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { Authorization } from "./Authorization";
 
+type User = {
+	role?: "ADMIN" | "USER" | string;
+	// ...field lain
+};
+
 type Props = {
-	role: string | null;
 	children: React.ReactNode;
 };
 
-export default function AdminProtected({ role, children }: Props) {
+export default function AdminProtected({ children }: Props) {
+	const [user, setUser] = useState<User | null>(null);
+	const [loading, setLoading] = useState(true);
 	const router = useRouter();
 
-   
+	const role = user?.role; // ✅ definisikan
 
 	useEffect(() => {
+		let mounted = true;
+		Authorization({ setUser }).finally(() => {
+			if (mounted) setLoading(false);
+		});
+		return () => {
+			mounted = false;
+		};
+	}, []);
+
+	useEffect(() => {
+		if (loading) return;
 		if (role && role !== "ADMIN") {
 			router.replace("/dashboard");
 		}
-	}, [role, router]);
+	}, [role, loading, router]);
 
-	if (role !== "ADMIN") {
-		return null;
-	}
+	if (loading) return <div>Loading...</div>;
+	if (role !== "ADMIN") return null;
 
 	return <>{children}</>;
 }

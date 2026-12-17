@@ -3,6 +3,7 @@ import type { NextPageWithLayout } from "../.././_app";
 
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 // import Link from "next/link";
+import AdminProtected from "@/components/auth/AdminProtected"
 
 type User = {
 	id: number;
@@ -58,6 +59,8 @@ const Users: NextPageWithLayout = () => {
 	}, []);
 
 	return (
+		<AdminProtected>
+
 		<div>
 			<div className="mb-6 flex items-center justify-between">
 				<h1 className="text-2xl font-bold">Users</h1>
@@ -154,6 +157,7 @@ const Users: NextPageWithLayout = () => {
 				</div>
 			</div>
 		</div>
+		</AdminProtected>
 	);
 };
 

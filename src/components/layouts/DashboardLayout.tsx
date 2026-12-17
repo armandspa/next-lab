@@ -19,7 +19,7 @@ export default function DashboardLayout({ children }: Props) {
 	const router = useRouter();
 	const [status, setStatus] = useState<boolean | null>(null);
 	const [user, setUser] = useState<User | null>(null);
-	console.log(user);
+	// console.log(user);
 	useEffect(() => {
 		if (!router.isReady) return;
 			Authorization({ setStatus, setUser});
