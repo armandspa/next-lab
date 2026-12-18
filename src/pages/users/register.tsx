@@ -155,7 +155,7 @@ export default function Register() {
 				<p className="text-center text-xs text-gray-400 mt-6">
 					Already have an account?{" "}
 					<a
-						href="/login"
+						href="/user/login"
 						className="text-indigo-600 hover:text-indigo-800 font-semibold"
 					>
 						Login here
