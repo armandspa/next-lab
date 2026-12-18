@@ -19,13 +19,8 @@ function EditorChangeListener({ onChange }: ArticleEditorProps) {
 		return editor.registerUpdateListener(
 			({ editorState, dirtyElements, dirtyLeaves }) => {
 				if (dirtyElements.size === 0 && dirtyLeaves.size === 0) return;
-				// const content = JSON.stringify(editorState.toJSON());
-				// onChange(content);
-				editorState.read(() => {
-					const text = $getRoot().getTextContent();
-
-					onChange(text);
-				});
+				const content = JSON.stringify(editorState.toJSON());
+				onChange(content);
 			},
 		);
 	}, [editor, onChange]);
@@ -33,7 +28,7 @@ function EditorChangeListener({ onChange }: ArticleEditorProps) {
 	return null;
 }
 
-export default function ArticleEditor({ onChange }: ArticleEditorProps) {
+export default function Editor({ onChange }: ArticleEditorProps) {
 	return (
 		<LexicalExtensionComposer
 			extension={appExtension}
@@ -43,12 +38,12 @@ export default function ArticleEditor({ onChange }: ArticleEditorProps) {
 				<Toolbar />
 
 				<ContentEditable
-					className="min-h-75 p-5 outline-none"
-					aria-label="Editor artikel"
+					className="min-h-75 p-5 outline-none editor-input"
+					aria-label="Editor"
 					aria-placeholder="Mulai menulis artikel..."
 					placeholder={
 						<div className="pointer-events-none absolute p-5 text-gray-400">
-							Mulai menulis artikel...
+							Mulai Menulis ...
 						</div>
 					}
 				/>

@@ -2,13 +2,10 @@ import { ReactElement, useState } from "react";
 import type { NextPageWithLayout } from "../../_app";
 import dynamic from "next/dynamic";
 
-const ArticleEditor = dynamic(
-	() => import("@/components/editor/lexical/ArticleEditor"),
-	{
-		ssr: false,
-		loading: () => <p>Memuat editor...</p>,
-	},
-);
+const Editor = dynamic(() => import("@/components/editor/lexical/Editor"), {
+	ssr: false,
+	loading: () => <p>Memuat editor...</p>,
+});
 
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 
@@ -16,7 +13,7 @@ const Create: NextPageWithLayout = () => {
 	const [title, setTitle] = useState("");
 	const [content, setContent] = useState("");
 
-	console.log(title, content)
+	console.log(title, content);
 
 	return (
 		<>
@@ -50,7 +47,7 @@ const Create: NextPageWithLayout = () => {
 							Content
 						</label>
 
-						<ArticleEditor onChange={setContent} />
+						<Editor onChange={setContent} />
 					</div>
 
 					<div className="flex justify-end">
