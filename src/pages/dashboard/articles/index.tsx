@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactElement } from "react";
 import type { NextPageWithLayout } from "../.././_app";
+import Link from "next/link";
 
 import DashboardLayout from "@/components/layouts/DashboardLayout";
-import Table from "@/components/dashboard/articles/Table"
-import Search from "@/components/dashboard/articles/Search"
+import Table from "@/components/dashboard/articles/Table";
+import Search from "@/components/dashboard/articles/Search";
 
 const Index: NextPageWithLayout = () => {
 	return (
@@ -22,7 +23,7 @@ const Index: NextPageWithLayout = () => {
 					</div>
 
 					<button className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
-						+ Tambah Artikel
+						<Link href="/dashboard/articles/create">+ Tambah Artikel</Link>
 					</button>
 				</div>
 
@@ -50,7 +51,6 @@ const Index: NextPageWithLayout = () => {
 					</div>
 				</div>
 			</div>
-		
 		</>
 	);
 };
