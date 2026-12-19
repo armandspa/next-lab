@@ -16,6 +16,8 @@ const add = async ({
 		content,
 	});
 
+	// console.log(error)
+
 	if (error) {
 		return {
 			success: false,

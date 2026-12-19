@@ -62,7 +62,7 @@ const Table = () => {
 		main();
 	}, []);
 
-	console.log(flash);
+	// console.log(flash);
 
 	return (
 		<>

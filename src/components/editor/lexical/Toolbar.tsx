@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
+
 import {
 	FORMAT_TEXT_COMMAND,
 	FORMAT_ELEMENT_COMMAND,
@@ -7,20 +8,37 @@ import {
 	REDO_COMMAND,
 	$getSelection,
 	$isRangeSelection,
+	$isElementNode,
+	SELECTION_CHANGE_COMMAND,
+	COMMAND_PRIORITY_LOW,
 } from "lexical";
+
 import { $setBlocksType } from "@lexical/selection";
-import { $createHeadingNode } from "@lexical/rich-text";
+import { $createHeadingNode, $isHeadingNode } from "@lexical/rich-text";
+
 import {
 	INSERT_UNORDERED_LIST_COMMAND,
 	INSERT_ORDERED_LIST_COMMAND,
+	$isListNode,
 } from "@lexical/list";
-import { TOGGLE_LINK_COMMAND } from "@lexical/link";
+
+import { TOGGLE_LINK_COMMAND, $isLinkNode } from "@lexical/link";
 
 type ToolbarState = {
 	bold: boolean;
 	italic: boolean;
 	underline: boolean;
 	strikethrough: boolean;
+	h1: boolean;
+	h2: boolean;
+	h3: boolean;
+	alignLeft: boolean;
+	alignCenter: boolean;
+	alignRight: boolean;
+	alignJustify: boolean;
+	bulletList: boolean;
+	numberedList: boolean;
+	link: boolean;
 };
 
 const initialToolbarState: ToolbarState = {
@@ -28,15 +46,26 @@ const initialToolbarState: ToolbarState = {
 	italic: false,
 	underline: false,
 	strikethrough: false,
+	h1: false,
+	h2: false,
+	h3: false,
+	alignLeft: false,
+	alignCenter: false,
+	alignRight: false,
+	alignJustify: false,
+	bulletList: false,
+	numberedList: false,
+	link: false,
 };
 
 export default function Toolbar() {
 	const [editor] = useLexicalComposerContext();
+
 	const [active, setActive] = useState<ToolbarState>(initialToolbarState);
 
 	useEffect(() => {
-		return editor.registerUpdateListener(({ editorState }) => {
-			editorState.read(() => {
+		const updateToolbar = () => {
+			editor.getEditorState().read(() => {
 				const selection = $getSelection();
 
 				if (!$isRangeSelection(selection)) {
@@ -44,14 +73,71 @@ export default function Toolbar() {
 					return;
 				}
 
+				const anchorNode = selection.anchor.getNode();
+				const parent = anchorNode.getParent();
+
+				const topLevel = anchorNode.getTopLevelElementOrThrow();
+
+				const headingTag = $isHeadingNode(topLevel)
+					? topLevel.getTag()
+					: null;
+
+				const alignment = $isElementNode(topLevel)
+					? topLevel.getFormatType()
+					: "left";
+
+				const listNode = $isListNode(topLevel)
+					? topLevel
+					: $isListNode(parent)
+						? parent
+						: null;
+
+				const linkNode = $isLinkNode(anchorNode)
+					? anchorNode
+					: $isLinkNode(parent)
+						? parent
+						: null;
+
 				setActive({
 					bold: selection.hasFormat("bold"),
 					italic: selection.hasFormat("italic"),
 					underline: selection.hasFormat("underline"),
 					strikethrough: selection.hasFormat("strikethrough"),
+
+					h1: headingTag === "h1",
+					h2: headingTag === "h2",
+					h3: headingTag === "h3",
+
+					alignLeft: alignment === "left",
+					alignCenter: alignment === "center",
+					alignRight: alignment === "right",
+					alignJustify: alignment === "justify",
+
+					bulletList: listNode?.getListType() === "bullet",
+					numberedList: listNode?.getListType() === "number",
+
+					link: linkNode !== null,
 				});
 			});
-		});
+		};
+
+		const unregisterUpdate = editor.registerUpdateListener(updateToolbar);
+
+		const unregisterSelection = editor.registerCommand(
+			SELECTION_CHANGE_COMMAND,
+			() => {
+				updateToolbar();
+				return false;
+			},
+			COMMAND_PRIORITY_LOW,
+		);
+
+		updateToolbar();
+
+		return () => {
+			unregisterUpdate();
+			unregisterSelection();
+		};
 	}, [editor]);
 
 	function formatText(
@@ -91,7 +177,8 @@ export default function Toolbar() {
 
 	return (
 		<div className="flex flex-wrap items-center gap-1 border-b border-gray-200 bg-gray-50 p-2">
-			{/* Text formatting */}
+			{/* Text Formatting */}
+
 			<button
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
@@ -135,11 +222,12 @@ export default function Toolbar() {
 			<div className="mx-1 h-6 border-l border-gray-300" />
 
 			{/* Headings */}
+
 			<button
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
 				onClick={() => formatHeading("h1")}
-				className={buttonClass()}
+				className={buttonClass(active.h1)}
 				title="Heading 1"
 			>
 				H1
@@ -149,7 +237,7 @@ export default function Toolbar() {
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
 				onClick={() => formatHeading("h2")}
-				className={buttonClass()}
+				className={buttonClass(active.h2)}
 				title="Heading 2"
 			>
 				H2
@@ -159,7 +247,7 @@ export default function Toolbar() {
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
 				onClick={() => formatHeading("h3")}
-				className={buttonClass()}
+				className={buttonClass(active.h3)}
 				title="Heading 3"
 			>
 				H3
@@ -168,11 +256,12 @@ export default function Toolbar() {
 			<div className="mx-1 h-6 border-l border-gray-300" />
 
 			{/* Alignment */}
+
 			<button
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
 				onClick={() => formatAlignment("left")}
-				className={buttonClass()}
+				className={buttonClass(active.alignLeft)}
 				title="Align Left"
 			>
 				☰
@@ -182,7 +271,7 @@ export default function Toolbar() {
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
 				onClick={() => formatAlignment("center")}
-				className={buttonClass()}
+				className={buttonClass(active.alignCenter)}
 				title="Align Center"
 			>
 				≡
@@ -192,7 +281,7 @@ export default function Toolbar() {
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
 				onClick={() => formatAlignment("right")}
-				className={buttonClass()}
+				className={buttonClass(active.alignRight)}
 				title="Align Right"
 			>
 				☷
@@ -202,7 +291,7 @@ export default function Toolbar() {
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
 				onClick={() => formatAlignment("justify")}
-				className={buttonClass()}
+				className={buttonClass(active.alignJustify)}
 				title="Justify"
 			>
 				▤
@@ -211,6 +300,7 @@ export default function Toolbar() {
 			<div className="mx-1 h-6 border-l border-gray-300" />
 
 			{/* Lists */}
+
 			<button
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
@@ -220,7 +310,7 @@ export default function Toolbar() {
 						undefined,
 					)
 				}
-				className={buttonClass()}
+				className={buttonClass(active.bulletList)}
 				title="Bullet List"
 			>
 				• List
@@ -235,7 +325,7 @@ export default function Toolbar() {
 						undefined,
 					)
 				}
-				className={buttonClass()}
+				className={buttonClass(active.numberedList)}
 				title="Numbered List"
 			>
 				1. List
@@ -244,19 +334,21 @@ export default function Toolbar() {
 			<div className="mx-1 h-6 border-l border-gray-300" />
 
 			{/* Link */}
+
 			<button
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
 				onClick={insertLink}
-				className={buttonClass()}
+				className={buttonClass(active.link)}
 				title="Insert Link"
 			>
-				Link
+				URL
 			</button>
 
 			<div className="mx-1 h-6 border-l border-gray-300" />
 
 			{/* History */}
+
 			<button
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
