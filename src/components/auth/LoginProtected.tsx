@@ -27,7 +27,7 @@ export default function LoginProtected({
 			
 		}
 
-		Authorization({ token, setStatus, setUser });
+		Authorization({ setStatus, setUser });
 	}, [router.isReady]);
 
 	// Redirect jika token valid

@@ -8,7 +8,7 @@ const Editor = dynamic(() => import("@/components/editor/lexical/Editor"), {
 });
 
 import DashboardLayout from "@/components/layouts/DashboardLayout";
-import { getConsoleLocation } from "next/dist/server/dev/browser-logs/source-map";
+
 
 const Create: NextPageWithLayout = () => {
 	const [title, setTitle] = useState("");

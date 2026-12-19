@@ -16,8 +16,7 @@ export default function AdminProtected({ children }: Props) {
 	const [loading, setLoading] = useState(true);
 	const router = useRouter();
 
-	const role = user?.role; // ✅ definisikan
-
+	const role = user?.role;
 	useEffect(() => {
 		let mounted = true;
 		Authorization({ setUser }).finally(() => {
