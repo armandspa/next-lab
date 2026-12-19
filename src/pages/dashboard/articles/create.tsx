@@ -9,7 +9,6 @@ const Editor = dynamic(() => import("@/components/editor/lexical/Editor"), {
 
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 
-
 const Create: NextPageWithLayout = () => {
 	const [title, setTitle] = useState("");
 	const [content, setContent] = useState("");
