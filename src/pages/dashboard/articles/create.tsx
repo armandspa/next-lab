@@ -49,7 +49,7 @@ const Create: NextPageWithLayout = () => {
 			}, 3000);
 		}
 	}
-	console.log(loading);
+	console.log(content);
 	return (
 		<>
 			{/* flash */}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 
 import {
@@ -6,12 +6,14 @@ import {
 	FORMAT_ELEMENT_COMMAND,
 	UNDO_COMMAND,
 	REDO_COMMAND,
+	$getRoot,
 	$getSelection,
 	$isRangeSelection,
 	$isElementNode,
 	SELECTION_CHANGE_COMMAND,
 	COMMAND_PRIORITY_LOW,
 } from "lexical";
+import { $createImageNode } from "./nodes/ImageNode";
 
 import { $setBlocksType } from "@lexical/selection";
 import { $createHeadingNode, $isHeadingNode } from "@lexical/rich-text";
@@ -62,6 +64,59 @@ export default function Toolbar() {
 	const [editor] = useLexicalComposerContext();
 
 	const [active, setActive] = useState<ToolbarState>(initialToolbarState);
+	const fileInputRef = useRef<HTMLInputElement>(null);
+	const [uploading, setUploading] = useState(false);
+
+	//   upload img
+	const handleImageUpload = async (
+		event: React.ChangeEvent<HTMLInputElement>,
+	) => {
+		const file = event.target.files?.[0];
+
+		if (!file) return;
+
+		try {
+			setUploading(true);
+
+			const formData = new FormData();
+			console.log(formData);
+			formData.append("image", file);
+
+			const response = await fetch("/api/articles/upload", {
+				method: "POST",
+				body: formData,
+			});
+
+			const result = await response.json();
+			// console.log(result, "ini sdfsdf");
+			if (!response.ok) {
+				console.error(response);
+			}
+
+			const imageUrl = result.url;
+
+			editor.update(() => {
+				const imageNode = $createImageNode(imageUrl, file.name);
+
+				const selection = $getSelection();
+
+				if ($isRangeSelection(selection)) {
+					selection.insertNodes([imageNode]);
+				} else {
+					$getRoot().append(imageNode);
+				}
+			});
+		} catch (error) {
+			console.error(error);
+
+			alert(
+				error instanceof Error ? error.message : "Upload gambar gagal",
+			);
+		} finally {
+			setUploading(false);
+			event.target.value = "";
+		}
+	};
 
 	useEffect(() => {
 		const updateToolbar = () => {
@@ -76,11 +131,17 @@ export default function Toolbar() {
 				const anchorNode = selection.anchor.getNode();
 				const parent = anchorNode.getParent();
 
-				const topLevel = anchorNode.getTopLevelElementOrThrow();
+				// const topLevel = anchorNode.getTopLevelElementOrThrow();
+				const topLevel = anchorNode.getTopLevelElement();
+
+				if (!topLevel) {
+					return;
+				}
 
 				const headingTag = $isHeadingNode(topLevel)
 					? topLevel.getTag()
-					: null;
+					: "";
+
 
 				const alignment = $isElementNode(topLevel)
 					? topLevel.getFormatType()
@@ -368,6 +429,25 @@ export default function Toolbar() {
 			>
 				↷
 			</button>
+
+			<div className="flex items-center gap-2 border-b p-2">
+				<button
+					type="button"
+					disabled={uploading}
+					onClick={() => fileInputRef.current?.click()}
+					className="rounded-md border px-3 py-2 text-sm hover:bg-gray-100 disabled:opacity-50"
+				>
+					{uploading ? "Uploading..." : "Insert Image"}
+				</button>
+
+				<input
+					ref={fileInputRef}
+					type="file"
+					accept="image/jpeg,image/png,image/webp,image/gif"
+					className="hidden"
+					onChange={handleImageUpload}
+				/>
+			</div>
 		</div>
 	);
 }

@@ -5,11 +5,12 @@ import { HistoryExtension } from "@lexical/history";
 import { ClipboardDOMImportExtension } from "@lexical/clipboard";
 import { ListExtension } from "@lexical/list";
 import { LinkExtension } from "@lexical/link";
+import { ImageNode } from "./nodes/ImageNode";
 
 export const appExtension = defineExtension({
 	name: "editor",
 	namespace: "Editor",
-
+	nodes: () => [ImageNode],
 	dependencies: [
 		RichTextExtension,
 		HistoryExtension,
