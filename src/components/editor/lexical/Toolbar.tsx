@@ -142,7 +142,6 @@ export default function Toolbar() {
 					? topLevel.getTag()
 					: "";
 
-
 				const alignment = $isElementNode(topLevel)
 					? topLevel.getFormatType()
 					: "left";

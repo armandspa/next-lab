@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 
-const UPLOAD_ROOT = path.join(process.cwd(), "public", "uploads");
+const UPLOAD_ROOT = path.join(process.cwd(), "uploads");
 const TEMP_DIR = path.join(UPLOAD_ROOT, "temp");
 const ARTICLES_DIR = path.join(UPLOAD_ROOT, "articles");
 
@@ -19,9 +19,9 @@ export async function moveTempToArticles(filename: string): Promise<string> {
 
 	try {
 		await fs.rename(from, to);
-	} catch (err: any) {
+	} catch (err) {
 		// rename gagal jika beda drive/volume -> fallback copy + hapus
-		if (err.code === "EXDEV") {
+		if (err === "EXDEV") {
 			await fs.copyFile(from, to);
 			await fs.unlink(from);
 		} else {

@@ -4,7 +4,7 @@ import fs from "fs";
 import { randomUUID } from "crypto";
 
 // Pastikan folder tersedia
-const uploadDir = path.join(process.cwd(), "public/uploads/temp");
+const uploadDir = path.join(process.cwd(), "uploads/temp");
 fs.mkdirSync(uploadDir, { recursive: true });
 
 const storage = multer.diskStorage({

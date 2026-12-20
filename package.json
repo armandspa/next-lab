@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build ",
+    "dev:cleanup": "tsx src/services/cleanup-runner.ts",
     "start": "next start",
     "lint": "eslint"
   },

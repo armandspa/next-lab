@@ -37,7 +37,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
 		return res.status(200).json({
 			message: "Upload berhasil",
-			url: `/uploads/temp/${file.filename}`,
+			url: `/api/articles/uploads/temp/${file.filename}`,
 			filename: file.filename,
 		});
 	});
