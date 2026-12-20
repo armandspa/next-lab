@@ -3,7 +3,8 @@ import path from "path";
 import fs from "fs";
 import { randomUUID } from "crypto";
 
-// Pastikan folder tersedia
+// Making sure the folder is available
+// Folder = upload/temp
 const uploadDir = path.join(process.cwd(), "uploads/temp");
 fs.mkdirSync(uploadDir, { recursive: true });
 
@@ -28,7 +29,7 @@ export const upload = multer({
 		const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
 		if (!allowedTypes.includes(file.mimetype)) {
-			return cb(new Error("Format gambar tidak didukung"));
+			return cb(new Error("Image format not supported"));
 		}
 
 		cb(null, true);

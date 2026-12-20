@@ -26,6 +26,8 @@ import {
 
 import { TOGGLE_LINK_COMMAND, $isLinkNode } from "@lexical/link";
 
+import { ImagePlus, Loader2 } from "lucide-react";
+
 type ToolbarState = {
 	bold: boolean;
 	italic: boolean;
@@ -62,12 +64,12 @@ const initialToolbarState: ToolbarState = {
 
 export default function Toolbar() {
 	const [editor] = useLexicalComposerContext();
-
 	const [active, setActive] = useState<ToolbarState>(initialToolbarState);
 	const fileInputRef = useRef<HTMLInputElement>(null);
 	const [uploading, setUploading] = useState(false);
 
-	//   upload img
+	// handle upload images
+
 	const handleImageUpload = async (
 		event: React.ChangeEvent<HTMLInputElement>,
 	) => {
@@ -79,16 +81,17 @@ export default function Toolbar() {
 			setUploading(true);
 
 			const formData = new FormData();
-			console.log(formData);
+
 			formData.append("image", file);
 
-			const response = await fetch("/api/articles/upload", {
+			// API route to display  & upload an image
+			const response = await fetch("/api/articles/uploads", {
 				method: "POST",
 				body: formData,
 			});
 
 			const result = await response.json();
-			// console.log(result, "ini sdfsdf");
+
 			if (!response.ok) {
 				console.error(response);
 			}
@@ -113,6 +116,9 @@ export default function Toolbar() {
 				error instanceof Error ? error.message : "Upload gambar gagal",
 			);
 		} finally {
+			// setTimeout(() => {
+
+			// },3000)
 			setUploading(false);
 			event.target.value = "";
 		}
@@ -238,7 +244,6 @@ export default function Toolbar() {
 	return (
 		<div className="flex flex-wrap items-center gap-1 border-b border-gray-200 bg-gray-50 p-2">
 			{/* Text Formatting */}
-
 			<button
 				type="button"
 				onMouseDown={(event) => event.preventDefault()}
@@ -429,14 +434,23 @@ export default function Toolbar() {
 				↷
 			</button>
 
-			<div className="flex items-center gap-2 border-b p-2">
+			<div className="flex items-center gap-3">
 				<button
 					type="button"
 					disabled={uploading}
 					onClick={() => fileInputRef.current?.click()}
-					className="rounded-md border px-3 py-2 text-sm hover:bg-gray-100 disabled:opacity-50"
+					className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-all hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
 				>
-					{uploading ? "Uploading..." : "Insert Image"}
+					{uploading ? (
+						<>
+							<Loader2 size={17} className="animate-spin" />
+							Uploading...
+						</>
+					) : (
+						<>
+							<ImagePlus size={17} />
+						</>
+					)}
 				</button>
 
 				<input

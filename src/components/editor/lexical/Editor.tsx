@@ -1,15 +1,17 @@
 import { useEffect } from "react";
-import { $getRoot } from "lexical";
+
+// import { $getRoot, type LexicalNode } from "lexical"
+import { $getRoot, $isElementNode, type LexicalNode } from "lexical";
 
 import { LexicalExtensionComposer } from "@lexical/react/LexicalExtensionComposer";
 import { ContentEditable } from "@lexical/react/LexicalContentEditable";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-
+import { $isImageNode } from "./nodes/ImageNode";
 import { appExtension } from "./EditorExtension";
 import Toolbar from "./Toolbar";
 
 interface ArticleEditorProps {
-	onChange: (content: string) => void;
+	onChange: (content: string, images: string[]) => void;
 }
 
 function EditorChangeListener({ onChange }: ArticleEditorProps) {
@@ -19,8 +21,34 @@ function EditorChangeListener({ onChange }: ArticleEditorProps) {
 		return editor.registerUpdateListener(
 			({ editorState, dirtyElements, dirtyLeaves }) => {
 				if (dirtyElements.size === 0 && dirtyLeaves.size === 0) return;
+
 				const content = JSON.stringify(editorState.toJSON());
-				onChange(content);
+
+				const images: string[] = [];
+
+				editorState.read(() => {
+					const root = $getRoot();
+
+					function traverse(node: LexicalNode) {
+						// if ($isImageNode(node)) {
+						// 	images.push(node.getSrc());
+						// }
+
+						if ($isElementNode(node)) {
+							node.getChildren().forEach(traverse);
+						}
+
+						if ($isImageNode(node)) {
+							images.push(
+								node.getSrc().replace(/^\/api\/articles\//, ""),
+							);
+						}
+					}
+
+					traverse(root);
+				});
+
+				onChange(content, images);
 			},
 		);
 	}, [editor, onChange]);

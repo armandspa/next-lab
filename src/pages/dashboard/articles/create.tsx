@@ -12,6 +12,7 @@ import DashboardLayout from "@/components/layouts/DashboardLayout";
 const Create: NextPageWithLayout = () => {
 	const [title, setTitle] = useState("");
 	const [content, setContent] = useState("");
+	const [images, setImages] = useState<string[]>([])
 	const [flash, setFlash] = useState("");
 	const [loading, setLoading] = useState(false);
 
@@ -48,7 +49,7 @@ const Create: NextPageWithLayout = () => {
 			}, 3000);
 		}
 	}
-	console.log(content);
+	console.log(content, images);
 	return (
 		<>
 			{/* flash */}
@@ -112,7 +113,10 @@ const Create: NextPageWithLayout = () => {
 							Content
 						</label>
 
-						<Editor onChange={setContent} />
+						<Editor onChange={(content, images) => {
+							setContent(content)
+							setImages(images)
+						}} />
 					</div>
 
 					<div className="flex justify-end">

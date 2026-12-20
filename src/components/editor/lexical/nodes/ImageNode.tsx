@@ -23,6 +23,10 @@ export class ImageNode extends DecoratorNode<ReactNode> {
 		return "image";
 	}
 
+	 getSrc(): string {
+    return this.__src
+  }
+
 	static clone(node: ImageNode): ImageNode {
 		return new ImageNode(node.__src, node.__altText, node.__key);
 	}
