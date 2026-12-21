@@ -30,16 +30,16 @@ export default async function GET(req: NextApiRequest, res: NextApiResponse) {
 		}
 
 		const user = jwt.verify(token, secret) as UserPayload;
-		
+
 		return res.status(200).json({
 			condition: true,
 			data: {
-				// id: user.id,
 				name: user.name,
-				role: user.role
+				role: user.role,
 			},
 		});
 	} catch (err) {
+		console.error(err)
 		if (err instanceof TokenExpiredError) {
 			return res
 				.status(401)

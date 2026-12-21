@@ -37,7 +37,7 @@ export async function login({
 		return {
 			success: false,
 			status: 404,
-			error: "user not found",
+			error: "Account is unavailable",
 		};
 	}
 
@@ -47,7 +47,7 @@ export async function login({
 		return {
 			success: false,
 			status: 401,
-			error: "invalid password",
+			error: "Invalid password",
 		};
 	}
 

@@ -7,7 +7,7 @@ export const Authorization = async ({
 }) => {
 	try {
 		const token = localStorage.getItem("token");
-		const response = await fetch("/api/users/access", {
+		const response = await fetch("/api/users/permissions", {
 			method: "GET",
 			headers: {
 				Authorization: `${token}`,
@@ -24,9 +24,7 @@ export const Authorization = async ({
 			if (data.condition === true) return setStatus(true);
 			if (data.condition === false) return setStatus(false);
 		}
-		// return data;
 	} catch (err) {
 		console.error(err);
-		// return setStatus(false);
 	}
 };
