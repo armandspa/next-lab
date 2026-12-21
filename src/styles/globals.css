@@ -58,3 +58,14 @@
   list-style: decimal;
   padding-left: 2rem;
 }
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

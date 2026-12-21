@@ -1,6 +1,4 @@
 import { useEffect } from "react";
-
-// import { $getRoot, type LexicalNode } from "lexical"
 import { $getRoot, $isElementNode, type LexicalNode } from "lexical";
 
 import { LexicalExtensionComposer } from "@lexical/react/LexicalExtensionComposer";
@@ -30,9 +28,6 @@ function EditorChangeListener({ onChange }: ArticleEditorProps) {
 					const root = $getRoot();
 
 					function traverse(node: LexicalNode) {
-						// if ($isImageNode(node)) {
-						// 	images.push(node.getSrc());
-						// }
 
 						if ($isElementNode(node)) {
 							node.getChildren().forEach(traverse);
