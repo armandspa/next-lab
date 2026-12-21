@@ -1,3 +1,5 @@
+// Usage is generally placed on the dashboard page
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { Authorization } from "./Authorization";

@@ -1,5 +1,4 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { authorize } from "@/auth/authorization";
 import { update } from "@/services/users/update";
 import { remove } from "@/services/users/remove";
 import { get } from "@/services/users/get";
@@ -9,12 +8,10 @@ export default async function handler(
 	res: NextApiResponse,
 ) {
 	try {
-		const token = req.headers.authorization;
+		const session = JSON.parse(req.headers["x-user"] as string);
 
-		const authResult = await authorize({ token: token as string });
-
-		if (!authResult.success) {
-			return res.status(401).json({ error: authResult.error });
+		if (!session.success) {
+			return res.status(401).json({ error: session.error });
 		}
 
 		// update user
@@ -24,7 +21,7 @@ export default async function handler(
 			}
 
 			const data = req.body as RegisterBody;
-			const response = await update(authResult, data);
+			const response = await update(session, data);
 			if (!response.success) {
 				return res.status(response.status).json({
 					error: response.error,
@@ -35,7 +32,7 @@ export default async function handler(
 
 		// get users
 		if (req.method === "GET") {
-			const role = authResult.data.role;
+			const role = session.data.role;
 
 			// pagination
 			const limit = req.query.limit as string | undefined;
@@ -54,15 +51,15 @@ export default async function handler(
 		// delete user
 		if (req.method === "DELETE") {
 			if (
-				!authResult.data.role ||
-				authResult.data.role !== process.env.ROLE_ADMIN
+				!session.data.role ||
+				session.data.role !== process.env.ROLE_ADMIN
 			) {
 				return res
 					.status(403)
-					.json({ error: "forbidden: admins only" });
+					.json({ error: "Forbidden: admins only" });
 			}
 
-			// logika hapus
+			// logic delete
 			const { id } = req.query;
 			// Implement your delete logic here, e.g., call a service to delete the user by ID
 			const response = await remove(id as string);
@@ -73,9 +70,9 @@ export default async function handler(
 			}
 			return res.status(response.status).json({ data: response.data });
 		}
-		return res.status(405).json({ error: "method not allowed" });
+		return res.status(405).json({ error: "Method not allowed" });
 	} catch (err) {
-		console.error("internal server error:", err);
-		return res.status(500).json({ error: "internal server error" });
+		console.error("Internal server error:", err);
+		return res.status(500).json({ error: "Internal server error" });
 	}
 }

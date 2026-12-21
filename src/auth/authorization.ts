@@ -1,4 +1,4 @@
-import jwt from "jsonwebtoken";
+import { jwtVerify } from "jose";
 import { Authorization } from "@/types/Authorization";
 
 export async function authorize({
@@ -17,10 +17,18 @@ export async function authorize({
 			name: string;
 			username: string;
 		}
-		const user = jwt.verify(
-			token,
-			process.env.ACCESS_TOKEN_SECRET,
-		) as JwtPayload;
+
+		const secret = process.env.ACCESS_TOKEN_SECRET;
+
+		if (!secret) {
+			throw new Error("ACCESS_TOKEN_SECRET is missing");
+		}
+
+		const secretKey = new TextEncoder().encode(secret);
+
+		const { payload } = await jwtVerify(token, secretKey);
+
+		const user = payload as unknown as JwtPayload;
 
 		return {
 			success: true,
@@ -32,10 +40,15 @@ export async function authorize({
 			},
 		};
 	} catch (err) {
-		console.error(err);
+		console.error("JWT ERROR:", err);
+
 		return {
 			success: false,
-			error: "Token Expired",
+			error:
+				err instanceof Error &&
+				err.message === "ACCESS_TOKEN_SECRET is missing"
+					? "Server configuration error"
+					: "Invalid or expired token",
 		};
 	}
 }

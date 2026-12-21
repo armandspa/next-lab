@@ -13,13 +13,13 @@ const get = async ({
 	offset?: string;
 }): Promise<GetResponse> => {
 	if (role !== process.env.ROLE_ADMIN) {
-		return { success: false, error: "forbidden: admins only", status: 403 };
+		return { success: false, error: "Forbidden: admins only", status: 403 };
 	}
 
 	if (id !== undefined && (!/^\d+$/.test(id) || Number(id) <= 0)) {
 		return {
 			success: false,
-			error: "invalid ID format",
+			error: "Invalid ID format",
 			status: 400,
 		};
 	}
@@ -27,7 +27,7 @@ const get = async ({
 	if (limit !== undefined && (!/^\d+$/.test(limit))) {
 		return {
 			success: false,
-			error: "invalid ID format",
+			error: "Invalid ID format",
 			status: 400,
 		};
 	}
@@ -35,7 +35,7 @@ const get = async ({
 	if (offset !== undefined && (!/^\d+$/.test(offset))) {
 		return {
 			success: false,
-			error: "invalid ID format",
+			error: "Invalid ID format",
 			status: 400,
 		};
 	}
@@ -51,7 +51,6 @@ const get = async ({
 			date: true
 		},
 	});
-	console.log(users)
 
 	return { success: true,status: 200, data: users};
 };

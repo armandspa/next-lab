@@ -26,5 +26,6 @@ export const Authorization = async ({
 		}
 	} catch (err) {
 		console.error(err);
+		
 	}
 };

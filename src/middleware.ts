@@ -1,16 +1,16 @@
 // middleware.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { authorize } from "./auth/authorization";
 
-export function middleware(req: NextRequest) {
+export async function middleware(req: NextRequest) {
 	const requestHeaders = new Headers(req.headers);
-	
+
 	const token = req.headers.get("authorization");
 
-    if (!token) {
-        console.log('not')
-    }
-	
+	const session = await authorize({ token: token as string });
+	// / Kirim data session ke API berikutnya
+	requestHeaders.set("x-user", JSON.stringify(session));
 	return NextResponse.next({
 		request: { headers: requestHeaders },
 	});

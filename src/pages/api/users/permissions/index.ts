@@ -9,49 +9,20 @@ export default async function GET(req: NextApiRequest, res: NextApiResponse) {
 			return res.status(405).json({ error: "method not allowed" });
 		}
 
-		const token = req.headers.authorization;
+		const session = JSON.parse(req.headers["x-user"] as string);
 
-		// Check token
-		if (!token || typeof token !== "string") {
-			return res.status(401).json({ error: "Unauthorized" });
+		if (!session.success) {
+			return res.status(401).json({ condition: false });
 		}
-
-		// Check secret
-		const secret = process.env.ACCESS_TOKEN_SECRET;
-
-		if (!secret) {
-			throw new Error("ACCESS_TOKEN_SECRET is not defined");
-		}
-
-		interface UserPayload extends jwt.JwtPayload {
-			id: number;
-			name: string;
-			role: string;
-		}
-
-		const user = jwt.verify(token, secret) as UserPayload;
 
 		return res.status(200).json({
 			condition: true,
 			data: {
-				name: user.name,
-				role: user.role,
+				name: session.name,
+				role: session.role,
 			},
 		});
 	} catch (err) {
-		console.error(err)
-		if (err instanceof TokenExpiredError) {
-			return res
-				.status(401)
-				.json({ error: "Token expired", condition: false });
-		}
-
-		if (err instanceof JsonWebTokenError) {
-			return res
-				.status(401)
-				.json({ error: "Invalid token", condition: false });
-		}
-
 		return res
 			.status(500)
 			.json({ error: "Internal server error", condition: false });

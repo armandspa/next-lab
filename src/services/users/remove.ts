@@ -8,7 +8,7 @@ export const remove = async (id: string): Promise<DeleteResponse> => {
 		return {
 			success: false,
 			status: 400,
-			error: "invalid ID format",
+			error: "Invalid ID format",
 		};
 	}
 
@@ -22,7 +22,7 @@ export const remove = async (id: string): Promise<DeleteResponse> => {
 		return {
 			status: 404,
 			success: false,
-			error: "user not found",
+			error: "User not found",
 		};
 	}
 
@@ -30,7 +30,7 @@ export const remove = async (id: string): Promise<DeleteResponse> => {
 		return {
 			status: 403,
 			success: false,
-			error: "cannot delete an admin user",
+			error: "Cannot delete an admin user",
 		};
 	}
 
@@ -44,7 +44,7 @@ export const remove = async (id: string): Promise<DeleteResponse> => {
 		return {
 			success: false,
 			status: 400,
-			error: `user still has ${countArticle} article(s) and cannot be deleted`,
+			error: `User still has ${countArticle} article(s) and cannot be deleted`,
 		};
 	}
 
@@ -59,5 +59,3 @@ export const remove = async (id: string): Promise<DeleteResponse> => {
 		data: user,
 	};
 };
-
-
