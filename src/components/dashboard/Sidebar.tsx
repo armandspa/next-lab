@@ -32,11 +32,11 @@ type User = {
 export default function Sidebar({ user }: { user: User | null }) {
 	const router = useRouter();
 	const role = user?.role;
-	console.log("sidebar", role);
+	// console.log("sidebar", role);
 	return (
-		<aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-white/10 bg-gradient-to-b from-slate-900 via-slate-900 to-indigo-950 p-5 text-white md:flex">
+		<aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto border-r border-blue-800/30 bg-gradient-to-b from-[#4e73df] to-[#224abe] p-5 text-white shadow-xl md:flex">
 			<h1 className="mb-8 flex items-center gap-3 text-xl font-bold tracking-tight">
-				<span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-lg shadow-indigo-500/40">
+				<span className="flex size-9 items-center justify-center rounded-xl bg-white/15 shadow-inner">
 					<svg
 						viewBox="0 0 24 24"
 						fill="none"
@@ -57,20 +57,19 @@ export default function Sidebar({ user }: { user: User | null }) {
 				<div className="mb-3 flex items-center gap-3 px-4">
 					<h4
 						id="menu-title"
-						className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500"
+						className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/50"
 					>
 						Menu
 					</h4>
-					<span className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
+					<span className="h-px flex-1 bg-gradient-to-r from-white/30 to-transparent" />
 				</div>
+
 				{menus
 					?.filter((menu) => {
 						if (role === "ADMIN") {
-							console.log("menu");
 							return menu.name !== "Articles";
 						}
 						if (role !== "ADMIN") {
-							// console.log("menu")
 							return menu.name !== "Users";
 						}
 					})
@@ -81,10 +80,10 @@ export default function Sidebar({ user }: { user: User | null }) {
 							<Link
 								key={menu.name}
 								href={menu.url}
-								className={`block rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 tracking-[1px] ${
+								className={`block rounded-lg px-4 py-3 text-sm font-medium tracking-[1px] transition-all duration-200 ${
 									isActive
-										? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/40"
-										: "text-slate-400 hover:translate-x-1 hover:bg-white/5 hover:text-white"
+										? "bg-white/20 text-white shadow-md shadow-blue-900/10"
+										: "text-white/75 hover:bg-white/10 hover:text-white"
 								}`}
 							>
 								<div className="flex items-center gap-3">
@@ -96,15 +95,6 @@ export default function Sidebar({ user }: { user: User | null }) {
 							</Link>
 						);
 					})}
-					{/* <div className="mb-3 flex items-center my-5 gap-3 px-4">
-					<h4
-						id="menu-title"
-						className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500"
-					>
-						Other
-					</h4>
-					<span className="h-px flex-1 bg-gradient-to-r from-white/10 to-transparent" />
-				</div> */}
 			</nav>
 		</aside>
 	);

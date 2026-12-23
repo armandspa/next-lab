@@ -30,10 +30,10 @@ const Dashboard: NextPageWithLayout = () => {
 		<>
 			{/* flash message */}
 			{flash && (
-				<div className="flex items-center justify-between rounded-lg border border-green-200 bg-green-50 mb-6 p-4 text-green-700">
+				<div className="mb-6 flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-emerald-700 shadow-sm">
 					<div>
-						<p className="text-sm font-semibold">Login berhasil!</p>
-						<p className="text-xs text-green-600">
+						<p className="text-sm font-bold">Login berhasil!</p>
+						<p className="mt-1 text-xs text-emerald-600">
 							Selamat datang kembali.
 						</p>
 					</div>
@@ -41,22 +41,23 @@ const Dashboard: NextPageWithLayout = () => {
 					<button
 						type="button"
 						onClick={() => setMessage("")}
-						className="rounded-md p-1 hover:bg-green-100"
+						className="rounded-md p-1 transition-colors hover:bg-emerald-100"
 					>
 						✕
 					</button>
 				</div>
 			)}
 
-			{/*  */}
+			{/* Dashboard */}
 			<div className="space-y-6">
 				{/* Header */}
-				<div className="flex items-center gap-4 border border-l-4 border-slate-200 border-l-indigo-600 bg-white p-8 shadow-sm">
-					<div className="flex h-14 w-14 shrink-0 items-center justify-center bg-indigo-600 text-2xl">
+				<div className="flex items-center gap-4 rounded-lg border border-slate-200 border-l-4 border-l-[#4e73df] bg-white p-6 shadow-sm sm:p-8">
+					<div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-[#4e73df] text-2xl text-white shadow-sm">
 						🏠
 					</div>
+
 					<div>
-						<h1 className="text-2xl font-bold tracking-wide">
+						<h1 className="text-2xl font-bold tracking-tight text-slate-800">
 							Dashboard
 						</h1>
 						<p className="mt-1 text-sm text-slate-500">
@@ -67,38 +68,50 @@ const Dashboard: NextPageWithLayout = () => {
 
 				{/* Kartu statistik */}
 				<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-					<div className="flex items-center justify-between border border-t-4 border-slate-200 border-t-indigo-600 bg-white p-6 shadow-sm">
+					{/* Total Articles */}
+					<div className="flex items-center justify-between rounded-lg border border-slate-200 border-l-4 border-l-[#4e73df] bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
 						<div>
-							<p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+							<p className="text-xs font-bold uppercase tracking-wider text-[#4e73df]">
 								Total Articles
 							</p>
-							<p className="mt-2 text-3xl font-bold">20</p>
+							<p className="mt-2 text-3xl font-bold text-slate-800">
+								20
+							</p>
 						</div>
-						<div className="flex h-12 w-12 items-center justify-center bg-indigo-50 text-xl">
+
+						<div className="flex size-12 items-center justify-center rounded-lg bg-blue-50 text-xl">
 							📰
 						</div>
 					</div>
 
-					<div className="flex items-center justify-between border border-t-4 border-slate-200 border-t-sky-500 bg-white p-6 shadow-sm">
+					{/* Total Users */}
+					<div className="flex items-center justify-between rounded-lg border border-slate-200 border-l-4 border-l-[#1cc88a] bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
 						<div>
-							<p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+							<p className="text-xs font-bold uppercase tracking-wider text-emerald-600">
 								Total Users
 							</p>
-							<p className="mt-2 text-3xl font-bold">50</p>
+							<p className="mt-2 text-3xl font-bold text-slate-800">
+								50
+							</p>
 						</div>
-						<div className="flex h-12 w-12 items-center justify-center bg-sky-50 text-xl">
+
+						<div className="flex size-12 items-center justify-center rounded-lg bg-emerald-50 text-xl">
 							👥
 						</div>
 					</div>
 
-					<div className="flex items-center justify-between border border-t-4 border-slate-200 border-t-pink-500 bg-white p-6 shadow-sm">
+					{/* Total Views */}
+					<div className="flex items-center justify-between rounded-lg border border-slate-200 border-l-4 border-l-[#36b9cc] bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
 						<div>
-							<p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+							<p className="text-xs font-bold uppercase tracking-wider text-cyan-600">
 								Total Views
 							</p>
-							<p className="mt-2 text-3xl font-bold">1.200</p>
+							<p className="mt-2 text-3xl font-bold text-slate-800">
+								1.200
+							</p>
 						</div>
-						<div className="flex h-12 w-12 items-center justify-center bg-pink-50 text-xl">
+
+						<div className="flex size-12 items-center justify-center rounded-lg bg-cyan-50 text-xl">
 							👁️
 						</div>
 					</div>
