@@ -1,3 +1,5 @@
+// used before creating the API
+
 import fs from "fs/promises";
 import path from "path";
 
@@ -10,7 +12,7 @@ function safeName(filename: string) {
 	return path.basename(filename);
 }
 
-export async function moveTempToArticles(filename: string): Promise<string> {
+async function moveTempToArticles(filename: string): Promise<string> {
 	const name = safeName(filename);
 	const from = path.join(TEMP_DIR, name);
 	const to = path.join(ARTICLES_DIR, name);
@@ -35,6 +37,7 @@ export async function moveTempToArticles(filename: string): Promise<string> {
 // Ambil semua filename temp dari HTML/Markdown, pindahkan, lalu ganti URL-nya
 export async function moveTempImagesInContent(content: string) {
 	const regex = /\/uploads\/temp\/([\w.\-]+)/g;
+
 	const filenames = new Set<string>();
 
 	let match: RegExpExecArray | null;

@@ -1,8 +1,9 @@
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/backends/lib/prisma";
 import { validateAdd } from "@/backends/validations/article-validation";
-import { ArticleAddResponse } from "@/types/article-response";
+import { ArticleAddResponse } from "@/backends/types/article-response";
+import { moveTempImagesInContent } from "@/backends/lib/move-file";
 
-const add = async ({
+const create = async ({
 	username,
 	title,
 	content,
@@ -38,10 +39,21 @@ const add = async ({
 		};
 	}
 
+	const { content: finalContent } = await moveTempImagesInContent(content);
+	console.log('--------------------------------------------------------')
+	console.log(content);
+	console.log('--------------------------------------------------------')
+	console.log(value.content)
+	// let finalThumbnail = thumbnail;
+	// if (thumbnail?.startsWith("/uploads/temp/")) {
+	// 	finalThumbnail = await moveTempToArticles(thumbnail.split("/").pop());
+	// }
+
+
 	const article = await prisma.article.create({
 		data: {
 			title: value.title,
-			content: value.content,
+			content: finalContent,
 			username: username,
 		},
 		select: {
@@ -61,4 +73,4 @@ const add = async ({
 	};
 };
 
-export { add };
+export { create };

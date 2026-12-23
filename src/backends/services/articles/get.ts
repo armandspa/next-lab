@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import type { ArticleListResponse } from "@/types/article-response";
+import { prisma } from "@/backends/lib/prisma";
+import type { ArticleListResponse } from "@/backends/types/article-response";
 
 const NUMERIC_RE = /^\d+$/;
 

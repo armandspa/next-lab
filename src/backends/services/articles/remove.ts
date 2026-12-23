@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import type { ArticleDeleteResponse } from "@/types/article-response";
+import { prisma } from "@/backends/lib/prisma";
+import type { ArticleDeleteResponse } from "@/backends/types/article-response";
 
 interface ListParams {
 	id: string;

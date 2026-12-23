@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import { GetResponse } from "@/types/user-response"
+import { prisma } from "@/backends/lib/prisma";
+import { GetResponse } from "@/backends/types/user-response"
 
 const get = async ({
 	role,

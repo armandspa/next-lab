@@ -2,9 +2,9 @@
 import bycrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/backends/lib/prisma";
 import { validateLogin } from "@/backends/validations/user-validation";
-import { LoginResponse } from "@/types/user-response";
+import { LoginResponse } from "@/backends/types/user-response";
 
 export async function login({
 	email,

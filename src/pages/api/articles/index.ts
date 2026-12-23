@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { add } from "@/backends/services/articles/add";
+import { create } from "@/backends/services/articles/create";
 import { get } from "@/backends/services/articles/get";
 import { update } from "@/backends/services/articles/update";
 import { remove } from "@/backends/services/articles/remove";
@@ -51,7 +51,7 @@ export default async function handler(
 
 			const username = session.data.username;
 			const { title, content } = req.body;
-			const response = await add({ username, title, content });
+			const response = await create({ username, title, content });
 			if (!response.success) {
 				return res
 					.status(response.status)

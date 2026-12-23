@@ -10,42 +10,51 @@ const Index: NextPageWithLayout = () => {
 	return (
 		<>
 			{/* ```html */}
-			<div className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-				{/* <!-- Header --> */}
-				<div className="flex flex-col gap-3 border-b border-gray-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+			<div className="w-full overflow-hidden border border-t-4 border-slate-200 border-t-black bg-white shadow-sm">
+				{/* Header */}
+				<div className="flex flex-col gap-4 border-b border-slate-200 p-6 sm:flex-row sm:items-center sm:justify-between">
 					<div>
-						<h2 className="text-lg font-semibold text-gray-800">
-							Daftar Artikel
+						<h2 className="text-xl font-bold tracking-wide text-slate-900">
+							Articles list
 						</h2>
-						<p className="mt-1 text-sm text-gray-500">
-							Kelola semua artikel.
+						<p className="mt-1 text-sm text-slate-500">
+							Write, edit, and publish your articles all in one place.
 						</p>
 					</div>
 
-					<button className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
-						<Link href="/dashboard/articles/create">+ Tambah Artikel</Link>
-					</button>
+					<Link
+						href="/dashboard/articles/create"
+						className="inline-flex items-center justify-center gap-2 bg-black px-5 py-2.5 text-sm font-semibold tracking-wide text-white shadow-sm transition-colors hover:bg-blue-500"
+					>
+						<span className="text-lg leading-none">+</span>
+						Tambah Artikel
+					</Link>
 				</div>
 
-				{/* <!-- Search --> */}
+				{/* Search */}
 				<Search />
 
-				{/* <!-- Table --> */}
+				{/* Table */}
 				<Table />
 
-				<div className="flex flex-col gap-3 border-t border-gray-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-					<p className="text-sm text-gray-500">
-						Menampilkan 3 dari 3 artikel
+				{/* Pagination */}
+				<div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+					<p className="text-sm text-slate-500">
+						Menampilkan{" "}
+						<span className="font-semibold text-slate-900">3</span>{" "}
+						dari{" "}
+						<span className="font-semibold text-slate-900">3</span>{" "}
+						artikel
 					</p>
 
-					<div className="flex items-center gap-2">
-						<button className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-500 hover:bg-gray-50">
+					<div className="flex items-center -space-x-px">
+						<button className="border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100">
 							Sebelumnya
 						</button>
-						<button className="rounded-lg bg-blue-600 px-3 py-2 text-sm text-white">
+						<button className="relative border border-indigo-600 bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
 							1
 						</button>
-						<button className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-500 hover:bg-gray-50">
+						<button className="border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100">
 							Selanjutnya
 						</button>
 					</div>

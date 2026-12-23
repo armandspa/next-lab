@@ -1,5 +1,5 @@
-import { prisma } from "@/lib/prisma";
-import { DeleteResponse } from "@/types/user-response";
+import { prisma } from "@/backends/lib/prisma";
+import { DeleteResponse } from "@/backends/types/user-response";
 
 export const remove = async (id: string): Promise<DeleteResponse> => {
 	// Implement your delete logic here, e.g., call a database service to delete the user by ID
