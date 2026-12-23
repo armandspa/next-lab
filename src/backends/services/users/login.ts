@@ -3,7 +3,7 @@ import bycrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 import { prisma } from "@/lib/prisma";
-import { validateLogin } from "@/validations/user-validation";
+import { validateLogin } from "@/backends/validations/user-validation";
 import { LoginResponse } from "@/types/user-response";
 
 export async function login({

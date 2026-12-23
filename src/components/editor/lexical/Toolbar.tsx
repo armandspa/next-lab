@@ -84,10 +84,14 @@ export default function Toolbar() {
 
 			formData.append("image", file);
 
+			const token = localStorage.getItem("token");
 			// API route to display  & upload an image
 			const response = await fetch("/api/articles/uploads", {
 				method: "POST",
 				body: formData,
+				headers: {
+					Authorization: `${token}`,
+				},
 			});
 
 			const result = await response.json();

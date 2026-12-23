@@ -16,7 +16,7 @@ export const Authorization = async ({
 		});
 
 		const data = await response.json();
-		// console.log(data)
+		console.log(data)
 		if (setUser) {
 			setUser(data.data);
 		}
@@ -26,6 +26,5 @@ export const Authorization = async ({
 		}
 	} catch (err) {
 		console.error(err);
-		
 	}
 };

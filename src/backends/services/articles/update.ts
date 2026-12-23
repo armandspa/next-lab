@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { validateUpdate } from "@/validations/article-validation";
+import { validateUpdate } from "@/backends/validations/article-validation";
 import { ArticleUpdateResponse } from "@/types/article-response";
 
 export const update = async ({

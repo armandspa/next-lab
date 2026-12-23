@@ -18,6 +18,17 @@ export default async function handler(
 		});
 	}
 
+	const session = JSON.parse(req.headers["x-user"] as string);
+
+	if (session.success === false) {
+		return res.status(401).json({
+			error: "Unauthorized",
+		});
+	}
+	if (session.data.role === process.env.ROLE_ADMIN) {
+		return res.status(403).json({ error: "Forbidden" });
+	}
+
 	// Adaptasi tipe Next.js ke Express untuk Multer
 	const multerReq = req as unknown as Request;
 	const multerRes = res as unknown as Response;

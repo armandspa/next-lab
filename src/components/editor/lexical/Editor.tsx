@@ -28,15 +28,24 @@ function EditorChangeListener({ onChange }: ArticleEditorProps) {
 					const root = $getRoot();
 
 					function traverse(node: LexicalNode) {
-
 						if ($isElementNode(node)) {
 							node.getChildren().forEach(traverse);
 						}
 
+						// save to array
 						if ($isImageNode(node)) {
-							images.push(
-								node.getSrc().replace(/^\/api\/articles\//, ""),
-							);
+							const src = node.getSrc();
+
+							// console.log("ImageNode src:", src);
+
+							if (typeof src === "string" && src.trim() !== "") {
+								images.push(
+									src.replace(
+										/^\/api\/articles\/uploads/,
+										"",
+									),
+								);
+							}
 						}
 					}
 

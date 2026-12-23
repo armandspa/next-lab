@@ -1,7 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { update } from "@/services/users/update";
-import { remove } from "@/services/users/remove";
-import { get } from "@/services/users/get";
+import { update } from "@/backends/services/users/update";
+import { remove } from "@/backends/services/users/remove";
+import { get } from "@/backends/services/users/get";
 
 export default async function handler(
 	req: NextApiRequest,

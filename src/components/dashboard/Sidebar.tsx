@@ -15,6 +15,7 @@ type User = {
 export default function Sidebar({ user }: { user: User | null }) {
 	const router = useRouter();
 	const role = user?.role;
+	console.log("sidebar", role)
 	return (
 		<aside className="hidden w-64 shrink-0 flex-col bg-gray-900 p-5 text-white md:flex">
 			<h1 className="mb-8 text-xl font-bold">Admin Panel</h1>
@@ -23,9 +24,11 @@ export default function Sidebar({ user }: { user: User | null }) {
 				{menus
 					?.filter((menu) => {
 						if (role === "ADMIN") {
+							console.log('menu')
 							return menu.name !== "Articles";
 						}
 						if (role !== "ADMIN") {
+							// console.log("menu")
 							return menu.name !== "Users";
 						}
 					})

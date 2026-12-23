@@ -1,7 +1,7 @@
 // middleware.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { authorize } from "./auth/authorization";
+import { authorize } from "./backends/auth/authorization";
 
 export async function middleware(req: NextRequest) {
 	const requestHeaders = new Headers(req.headers);

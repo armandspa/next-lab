@@ -1,3 +1,6 @@
+// used to display image files with a route
+// for example /api/articles/uploads/temp/ba0b83f1-e1d4-4ba4-8435-e3cac96eb009.png
+
 import type { NextApiRequest, NextApiResponse } from "next";
 import fs from "fs";
 import path from "path";

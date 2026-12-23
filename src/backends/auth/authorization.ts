@@ -1,4 +1,4 @@
-import { jwtVerify } from "jose";
+import { jwtVerify, errors } from "jose";
 import { Authorization } from "@/types/Authorization";
 
 export async function authorize({
@@ -41,6 +41,12 @@ export async function authorize({
 		};
 	} catch (err) {
 		console.error("JWT ERROR:", err);
+
+		if (err instanceof errors.JWTExpired) {
+			console.warn("Token expired");
+		} else {
+			console.error("JWT ERROR:", err);
+		}
 
 		return {
 			success: false,

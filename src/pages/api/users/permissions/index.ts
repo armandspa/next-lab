@@ -1,7 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
-import jwt, { JsonWebTokenError, TokenExpiredError } from "jsonwebtoken";
-
 export default async function GET(req: NextApiRequest, res: NextApiResponse) {
 	try {
 		// check if the request method is GET
@@ -18,8 +16,8 @@ export default async function GET(req: NextApiRequest, res: NextApiResponse) {
 		return res.status(200).json({
 			condition: true,
 			data: {
-				name: session.name,
-				role: session.role,
+				name: session.data.name,
+				role: session.data.role,
 			},
 		});
 	} catch (err) {

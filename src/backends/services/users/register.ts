@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import bycrypt from "bcrypt";
-import { validateRegister } from "@/validations/user-validation";
+import { validateRegister } from "@/backends/validations/user-validation";
 import type { RegisterResponse } from "@/types/user-response";
 
 export async function register({

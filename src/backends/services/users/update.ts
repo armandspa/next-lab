@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { validateUpdate } from "@/validations/user-validation";
+import { validateUpdate } from "@/backends/validations/user-validation";
 import { UpdateResponse } from "@/types/user-response";
 
 interface AuthResult {
