@@ -40,7 +40,7 @@ export async function authorize({
 			},
 		};
 	} catch (err) {
-		console.error("JWT ERROR:", err);
+		// console.error("JWT ERROR:", err);
 
 		if (err instanceof errors.JWTExpired) {
 			console.warn("Token expired");

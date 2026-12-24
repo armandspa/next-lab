@@ -6,7 +6,7 @@ export default function Logout() {
 
 	useEffect(() => {
 		localStorage.clear();
-		router.replace("/login");
+		router.replace("/users/login");
 	}, [router]);
 
 	return <>Logout</>;

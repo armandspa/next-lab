@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { router } from "next/client";
 
 type Article = {
 	id: number;
@@ -157,7 +158,9 @@ const Table = () => {
 
 								<td className="px-6 py-4">
 									<div className="flex justify-center gap-2">
-										<button className="rounded-md bg-[#4e73df] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2e59d9]">
+										<button 
+										 onClick={() => router.push(`/dashboard/articles/${article.id}/edit`)}
+										className="rounded-md bg-[#4e73df] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2e59d9]">
 											Edit
 										</button>
 
