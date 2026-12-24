@@ -38,13 +38,23 @@ function EditorChangeListener({ onChange }: ArticleEditorProps) {
 
 							// console.log("ImageNode src:", src);
 
+							// if (typeof src === "string" && src.trim() !== "") {
+							// 	images.push(
+							// 		src.replace(
+							// 			/^\/api\/articles\/uploads/,
+							// 			"",
+							// 		),
+							// 	);
+							// }
+
+							// mengambil nama image untuk article
 							if (typeof src === "string" && src.trim() !== "") {
-								images.push(
-									src.replace(
-										/^\/api\/articles\/uploads/,
-										"",
-									),
+								const clean = src.replace(
+									/^\/api\/articles\/uploads/,
+									"",
 								);
+								const filename = clean.split("/").pop() ?? "";
+								images.push(filename);
 							}
 						}
 					}

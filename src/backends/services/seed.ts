@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { prisma } from "@/backends/lib/prisma";
 import bcrypt from "bcrypt";
 import chalk from "chalk";
 

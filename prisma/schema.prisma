@@ -10,18 +10,18 @@ generator client {
 
 datasource db {
   provider = "mysql"
-} 
+}
 
 model User {
-  id       Int      @id @default(autoincrement())
-  name     String   @db.VarChar(20)
-  username String   @unique @db.VarChar(25)
-  email    String   @unique @db.VarChar(20)
-  password String   @db.VarChar(100)
-  date     DateTime @default(now()) @db.Timestamp(6)
-  role     String   @db.VarChar(5) @default("USER")
+  id       Int       @id @default(autoincrement())
+  name     String    @db.VarChar(20)
+  username String    @unique @db.VarChar(25)
+  email    String    @unique @db.VarChar(20)
+  password String    @db.VarChar(100)
+  date     DateTime  @default(now()) @db.Timestamp(6)
+  role     String    @default("USER") @db.VarChar(5)
   token    String?   @db.VarChar(255)
-  articles    Article[]
+  articles Article[]
 
   @@map("users")
 }
@@ -33,8 +33,9 @@ model Article {
   published Boolean  @default(false)
   date      DateTime @default(now()) @db.Timestamp(6)
   username  String   @db.VarChar(25)
+  images    Json     @default("[]")
   author    User     @relation(fields: [username], references: [username])
 
-  @@map("articles")
   @@fulltext([title])
+  @@map("articles")
 }

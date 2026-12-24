@@ -1,13 +1,16 @@
 import { prisma } from "@/backends/lib/prisma";
 import type { ArticleDeleteResponse } from "@/backends/types/article-response";
+import deleteImages from "@/backends/lib/delete-images";
+import { Joan } from "next/font/google";
 
 interface ListParams {
 	id: string;
-    username: string;
+	username: string;
 }
 
 export const remove = async ({
-	id, username
+	id,
+	username,
 }: ListParams): Promise<ArticleDeleteResponse> => {
 	if (id !== undefined && (!/^\d+$/.test(id) || Number(id) <= 0)) {
 		return {
@@ -23,11 +26,18 @@ export const remove = async ({
 
 	if (!existingArticle) {
 		return {
-            success: false,
-            status: 200,
-            error: 'article not found'
-        }
+			success: false,
+			status: 200,
+			error: "article not found",
+		};
 	}
+	const images: string[] = Array.isArray(existingArticle.images)
+		? existingArticle.images.filter(
+				(x): x is string => typeof x === "string",
+			)
+		: [];
+
+	await deleteImages(images);
 
 	const article = await prisma.article.delete({
 		where: {

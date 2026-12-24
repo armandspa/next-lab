@@ -94,7 +94,9 @@ export default function Toolbar() {
 				},
 			});
 
+			// mendapatkan url images dari api untuk menapilkan images di editor dibagian editor.update()
 			const result = await response.json();
+			console.log(result)
 
 			if (!response.ok) {
 				console.error(response);

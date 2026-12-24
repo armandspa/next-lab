@@ -51,6 +51,7 @@ const Create: NextPageWithLayout = () => {
 				body: JSON.stringify({
 					title: title,
 					content: content,
+					images: images
 				}),
 				headers: {
 					"Content-Type": "application/json",

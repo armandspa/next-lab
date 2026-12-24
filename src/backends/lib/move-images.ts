@@ -50,6 +50,7 @@ export async function moveTempImagesInContent(content: string) {
 
 	for (const filename of filenames) {
 		try {
+			// console.log('ini file name untuk dimasukan ke database', filename)
 			const newUrl = await moveTempToArticles(filename);
 			newContent = newContent
 				.split(`/uploads/temp/${filename}`)

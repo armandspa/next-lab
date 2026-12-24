@@ -1,7 +1,9 @@
 import { prisma } from "@/backends/lib/prisma";
 import { validateAdd } from "@/backends/validations/article-validation";
 import { ArticleAddResponse } from "@/backends/types/article-response";
-import { moveTempImagesInContent } from "@/backends/lib/move-file";
+import { moveTempImagesInContent } from "@/backends/lib/move-images";
+import { MoveIcon } from "lucide-react";
+import { MdMovieEdit } from "react-icons/md";
 
 const create = async ({
 	username,
@@ -35,26 +37,20 @@ const create = async ({
 		return {
 			success: false,
 			status: 309,
-			error: "article exist",
+			error: "Article exist",
 		};
 	}
 
-	const { content: finalContent } = await moveTempImagesInContent(content);
-	console.log('--------------------------------------------------------')
-	console.log(content);
-	console.log('--------------------------------------------------------')
-	console.log(value.content)
-	// let finalThumbnail = thumbnail;
-	// if (thumbnail?.startsWith("/uploads/temp/")) {
-	// 	finalThumbnail = await moveTempToArticles(thumbnail.split("/").pop());
-	// }
-
+	const { content: finalContent, moved } =
+		await moveTempImagesInContent(content);
+	console.log(moved);
 
 	const article = await prisma.article.create({
 		data: {
 			title: value.title,
 			content: finalContent,
 			username: username,
+			images: moved,
 		},
 		select: {
 			id: true,

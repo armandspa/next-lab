@@ -1,7 +1,8 @@
 import { useState } from "react";
-
+import { useRouter } from "next/router";
 export default function Navbar() {
 	const [active, setActive] = useState(false);
+	const router = useRouter();
 
 	async function showProfile() {
 		try {
@@ -11,6 +12,10 @@ export default function Navbar() {
 				setActive(false);
 			}
 		} catch (err) {}
+	}
+
+	async function handleLogout() {
+		router.replace('users/logout')
 	}
 
 	console.log(active);
@@ -83,7 +88,7 @@ export default function Navbar() {
 
 					{/* Footer */}
 					<div className="border-t border-slate-100 p-2">
-						<button
+						<button onClick={handleLogout}
 							type="button"
 							className="flex w-full items-center gap-3 rounded-md px-4 py-3 text-sm font-semibold text-red-500 transition hover:bg-red-50"
 						>

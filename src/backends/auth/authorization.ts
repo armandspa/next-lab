@@ -1,5 +1,5 @@
 import { jwtVerify, errors } from "jose";
-import { Authorization } from "@/types/Authorization";
+import { Authorization } from "@/backends/types/Authorization";
 
 export async function authorize({
 	token,

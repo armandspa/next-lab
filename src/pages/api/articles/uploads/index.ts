@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import type { Request, Response } from "express";
-import { upload } from "@/backends/lib/upload";
+import { upload } from "@/backends/lib/upload-images";
 
 export const config = {
 	api: {
