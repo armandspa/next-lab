@@ -1,61 +1,85 @@
-export default function FlashMessage({
-	flash,
-	handleCloseFlash,
+// For Example :
+// <Flash message={message} setMessage={setMessage} status={status} />
+// Recommended to be tied together with a flash hook
+
+export default function Flash({
+	message,
+	setMessage,
+	status,
 }: {
-	flash: string | null;
-	handleCloseFlash: () => void;
+	message: string | null;
+	setMessage: React.Dispatch<React.SetStateAction<string>>;
+	status: boolean;
 }) {
 	return (
 		<>
-			{flash && (
+			{message && (
 				<div
-					className="fixed top-5 right-5 z-50 flex items-center gap-3 rounded-lg bg-white px-4 py-3 shadow-lg ring-1 ring-black/5 dark:bg-gray-800"
-					role="alert"
+					className="fixed inset-0 z-50 flex animate-[autohide_0.3s_ease-in_4s_both] items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
+					role="dialog"
+					aria-modal="true"
+					aria-live="polite"
 				>
-					<div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/40">
-						<svg
-							className="h-5 w-5 text-green-600 dark:text-green-400"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-							stroke-width="2"
+					<div className="relative w-full max-w-sm animate-[popup_0.4s_ease-out_both] overflow-hidden rounded-xl border border-slate-200 bg-white p-7 text-center shadow-2xl">
+						{/* Tombol tutup */}
+						<button
+							type="button"
+							onClick={() => setMessage("")}
+							className="absolute right-3 top-3 rounded-md p-2 text-slate-400 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-700"
+							aria-label="Tutup"
 						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								d="M5 13l4 4L19 7"
-							/>
-						</svg>
-					</div>
+							✕
+						</button>
 
-					<div className="min-w-0">
-						<p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-							Login successfully
-						</p>
-						<p className="text-xs text-gray-500 dark:text-gray-400">
-							Selamat datang kembali!
-						</p>
-					</div>
-
-					<button
-						onClick={handleCloseFlash}
-						className="ml-2 shrink-0 rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-700"
-						aria-label="Close"
-					>
-						<svg
-							className="h-4 w-4"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
-							stroke-width="2"
+						{/* Ikon */}
+						<div
+							className={`mx-auto mb-5 flex size-16 items-center justify-center rounded-full ring-8 ${
+								status
+									? "bg-blue-50 ring-blue-50/60"
+									: "bg-red-50 ring-red-50/60"
+							}`}
 						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								d="M6 18L18 6M6 6l12 12"
+							<div
+								className={`flex size-12 items-center justify-center rounded-full text-2xl font-bold text-white shadow-md ${
+									status
+										? "bg-[#4e73df] shadow-blue-500/20"
+										: "bg-[#e74a3b] shadow-red-500/20"
+								}`}
+							>
+								{status ? "✓" : "✕"}
+							</div>
+						</div>
+
+						<p className="mt-2 text-sm capitalize leading-relaxed text-slate-500">
+							{message}
+						</p>
+
+						{/* Tombol */}
+						<button
+							type="button"
+							onClick={() => setMessage("")}
+							className={`mt-6 w-full rounded-md px-4 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-[0.98] ${
+								status
+									? "bg-[#4e73df] hover:bg-[#2e59d9]"
+									: "bg-[#e74a3b] hover:bg-[#d52a1a]"
+							}`}
+						>
+							Oke
+						</button>
+
+						{/* Progress bar */}
+						<div
+							className={`absolute bottom-0 left-0 h-1 w-full ${
+								status ? "bg-blue-50" : "bg-red-50"
+							}`}
+						>
+							<div
+								className={`h-full origin-left animate-[shrink_4s_linear_both] ${
+									status ? "bg-[#4e73df]" : "bg-[#e74a3b]"
+								}`}
 							/>
-						</svg>
-					</button>
+						</div>
+					</div>
 				</div>
 			)}
 		</>

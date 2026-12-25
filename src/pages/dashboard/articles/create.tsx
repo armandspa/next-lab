@@ -3,6 +3,14 @@ import type { NextPageWithLayout } from "../../_app";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 
+import Flash from "@/components/ui/Flash";
+
+// hooks
+import {useFlash} from "@/components/hooks/useFlash"
+
+// icons
+import { FaPenToSquare } from "react-icons/fa6";
+
 const Editor = dynamic(() => import("@/components/editor/lexical/Editor"), {
 	ssr: false,
 	loading: () => <p>Memuat editor...</p>,
@@ -11,17 +19,17 @@ const Editor = dynamic(() => import("@/components/editor/lexical/Editor"), {
 import DashboardLayout from "@/components/layouts/DashboardLayout";
 
 const Create: NextPageWithLayout = () => {
+	const { message, status, setMessage, setStatus } = useFlash();
+
 	const [title, setTitle] = useState("");
 	const [content, setContent] = useState("");
 	const [images, setImages] = useState<string[]>([]);
-	const [flash, setFlash] = useState("");
 	const [loading, setLoading] = useState(false);
-	const [status, setStatus] = useState(false);
 
 	const router = useRouter();
 
 	async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-		setFlash("");
+		setMessage("");
 		setLoading(true);
 		e.preventDefault();
 		// Tipe response sukses
@@ -71,108 +79,40 @@ const Create: NextPageWithLayout = () => {
 
 				if (data && "data" in data && typeof data.data === "string") {
 					setStatus(false);
-					return setFlash("article failed to be created");
+					return setMessage("article failed to be created");
 					// return setFlash(data.data);
 				} else {
 					setStatus(true);
-					setFlash("article successfully created");
+					setMessage("article successfully created");
 				}
 			}, 2000);
 		}
 	}
 
-	console.log(flash, images);
-
 	return (
 		<>
-			{/* flash */}
+			{/* Flash */}
+			<Flash message={message} setMessage={setMessage} status={status}/>
 
-			{flash && (
-				<div
-					className="fixed inset-0 z-50 flex animate-[autohide_0.3s_ease-in_4s_both] items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm"
-					role="dialog"
-					aria-modal="true"
-					aria-live="polite"
-				>
-					<div className="relative w-full max-w-sm animate-[popup_0.4s_ease-out_both] overflow-hidden rounded-xl border border-slate-200 bg-white p-7 text-center shadow-2xl">
-						{/* Tombol tutup */}
-						<button
-							type="button"
-							onClick={() => setFlash("")}
-							className="absolute right-3 top-3 rounded-md p-2 text-slate-400 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-700"
-							aria-label="Tutup"
-						>
-							✕
-						</button>
-
-						{/* Ikon */}
-						<div
-							className={`mx-auto mb-5 flex size-16 items-center justify-center rounded-full ring-8 ${
-								status
-									? "bg-blue-50 ring-blue-50/60"
-									: "bg-red-50 ring-red-50/60"
-							}`}
-						>
-							<div
-								className={`flex size-12 items-center justify-center rounded-full text-2xl font-bold text-white shadow-md ${
-									status
-										? "bg-[#4e73df] shadow-blue-500/20"
-										: "bg-[#e74a3b] shadow-red-500/20"
-								}`}
-							>
-								{status ? "✓" : "✕"}
-							</div>
-						</div>
-
-						{/* Pesan */}
-						{/* <p className="text-xl font-bold tracking-tight text-slate-800">
-							{status ? "Berhasil!" : "Gagal!"}
-						</p> */}
-
-						<p className="mt-2 text-sm capitalize leading-relaxed text-slate-500">
-							{flash}
-						</p>
-
-						{/* Tombol */}
-						<button
-							type="button"
-							onClick={() => setFlash("")}
-							className={`mt-6 w-full rounded-md px-4 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-md active:scale-[0.98] ${
-								status
-									? "bg-[#4e73df] hover:bg-[#2e59d9]"
-									: "bg-[#e74a3b] hover:bg-[#d52a1a]"
-							}`}
-						>
-							Oke
-						</button>
-
-						{/* Progress bar */}
-						<div
-							className={`absolute bottom-0 left-0 h-1 w-full ${
-								status ? "bg-blue-50" : "bg-red-50"
-							}`}
-						>
-							<div
-								className={`h-full origin-left animate-[shrink_4s_linear_both] ${
-									status ? "bg-[#4e73df]" : "bg-[#e74a3b]"
-								}`}
-							/>
-						</div>
-					</div>
-				</div>
-			)}
-
-			{/* main */}
-
+			{/* Main */}
 			<div className="min-h-screen w-full rounded-lg border border-slate-200 border-t-4 border-t-[#4e73df] bg-white p-6 shadow-sm sm:p-8">
 				{/* Header */}
-				<div className="mb-8 border-b border-slate-200 pb-5">
-					<h1 className="text-xl font-bold tracking-wide text-slate-800">
-						Post Artikel
-					</h1>
-					<p className="mt-1 text-sm text-slate-500">
-						create and publish an article
-					</p>
+				<div className="mb-8 flex items-center gap-4 border-b border-slate-200 pb-6">
+					{/* Icon */}
+					<div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-[#4e73df] text-white shadow-md shadow-blue-500/20">
+						<FaPenToSquare size={25} />
+					</div>
+
+					{/* Title */}
+					<div>
+						<h1 className="text-2xl font-bold tracking-tight text-slate-800">
+							Post Article
+						</h1>
+
+						<p className="mt-1 text-sm text-slate-500">
+							Create and publish an article to your website.
+						</p>
+					</div>
 				</div>
 
 				<form className="space-y-6" onSubmit={onSubmit}>
