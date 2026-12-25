@@ -59,6 +59,7 @@ export const get = async ({
 			date: true,
 			published: true,
 			username: true,
+			content: true,
 		},
 	});
 

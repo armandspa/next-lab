@@ -2,8 +2,7 @@ import { prisma } from "@/backends/lib/prisma";
 import { validateAdd } from "@/backends/validations/article-validation";
 import { ArticleAddResponse } from "@/backends/types/article-response";
 import { moveTempImagesInContent } from "@/backends/lib/move-images";
-import { MoveIcon } from "lucide-react";
-import { MdMovieEdit } from "react-icons/md";
+
 
 const create = async ({
 	username,

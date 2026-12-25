@@ -10,6 +10,7 @@ import Toolbar from "./Toolbar";
 
 interface ArticleEditorProps {
 	onChange: (content: string, images: string[]) => void;
+	initialContent?: string;
 }
 
 function EditorChangeListener({ onChange }: ArticleEditorProps) {
@@ -70,7 +71,27 @@ function EditorChangeListener({ onChange }: ArticleEditorProps) {
 	return null;
 }
 
-export default function Editor({ onChange }: ArticleEditorProps) {
+function EditorInitializer({ content }: { content?: string }) {
+	const [editor] = useLexicalComposerContext();
+
+	useEffect(() => {
+		if (!content) return;
+
+		try {
+			const editorState = editor.parseEditorState(content);
+			editor.setEditorState(editorState);
+		} catch (error) {
+			console.error("Gagal memuat konten artikel:", error);
+		}
+	}, [editor, content]);
+
+	return null;
+}
+
+export default function Editor({
+	onChange,
+	initialContent,
+}: ArticleEditorProps) {
 	return (
 		<LexicalExtensionComposer
 			extension={appExtension}
@@ -89,7 +110,7 @@ export default function Editor({ onChange }: ArticleEditorProps) {
 						</div>
 					}
 				/>
-
+				<EditorInitializer content={initialContent} />
 				<EditorChangeListener onChange={onChange} />
 			</div>
 		</LexicalExtensionComposer>

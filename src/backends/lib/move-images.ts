@@ -36,7 +36,8 @@ async function moveTempToArticles(filename: string): Promise<string> {
 
 // Ambil semua filename temp dari HTML/Markdown, pindahkan, lalu ganti URL-nya
 export async function moveTempImagesInContent(content: string) {
-	const regex = /\/uploads\/temp\/([\w.\-]+)/g;
+	// const regex = /\/uploads\/temp\/([\w.\-]+)/g;
+	const regex = /\/uploads\/(?:temp|articles)\/([\w.-]+)/g;
 
 	const filenames = new Set<string>();
 
@@ -44,6 +45,8 @@ export async function moveTempImagesInContent(content: string) {
 	while ((match = regex.exec(content)) !== null) {
 		filenames.add(match[1]);
 	}
+
+	const images = [...filenames];
 
 	let newContent = content;
 	const moved: string[] = [];
@@ -61,5 +64,5 @@ export async function moveTempImagesInContent(content: string) {
 		}
 	}
 
-	return { content: newContent, moved };
+	return { content: newContent, moved, images };
 }
