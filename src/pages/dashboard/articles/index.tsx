@@ -3,8 +3,8 @@ import type { NextPageWithLayout } from "../.././_app";
 import Link from "next/link";
 
 import DashboardLayout from "@/components/layouts/DashboardLayout";
-import Table from "@/components/dashboard/articles/Table";
-import Search from "@/components/dashboard/articles/Search";
+import Table from "@/components/feature/articles/Table";
+import Search from "@/components/feature/articles/Search";
 
 const Index: NextPageWithLayout = () => {
 	return (

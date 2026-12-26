@@ -3,8 +3,8 @@ import { useRouter } from "next/router";
 
 import { Authorization } from "@/components/auth/Authorization";
 
-import Sidebar from "@/components/dashboard/Sidebar";
-import Navbar from "@/components/dashboard/Navbar";
+import Sidebar from "@/components/feature/Sidebar";
+import Navbar from "@/components/feature/Navbar";
 
 type Props = {
 	children: React.ReactNode;

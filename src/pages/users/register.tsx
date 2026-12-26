@@ -1,6 +1,6 @@
 import { useState } from "react";
-import StepAccount from "@/components/dashboard/StepAccount";
-import StepProfil from "@/components/dashboard/StepProfil";
+import StepAccount from "@/components/feature/StepAccount";
+import StepProfil from "@/components/feature/StepProfil";
 
 export default function Register() {
 	const [informasi, setInformasi] = useState<string | null>(null);

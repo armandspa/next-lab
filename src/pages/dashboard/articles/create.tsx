@@ -3,20 +3,22 @@ import type { NextPageWithLayout } from "../../_app";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/router";
 
+// components
 import Flash from "@/components/ui/Flash";
-
-// hooks
-import {useFlash} from "@/components/hooks/useFlash"
-
-// icons
-import { FaPenToSquare } from "react-icons/fa6";
-
 const Editor = dynamic(() => import("@/components/editor/lexical/Editor"), {
 	ssr: false,
 	loading: () => <p>Memuat editor...</p>,
 });
-
 import DashboardLayout from "@/components/layouts/DashboardLayout";
+
+// hooks
+import { useFlash } from "@/hooks/useFlash";
+
+// icons
+import { FaPenToSquare } from "react-icons/fa6";
+
+// services
+import { onSubmit } from "@/services/articles/onSubmit";
 
 const Create: NextPageWithLayout = () => {
 	const { message, status, setMessage, setStatus } = useFlash();
@@ -28,71 +30,10 @@ const Create: NextPageWithLayout = () => {
 
 	const router = useRouter();
 
-	async function onSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-		setMessage("");
-		setLoading(true);
-		e.preventDefault();
-		// Tipe response sukses
-		interface ArticleResponse {
-			data: {
-				id: number;
-				title: string;
-				content: string;
-				published: boolean;
-				username: string;
-				date: string;
-			};
-		}
-
-		// Tipe response error
-		interface ErrorResponse {
-			data?: string;
-			error?: string;
-		}
-
-		let data: ArticleResponse | ErrorResponse | null = null;
-
-		try {
-			const token = localStorage.getItem("token");
-			const response = await fetch("/api/articles", {
-				method: "POST",
-				body: JSON.stringify({
-					title: title,
-					content: content,
-					images: images,
-				}),
-				headers: {
-					"Content-Type": "application/json",
-					Authorization: `${token}`,
-				},
-			});
-
-			return (data = await response.json());
-		} catch (err) {
-			console.log(err);
-		} finally {
-			setTimeout(() => {
-				setLoading(false);
-				if (data && "error" in data) {
-					return router.reload();
-				}
-
-				if (data && "data" in data && typeof data.data === "string") {
-					setStatus(false);
-					return setMessage("article failed to be created");
-					// return setFlash(data.data);
-				} else {
-					setStatus(true);
-					setMessage("article successfully created");
-				}
-			}, 2000);
-		}
-	}
-
 	return (
 		<>
 			{/* Flash */}
-			<Flash message={message} setMessage={setMessage} status={status}/>
+			<Flash message={message} setMessage={setMessage} status={status} />
 
 			{/* Main */}
 			<div className="min-h-screen w-full rounded-lg border border-slate-200 border-t-4 border-t-[#4e73df] bg-white p-6 shadow-sm sm:p-8">
@@ -115,7 +56,41 @@ const Create: NextPageWithLayout = () => {
 					</div>
 				</div>
 
-				<form className="space-y-6" onSubmit={onSubmit}>
+				<form
+					className="space-y-6"
+					onSubmit={async (e) => {
+						setMessage("");
+						setLoading(true);
+						const { data, error } = await onSubmit(
+							e,
+							title,
+							content,
+							images,
+						);
+
+						setTimeout(() => {
+							setLoading(false);
+							if (data && "error" in data) {
+								return router.reload();
+							}
+
+							if (
+								data &&
+								"data" in data &&
+								typeof data.data === "string"
+							) {
+								setStatus(false);
+								return setMessage(
+									"Article failed to be created",
+								);
+								// return setFlash(data.data);
+							} else {
+								setStatus(true);
+								setMessage("Article successfully created");
+							}
+						}, 2000);
+					}}
+				>
 					{/* Title */}
 					<div>
 						<label
